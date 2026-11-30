@@ -1,6 +1,8 @@
-import { type ReactElement, useId } from "react";
+import type { ReactElement } from "react";
+import { useId } from "react";
 import { css } from "styled-system/css/css";
-import { type IconProps, IconShell } from "./icon";
+import type { IconProps } from "./icon";
+import { IconShell } from "./icon";
 
 /*
  * Reviews. The one glyph whose fill *is* its state: the outline stays ink in

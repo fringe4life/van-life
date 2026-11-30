@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import { css } from "styled-system/css/css";
-import { type IconProps, IconShell } from "./icon";
+import type { IconProps } from "./icon";
+import { IconShell } from "./icon";
 
 /*
  * Dark. The inverse of the sun: in dark mode the moon is home, so it is lit

@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import { css } from "styled-system/css/css";
-import { type IconProps, IconShell } from "./icon";
+import type { IconProps } from "./icon";
+import { IconShell } from "./icon";
 
 /*
  * Sign out. Door on the left, arrow leaving it. Same rule as sign in: the

@@ -1,10 +1,5 @@
-import {
-  type ChangeEventHandler,
-  type SubmitEventHandler,
-  useOptimistic,
-  useState,
-  useTransition,
-} from "react";
+import type { ChangeEventHandler, SubmitEventHandler } from "react";
+import { useOptimistic, useState, useTransition } from "react";
 import { useFetcher } from "react-router";
 import type { FormActionResultFrom } from "~/components/form/form-action-result";
 import { readActionFormData } from "~/components/form/read-action-form-data";

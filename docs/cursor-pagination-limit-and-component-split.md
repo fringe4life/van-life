@@ -30,11 +30,11 @@ Offset/page-number UIs identify a window as **`skip = (page - 1) × pageSize`** 
 
 That arithmetic is why UIs reset to page 1 when page size changes:
 
-| Old | New | Window |
-|-----|-----|--------|
-| page 3, size 10 | items 21–30 | |
-| page 3, size 20 (keep page) | items 41–60 | **skips 31–40** |
-| page 3, size 5 (keep page) | items 11–15 | **overlaps** old page 2 and **drops** 16–30 from this view without a stable bookmark |
+| Old                         | New         | Window                                                                               |
+| --------------------------- | ----------- | ------------------------------------------------------------------------------------ |
+| page 3, size 10             | items 21–30 |                                                                                      |
+| page 3, size 20 (keep page) | items 41–60 | **skips 31–40**                                                                      |
+| page 3, size 5 (keep page)  | items 11–15 | **overlaps** old page 2 and **drops** 16–30 from this view without a stable bookmark |
 
 GraphQL.org states the same instability for offset when the underlying list mutates: “if new records are added … offset calculations for subsequent pages may become ambiguous” ([GraphQL pagination](https://graphql.org/learn/pagination/)). Apollo’s offset `merge` example writes into `merged[offset + i]`; overlapping writes are a known hazard unless the merge is index-aware ([Apollo core pagination API](https://www.apollographql.com/docs/react/pagination/core-api)).
 
@@ -112,16 +112,16 @@ GitHub REST (offset-like `page` + `per_page`) is the contrast: `per_page` is cop
 
 ### Summary table (what is specified)
 
-| Source | Page size arg | Cursor arg | Specified: reset cursor on size change? |
-|--------|---------------|------------|------------------------------------------|
-| Relay | `first` / `last` | `after` / `before` | No — independent; slice after cursor filter |
-| GraphQL.org | `first` | `after` | No |
-| Apollo | `limit` / `first` | `cursor` / `after` | No; `fetchMore` omits `limit` to keep it |
-| Prisma | `take` | `cursor` | No |
-| Stripe v1 | `limit` | `starting_after` / `ending_before` | No |
-| Stripe v2 | `limit` on URL | opaque `page` | Continuation URL includes `limit`; filter change forbidden after first request |
-| Shopify | `first` / `last` | `after` / `before` | No; variables independent |
-| GitHub GraphQL | `first` / `last` | `after` / `before` | No; dedicated “change items per page” section |
+| Source         | Page size arg     | Cursor arg                         | Specified: reset cursor on size change?                                        |
+| -------------- | ----------------- | ---------------------------------- | ------------------------------------------------------------------------------ |
+| Relay          | `first` / `last`  | `after` / `before`                 | No — independent; slice after cursor filter                                    |
+| GraphQL.org    | `first`           | `after`                            | No                                                                             |
+| Apollo         | `limit` / `first` | `cursor` / `after`                 | No; `fetchMore` omits `limit` to keep it                                       |
+| Prisma         | `take`            | `cursor`                           | No                                                                             |
+| Stripe v1      | `limit`           | `starting_after` / `ending_before` | No                                                                             |
+| Stripe v2      | `limit` on URL    | opaque `page`                      | Continuation URL includes `limit`; filter change forbidden after first request |
+| Shopify        | `first` / `last`  | `after` / `before`                 | No; variables independent                                                      |
+| GitHub GraphQL | `first` / `last`  | `after` / `before`                 | No; dedicated “change items per page” section                                  |
 
 ---
 
@@ -133,7 +133,7 @@ Assumptions matching Relay `after` / Stripe `starting_after` / Prisma `skip: 1` 
 
 Ordered items `A B C D E F G H I J`. User clicked Next after seeing `A B C`, so `after = C`, `limit = 3` → `D E F`.
 
-- **Increase limit to 5, keep `after = C`:** `D E F G H`. Previous window is a **prefix** of the new window. No skip. No duplicate of `A B C`. “Overlap” with the *old* current page is expected (same start, longer slice).
+- **Increase limit to 5, keep `after = C`:** `D E F G H`. Previous window is a **prefix** of the new window. No skip. No duplicate of `A B C`. “Overlap” with the _old_ current page is expected (same start, longer slice).
 - **Decrease limit to 2, keep `after = C`:** `D E`. `F` is not in this window; it is still the next item after `E`. Not skipped from the dataset. Next still uses `endCursor` of the new window (`E`), not the stale `F`.
 
 Relay slice-from-end after applying `after` is this behavior ([§4.4](https://relay.dev/graphql/connections.htm)).
@@ -154,11 +154,11 @@ Relay discourages sending **both** `first` and `last` ([§4.4](https://relay.dev
 
 ### Opaque cursor vs ID-as-cursor
 
-| Kind | Who | Implication for `limit` change |
-|------|-----|--------------------------------|
-| Opaque string | Relay, GraphQL.org (recommended), Shopify, GitHub GraphQL | Client must not parse it. Size is not stored in the cursor unless the **server** encoded it (Shopify encodes sort `last_id`/`last_value`, not page size — from example payloads in [Shopify pagination](https://shopify.dev/docs/api/usage/pagination-graphql)). Holding the same opaque cursor and sending a new `first` is the documented variable pattern. |
-| Object ID | Stripe v1, Apollo ID-as-cursor, Prisma `cursor: { id }`, Van Life | Cursor is a row identity. Same exclusive semantics. Client *can* misuse the ID (guessing — Prisma: “you will page to an unknown location”). |
-| Opaque page URL | Stripe v2 `next_page_url` | Token/URL may **embed** `limit`. Changing size may require a **new first request**, not a patched continuation. |
+| Kind            | Who                                                               | Implication for `limit` change                                                                                                                                                                                                                                                                                                                                |
+| --------------- | ----------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Opaque string   | Relay, GraphQL.org (recommended), Shopify, GitHub GraphQL         | Client must not parse it. Size is not stored in the cursor unless the **server** encoded it (Shopify encodes sort `last_id`/`last_value`, not page size — from example payloads in [Shopify pagination](https://shopify.dev/docs/api/usage/pagination-graphql)). Holding the same opaque cursor and sending a new `first` is the documented variable pattern. |
+| Object ID       | Stripe v1, Apollo ID-as-cursor, Prisma `cursor: { id }`, Van Life | Cursor is a row identity. Same exclusive semantics. Client _can_ misuse the ID (guessing — Prisma: “you will page to an unknown location”).                                                                                                                                                                                                                   |
+| Opaque page URL | Stripe v2 `next_page_url`                                         | Token/URL may **embed** `limit`. Changing size may require a **new first request**, not a patched continuation.                                                                                                                                                                                                                                               |
 
 GraphQL.org: opaque cursors let the backend change pagination internals later ([graphql.org/learn/pagination](https://graphql.org/learn/pagination/)). Van Life’s URL exposes a UUID. That is allowed (Stripe v1 does it) but the client must not treat it as a page number.
 
@@ -260,11 +260,11 @@ MDN: `<select disabled>` means the user cannot interact; disabled is inherited f
 
 **Guidance (inference from PageInfo + this app’s `UnsuccesfulState`):**
 
-| Situation | PageInfo-like flags | UI |
-|-----------|---------------------|-----|
-| No rows in the connection, no cursor | `hasNext`/`hasPrevious` false | True empty: “No items found.” Limit optional. No prev/next. |
-| Zero rows **with** a cursor | Relay may still have `hasPreviousPage` if `after` is set | Not “empty dataset.” Offer Previous or a “Back to start” that clears cursor. |
-| Error / failed load | Not pagination | Existing `UnsuccesfulState` / `isError` — different message than empty list. |
+| Situation                            | PageInfo-like flags                                      | UI                                                                           |
+| ------------------------------------ | -------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| No rows in the connection, no cursor | `hasNext`/`hasPrevious` false                            | True empty: “No items found.” Limit optional. No prev/next.                  |
+| Zero rows **with** a cursor          | Relay may still have `hasPreviousPage` if `after` is set | Not “empty dataset.” Offer Previous or a “Back to start” that clears cursor. |
+| Error / failed load                  | Not pagination                                           | Existing `UnsuccesfulState` / `isError` — different message than empty list. |
 
 Splitting the empty copy into `pagination-unsuccessful-state` is **organizationally fine** if:
 

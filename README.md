@@ -2,18 +2,18 @@
 
 <div align="center">
 
-[![React Router](https://img.shields.io/badge/React%20Router-8.5.1-61DAFB?logo=react&logoColor=white)](https://reactrouter.com/)
+[![React Router](https://img.shields.io/badge/React%20Router-8.5.3-61DAFB?logo=react&logoColor=white)](https://reactrouter.com/)
 [![Formatted with Biome](https://img.shields.io/badge/Formatted_with-Biome-60a5fa?style=flat&logo=biome)](https://biomejs.dev/)
 [![Linted with Biome](https://img.shields.io/badge/Linted_with-Biome-60a5fa?style=flat&logo=biome)](https://biomejs.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-7.1.0--beta-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-[![PandaCSS](https://img.shields.io/badge/PandaCSS-2.5.0-F6E05E?logoColor=black)](https://panda-css.com/)
-[![Better Auth](https://img.shields.io/badge/Better%20Auth-1.7.17-000000?logo=better-auth&logoColor=white)](https://better-auth.com/)
-[![nuqs](https://img.shields.io/badge/nuqs-2.10.2-000000?logo=nuqs&logoColor=white)](https://nuqs.47ng.com/)
-[![Biome](https://img.shields.io/badge/Biome-2.6.4-000000?logo=biome&logoColor=white)](https://biomejs.dev/)
-[![Ultracite](https://img.shields.io/badge/Ultracite-8.1.0-000000?logo=ultracite&logoColor=white)](https://ultracite.dev/)
-[![Drizzle](https://img.shields.io/badge/Drizzle-1.0.0--rc.5-C5F74F?logo=drizzle&logoColor=black)](https://orm.drizzle.team/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.1.0--dev-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![PandaCSS](https://img.shields.io/badge/PandaCSS-2.6.0-F6E05E?logoColor=black)](https://panda-css.com/)
+[![Better Auth](https://img.shields.io/badge/Better%20Auth-1.7.28-000000?logo=better-auth&logoColor=white)](https://better-auth.com/)
+[![nuqs](https://img.shields.io/badge/nuqs-2.10.3-000000?logo=nuqs&logoColor=white)](https://nuqs.47ng.com/)
+[![Biome](https://img.shields.io/badge/Biome-2.6.9-000000?logo=biome&logoColor=white)](https://biomejs.dev/)
+[![Ultracite](https://img.shields.io/badge/Ultracite-8.2.1-000000?logo=ultracite&logoColor=white)](https://ultracite.dev/)
+[![Drizzle](https://img.shields.io/badge/Drizzle-1.0.0--rc.6-C5F74F?logo=drizzle&logoColor=black)](https://orm.drizzle.team/)
 [![Cloudflare D1](https://img.shields.io/badge/Cloudflare%20D1-SQLite-F38020?logo=cloudflare&logoColor=white)](https://developers.cloudflare.com/d1/)
-[![Vite](https://img.shields.io/badge/Vite-8.3.5-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Vite](https://img.shields.io/badge/Vite-8.4.0-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
 [![React](https://img.shields.io/badge/React-19.3.1-61DAFB?logo=react&logoColor=white)](https://react.dev/)
 [![Valibot](https://img.shields.io/badge/Valibot-1.5.0-000000?logo=valibot&logoColor=white)](https://valibot.dev/)
 
@@ -109,27 +109,27 @@ A modern full-stack van rental platform built with React Router 8, showcasing ad
 
 ### Development Tools
 
-- **Vite 8.3.4** - Rolldown-based tooling; native `resolve.tsconfigPaths` for `~/` imports; core `devtools` option
-- **@vitejs/devtools 0.8.2** - Vite DevTools (`/__devtools/` in `bun run dev`; client/ssr environments)
-- **@vitejs/devtools-rolldown 0.8.2** / **@vitejs/devtools-vite 0.8.2** - Official Rolldown build analysis + Vite plugin inspector
+- **Vite 8** - Rolldown-based tooling; native `resolve.tsconfigPaths` for `~/` imports; core `devtools` option
+- **@vitejs/devtools 0.8.3** - Vite DevTools (`/__devtools/` in `bun run dev`; client/ssr environments)
+- **@vitejs/devtools-rolldown 0.8.3** / **@vitejs/devtools-vite 0.8.3** - Official Rolldown build analysis + Vite plugin inspector
 - **System font stacks, zero font bytes** - `fonts.sans` / `fonts.mono` are the [Modern Font Stacks](https://github.com/system-fonts/modern-font-stacks) geometric-humanist and monospace-code pairs; no `@font-face`, no font packages (see `docs/typography.md`)
 - **React Compiler** (native Rust via `oxc-transform-react`) - Automatic memoization via `@acusti/vite-plugin-react-compiler` (not `@vitejs/plugin-react`'s `react()`; see `docs/rust-react-compiler.md`)
-- **Biome 2.5.14** for linting and formatting with Ultracite integration
-- **Ultracite 7.12.2** - AI-friendly linting rules for maximum type safety and accessibility
-- **Varlock 1.20.0** - Typed env schema (`.env.schema`) with Cloudflare integration (`@varlock/cloudflare-integration` 1.6.0)
-- **Wrangler 4.149.0** - Cloudflare Workers CLI for deploy, D1 migrations, and typegen
-- **@cloudflare/vite-plugin 1.63.1** - Vite Cloudflare plugin (via `varlockCloudflareVitePlugin`)
-- **drizzle-kit 1.0.0-rc.4** - Schema migrations (`d1-http` remote; `drizzle.local.config.ts` for local Studio)
-- **react-doctor 0.9.14** - React diagnostics in CI, locally, lint-staged, and via Cursor post-edit hook (`.cursor/hooks/react-doctor.mjs`)
-- **fallow 3.32.0** - Code health, dead code, duplication, complexity, architecture boundaries (`.fallowrc.jsonc`)
+- **Biome 2** for linting and formatting with Ultracite integration
+- **Ultracite 8** - AI-friendly linting rules for maximum type safety and accessibility
+- **Varlock 1** - Typed env schema (`.env.schema`) with Cloudflare integration (`@varlock/cloudflare-integration`)
+- **Wrangler 4** - Cloudflare Workers CLI for deploy, D1 migrations, and typegen
+- **@cloudflare/vite-plugin 1** - Vite Cloudflare plugin (via `varlockCloudflareVitePlugin`)
+- **drizzle-kit 1** - Schema migrations (`d1-http` remote; `drizzle.local.config.ts` for local Studio)
+- **react-doctor 0.9.23** - React diagnostics in CI, locally, lint-staged, and via Cursor post-edit hook (`.cursor/hooks/react-doctor.mjs`)
+- **fallow 3** - Code health, dead code, duplication, complexity, architecture boundaries (`.fallowrc.jsonc`)
 - **Husky 9.1.7** for Git hooks and pre-commit automation with lint-staged
-- **TypeScript 7.1.0-beta** (native `tsc`; VS Code `js/ts.experimental.useTsgo` optional)
-- **@types/bun 1.4.2** — `bun:test` / `bun:sqlite` for `tsc` (`tsconfig` `types` includes `"bun"`)
+- **TypeScript 7** (native `tsc`; VS Code `js/ts.experimental.useTsgo` optional)
+- **@types/bun 1.4.5** — `bun:test` / `bun:sqlite` for `tsc` (`tsconfig` `types` includes `"bun"`)
 - **Bun** for fast package management and runtime
 
 ### Build System
 
-- **Vite 8.3.4** - Rolldown pipeline, `build.target: "esnext"`, `server.forwardConsole`
+- **Vite 8** - Rolldown pipeline, `build.target: "esnext"`, `server.forwardConsole`; Worker empty stubs for unused Better Auth codegen / Chartlite (`scripts/worker-empty-stubs`)
 - **React Compiler** - `@acusti/vite-plugin-react-compiler` + `oxc-transform-react` (do not add `react()` from `@vitejs/plugin-react`; see `docs/rust-react-compiler.md`)
 - **Automatic optimizations** - React Compiler handles memoization without manual `useMemo`/`useCallback`
 - **Path aliases** - Native Vite `resolve.tsconfigPaths` (no `vite-tsconfig-paths` plugin)
@@ -246,6 +246,10 @@ app/
 
 workers/
 └── app.ts              # Cloudflare Workers entry (React Router SSR)
+
+scripts/
+├── worker-empty-stubs-plugin.ts  # Vite plugin: stub Better Auth codegen + Chartlite on SSR
+└── worker-empty-stubs/           # generate-drizzle-schema, memory-adapter, chartlite stand-ins
 
 theme/                      # Authored Panda define* modules (sibling of app/)
 ├── tokens.ts               # defineTokens — palette, easings, fonts, sizes
@@ -448,8 +452,10 @@ export const loadSearchParams = createLoader(paginationParsers);
 
 // Client-side usage — pass route `useTransition()` so URL writes share pending UI
 const [, startTransition] = useTransition();
-const [{ cursor, limit, direction, type }, setSearchParams] =
-  useQueryStates(paginationParsers, { startTransition });
+const [{ cursor, limit, direction, type }, setSearchParams] = useQueryStates(
+  paginationParsers,
+  { startTransition }
+);
 
 // Preserve pagination and filter state in detail pages
 export async function loader({ params, request }: Route.LoaderArgs) {
@@ -457,7 +463,15 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   const { search } = loadSearchParams(request);
   const { types, excludeInRepair, onlyOnSale } = loadVanFiltersParams(request);
   // ... fetch data
-  return data({ van, cursor, limit, search, types, excludeInRepair, onlyOnSale });
+  return data({
+    van,
+    cursor,
+    limit,
+    search,
+    types,
+    excludeInRepair,
+    onlyOnSale,
+  });
 }
 
 // Build back link with preserved params (all filters included)
@@ -468,7 +482,7 @@ const backLink = buildVanSearchParams({
   excludeInRepair,
   onlyOnSale,
   search,
-  baseUrl: href('/vans')
+  baseUrl: href("/vans"),
 });
 ```
 
@@ -488,7 +502,7 @@ React Router 8's middleware system enables efficient data sharing between loader
 ### Implementation
 
 ```typescript
-import { createContext } from 'react-router';
+import { createContext } from "react-router";
 
 // Define typed context
 type SharedData = {
@@ -507,7 +521,7 @@ const fetchDataMiddleware: Route.MiddlewareFunction = async (
     getRent(params.rentId),
     getBalance(session.user.id),
   ]);
-  
+
   context.set(sharedDataContext, { rent, balance });
   return next();
 };
@@ -720,7 +734,7 @@ export function toPagination<T extends Id>({
   items,
   limit,
   cursor,
-  direction = 'forward',
+  direction = "forward",
 }: ToPaginationParams<T>): PaginationProps<T> {
   // Processes results, detects extra item, reverses for backward nav
 }
@@ -761,7 +775,7 @@ The `toPagination` utility implements correct cursor pagination logic:
 
 ## Van card recipe
 
-`vanCard` Panda recipe in `app/features/vans/components/van-card-recipe.ts` maps `listingChrome` (`AVAILABLE` / `IN_REPAIR` / `ON_SALE` / `NEW`) to border/wash tokens. Morph name lives on React `<ViewTransition name={\`card-${van.id}\`}>` (not inline CSS). List cards also apply `scrollReveal` (`lift` vans, `sweep` transactions, `tilt` reviews).
+`vanCard` Panda recipe in `app/features/vans/components/van-card-recipe.ts` maps `listingChrome` (`AVAILABLE` / `IN_REPAIR` / `ON_SALE` / `NEW`) to border/wash tokens. Morph name lives on React `ViewTransition` (`name={\`card-${van.id}\`}`), not inline CSS. List cards also apply `scrollReveal`: lift for vans, sweep for transactions, tilt for reviews.
 
 ```tsx
 <ViewTransition {...viewTransitionShare} name={`card-${van.id}`}>
@@ -777,7 +791,7 @@ The `toPagination` utility implements correct cursor pagination logic:
 ```tsx
 <VanDetailCard navItems={navItems} van={van}>
   <Outlet />
-</VanDetailCard>
+</VanDetailCard>;
 ```
 
 - **Layout** — `app/routes/host/vans/index.tsx` loads the van and builds nav items
@@ -799,7 +813,7 @@ import { Activity } from "react";
 
 <Activity mode={onFirstPage ? "visible" : "hidden"}>
   <VanForm {...formProps} />
-</Activity>
+</Activity>;
 ```
 
 Host vans hide the add form off the first page (`app/routes/host/host-vans.tsx`). Hidden Activity keeps the form mounted without prerendering host van detail tabs.
@@ -815,9 +829,12 @@ import { ViewTransition } from "react";
 import { viewTransitionHero } from "~/components/view-transition-share";
 import { chromeViewTransitionName } from "~/components/view-transition-names";
 
-<ViewTransition {...viewTransitionHero} name={chromeViewTransitionName.homeImage}>
+<ViewTransition
+  {...viewTransitionHero}
+  name={chromeViewTransitionName.homeImage}
+>
   <HomePage />
-</ViewTransition>
+</ViewTransition>;
 ```
 
 `fadeSlide` covers auth title/footer, sortable titles, public van detail, and host van footer. `fadeSlideSubtle` covers deferred list enter/exit. `hero` covers home/about page enter/exit. Pagination page slides and theme morph (`THEME_TRANSITION_TYPE`) keep local recipes.
@@ -831,7 +848,7 @@ import { chromeViewTransitionName } from "~/components/view-transition-names";
 Meta tags use React 19 native elements and the shared `SeoHead` component for full SEO coverage:
 
 ```tsx
-import { SeoHead } from '~/seo/seo-head';
+import { SeoHead } from "~/seo/seo-head";
 
 export default function Home() {
   return (
@@ -866,7 +883,7 @@ export default function MyComponent({ items }) {
 React 19's `useOptimistic` hook provides instant visual feedback for user interactions, particularly useful for filter toggles and search:
 
 ```tsx
-import { useOptimistic } from 'react';
+import { useOptimistic } from "react";
 
 const [optimisticValue, toggleOptimistic] = useOptimistic(
   initialValue,
@@ -874,20 +891,30 @@ const [optimisticValue, toggleOptimistic] = useOptimistic(
 );
 
 // Immediate UI update, actual state update debounced
-toggleOptimistic({ type: 'toggle' });
+toggleOptimistic({ type: "toggle" });
 ```
 
 **Benefits:** Instant feedback with lower opacity indicators, reduced perceived latency, improved UX with debounced server updates.
 
 ### Lazy Loading with React.lazy()
 
-Heavy chart UI is code-split using `React.lazy()` and `Suspense` via `LazyMoneyTimeline` → `money-timeline.tsx` (`@chartlite/react`; no `.client` suffix):
+Heavy chart UI is code-split using `React.lazy()` and `Suspense` via `LazyMoneyTimeline` → `money-timeline.tsx`. Client loads `@chartlite/react`; SSR resolves Chartlite to `scripts/worker-empty-stubs/chartlite.ts` so the Worker never ships the plotter:
 
 ```tsx
-const MoneyTimelineChart = lazy(() => import("./money-timeline"));
+const MoneyTimelineChart = import.meta.env.SSR
+  ? null
+  : lazy(() => import("./money-timeline"));
 
 <Suspense fallback={<MoneyTimelineSkeleton />}>
-  <MoneyTimelineChart series={series} />
+  {MoneyTimelineChart ? (
+    <MoneyTimelineChart
+      data={data}
+      inflowLabel={inflowLabel}
+      outflowLabel={outflowLabel}
+    />
+  ) : (
+    <MoneyTimelineSkeleton />
+  )}
 </Suspense>;
 ```
 
@@ -901,7 +928,7 @@ Host rental-activity / reviews / wallet-activity return critical summary data im
   fallback={<TransactionListSkeleton />}
   resolve={pagePromise}
   renderProps={renderIncomeItemProps}
-/>
+/>;
 ```
 
 Money routes share one timeline: SQL aggregates by period and type (`resolveChartContext`, `periodSqlFor`, `toMoneyTimeline`), zero-fills empty buckets, and colours bars with `chart.inflow` / `chart.outflow` plus a cumulative net line. Reviews skip the chart library entirely — `RatingMix` tallies star glyphs from `COUNT … GROUP BY rating`. Skeletons mirror the live layout so the lazy swap does not shift.

@@ -5,7 +5,8 @@ import { grid } from "styled-system/patterns";
 import { VanType } from "~/db/enums";
 import { VAN_TYPE_VALUES } from "~/features/vans/schema";
 import type { Prettify } from "~/types";
-import { FilterOption, type FilterTone } from "./filter-option";
+import type { FilterTone } from "./filter-option";
+import { FilterOption } from "./filter-option";
 import type { VanTypeFilterSelection, VanTypeFilterToggle } from "./types";
 
 type VanTypeFilterSectionProps = Prettify<

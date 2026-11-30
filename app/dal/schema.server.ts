@@ -1,4 +1,5 @@
-import { brand, type InferOutput, pipe, regex, string } from "valibot";
+import type { InferOutput } from "valibot";
+import { brand, pipe, regex, string } from "valibot";
 
 /** RFC 9562 UUID v7: version nibble `7`, RFC 4122 variant `8|9|a|b`. */
 const UUID_V7_REGEX =

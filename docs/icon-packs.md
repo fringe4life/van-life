@@ -3,7 +3,7 @@
 **Date:** 2026-08-29. **Status:** historical — the comparison below is why the pack was dropped, not a recommendation. No icon package ships; see §6.
 Stack: React Router 8 + Vite 8 (Rolldown) + React 19 SPA. Package examined: [`lucide-react`](https://www.npmjs.com/package/lucide-react) **1.34.0** (ISC). Official guide: [Lucide for React](https://lucide.dev/guide/packages/lucide-react).
 
-**See also:** [`docs/research/svg-optimisation.md`](./research/svg-optimisation.md) — what the owned glyph set actually costs once it ships (45% of `/`'s HTML is inline SVG, and 18.2 kB of that is class text), why a `<use>` sprite cannot keep per-part animation, and what SVGO would and would not be safe on. This file covers *which pack*; that one covers *how the glyphs we now own are optimised and delivered*.
+**See also:** [`docs/research/svg-optimisation.md`](./research/svg-optimisation.md) — what the owned glyph set actually costs once it ships (45% of `/`'s HTML is inline SVG, and 18.2 kB of that is class text), why a `<use>` sprite cannot keep per-part animation, and what SVGO would and would not be safe on. This file covers _which pack_; that one covers _how the glyphs we now own are optimised and delivered_.
 
 Question: named imports from a huge icon barrel — does Vite “go over all of them”? Should this app switch packs for tree-shaking or hamburger morph?
 
@@ -11,13 +11,13 @@ Question: named imports from a huge icon barrel — does Vite “go over all of 
 
 Named imports from `"lucide-react"` only:
 
-| File | Icons |
-|------|--------|
-| [`app/features/vans/components/van-filters/van-filters.tsx`](../app/features/vans/components/van-filters/van-filters.tsx) | `FilterIcon` |
-| [`app/features/navigation/utils/get-nav-items.tsx`](../app/features/navigation/utils/get-nav-items.tsx) | `Info`, `LogIn`, `LogOut`, `Truck`, `User` |
-| [`app/features/host/components/review/rating-stars.tsx`](../app/features/host/components/review/rating-stars.tsx) | `StarIcon` |
-| [`app/components/status-button.tsx`](../app/components/status-button.tsx) | `Check`, `Loader2`, `X` |
-| [`app/features/host/constants/host-nav-items.tsx`](../app/features/host/constants/host-nav-items.tsx) | `ArrowRightLeft`, `Car`, `KeySquare`, `LayoutDashboard`, `SquarePlus`, `Star`, `Wallet` |
+| File                                                                                                                      | Icons                                                                                   |
+| ------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| [`app/features/vans/components/van-filters/van-filters.tsx`](../app/features/vans/components/van-filters/van-filters.tsx) | `FilterIcon`                                                                            |
+| [`app/features/navigation/utils/get-nav-items.tsx`](../app/features/navigation/utils/get-nav-items.tsx)                   | `Info`, `LogIn`, `LogOut`, `Truck`, `User`                                              |
+| [`app/features/host/components/review/rating-stars.tsx`](../app/features/host/components/review/rating-stars.tsx)         | `StarIcon`                                                                              |
+| [`app/components/status-button.tsx`](../app/components/status-button.tsx)                                                 | `Check`, `Loader2`, `X`                                                                 |
+| [`app/features/host/constants/host-nav-items.tsx`](../app/features/host/constants/host-nav-items.tsx)                     | `ArrowRightLeft`, `Car`, `KeySquare`, `LayoutDashboard`, `SquarePlus`, `Star`, `Wallet` |
 
 Pagination used to sit in that table (`ChevronLeftIcon` / `ChevronRightIcon`). It no longer imports from the pack: the pager arrows are [`chevron-icon.tsx`](../app/components/icons/chevron-icon.tsx) with `morph="arrow"` (#432 / #433). The barbs close and the shaft grows on hover and focus-visible; a press adds three thin speed lines out of the tail, 28ms apart, plus a 9% stretch along the travel. They run off `data-pulse`, which is the pending direction the pager already tracks — no timer, so the burst is as long as the page actually takes and no longer. The limit control's density marks are [`rows-icon.tsx`](../app/components/icons/rows-icon.tsx) (#434 – #437).
 
@@ -29,7 +29,7 @@ The status button was the last consumer. [`status-icon.tsx`](../app/components/i
 
 **Not lucide:** [`app/navigation/components/hamburger-icon.tsx`](../app/navigation/components/hamburger-icon.tsx) — two `<line>`s, Tailwind `transform-view` (`transform-box: view-box`), `origin-center`, `group-has-open` translate+rotate to X. Lucide `Menu` / `X` cannot do independent bar morph without custom SVG (see below).
 
-**Not icons:** [`public/rvMask.min.svg`](../public/rvMask.min.svg) (~22 KB SVGO’d mask, `md:mask-[url(/rvMask.min.svg)]` on home) and [`public/cloud-5.svg`](../public/cloud-5.svg) (<1 KB, `viewBox` + one minified path, about-page mask). Illustrations / masks, not 24×24 stroke UI icons. An icon pack will never replace them.
+**Not icons:** [`public/rv-mask.min.svg`](../public/rv-mask.min.svg) (~22 KB SVGO’d mask, `md:mask-[url(/rv-mask.min.svg)]` on home) and [`public/cloud-5.svg`](../public/cloud-5.svg) (<1 KB, `viewBox` + one minified path, about-page mask). Illustrations / masks, not 24×24 stroke UI icons. An icon pack will never replace them.
 
 ---
 
@@ -52,11 +52,11 @@ Official: ES modules, named import, **runtime** tree-shake — only imported ico
 
 Two different costs:
 
-| Layer | What happens | Ships to browser? |
-|-------|----------------|-------------------|
-| **Vite / Rolldown parse** | Barrel is a giant re-export list. Vite: importing one API from a barrel can still **fetch/transform every re-exported file** because of possible side effects ([Avoid barrel files](https://vite.dev/guide/performance)). Lucide maintainers agree: barrel parse slows builds even when tree-shake works ([lucide#3354](https://github.com/lucide-icons/lucide/issues/3354)). | No |
-| **Production tree-shake** | With `sideEffects: false`, unused `export { default as Foo } from './icons/foo.mjs'` should not appear in client JS. Official claim: only imported icons. | Only used icons + shared `Icon` / `createLucideIcon` |
-| **Typecheck** | `from "lucide-react"` pulls the fat `.d.ts`. Possible `tsc` cost; not measured here. | No |
+| Layer                      | What happens                                                                                                                                                                                                                                                                                                                                                                                                                            | Ships to browser?                                        |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------- |
+| **Vite / Rolldown parse**  | Barrel is a giant re-export list. Vite: importing one API from a barrel can still **fetch/transform every re-exported file** because of possible side effects ([Avoid barrel files](https://vite.dev/guide/performance)). Lucide maintainers agree: barrel parse slows builds even when tree-shake works ([lucide#3354](https://github.com/lucide-icons/lucide/issues/3354)).                                                           | No                                                       |
+| **Production tree-shake**  | With `sideEffects: false`, unused `export { default as Foo } from './icons/foo.mjs'` should not appear in client JS. Official claim: only imported icons.                                                                                                                                                                                                                                                                               | Only used icons + shared `Icon` / `createLucideIcon`     |
+| **Typecheck**              | `from "lucide-react"` pulls the fat `.d.ts`. Possible `tsc` cost; not measured here.                                                                                                                                                                                                                                                                                                                                                    | No                                                       |
 | **`lucide-react/dynamic`** | **Not a font.** [`DynamicIcon`](https://lucide.dev/guide/react/advanced/dynamic-icon-component) + `dynamicIconImports` (lazy `import()` per icon). Official caveats: **all icons imported at build**, extra chunks/requests, flash, SSR care. `dynamic.js` exists because **`exports` was reverted** — broke Cloudflare/Vercel/Netlify workers ([PR #2814](https://github.com/lucide-icons/lucide/pull/2814), comment in `dynamic.js`). | If used: runtime loader + N chunks. **Do not use here.** |
 
 **Icon fonts:** not `lucide-react`. [`lucide-static`](https://lucide.dev/guide/packages/lucide-static) ships SVG files, sprite, **icon font**, and SVG strings. Different package, larger unpack (~48 MB on latest).
@@ -89,14 +89,14 @@ Tailwind `transform-view` maps to CSS **`transform-box: view-box`**. [CSS Transf
 
 ### Other stroke packs (same morph story)
 
-| Pack | Inner SVG (typical) | Morph-friendly? |
-|------|---------------------|-----------------|
+| Pack                  | Inner SVG (typical)                                                                                                                                                                                                                                                                                                                                                                       | Morph-friendly? |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
 | **Heroicons** outline | Official copy-paste: one `<path>` ([README](https://github.com/tailwindlabs/heroicons#readme)). `bars-3.svg` is **one path** with three `M…H` segments ([src](https://github.com/tailwindlabs/heroicons/blob/v2.2.0/src/24/outline/bars-3.svg)). Independent bar CSS = **no**. Outline vs solid are **separate imports** (`@heroicons/react/24/outline` vs `24/solid`), not a morph. MIT. |
-| **Phosphor** | 256 viewBox, weights (`thin`…`duotone`) via **prop**, not CSS bar morph. README shows SMIL as **slotted children** (`<animate>`, `<animateTransform>`) — compositor, not first-class menu↔x. MIT. |
-| **Tabler** | Stroke 24 grid, React wrapper (`size`/`color`/`stroke`). Same class of path icons. MIT. |
-| **Radix Icons** | **15×15** crisp set ([README](https://github.com/radix-ui/icons#readme)). Smaller set, still path icons. MIT. |
-| **Remix Icon** | 24 grid, outline + filled. npm package is primarily **webfont + CSS** (`import 'remixicon/fonts/remixicon.css'`, `<i class="ri-…">`) ([README](https://github.com/Remix-Design/RemixIcon#readme)). Apache-2.0. Font ≠ per-bar SVG. |
-| **Iconoir** | 24 grid, `iconoir-react` components + `IconoirProvider`. MIT. |
+| **Phosphor**          | 256 viewBox, weights (`thin`…`duotone`) via **prop**, not CSS bar morph. README shows SMIL as **slotted children** (`<animate>`, `<animateTransform>`) — compositor, not first-class menu↔x. MIT.                                                                                                                                                                                         |
+| **Tabler**            | Stroke 24 grid, React wrapper (`size`/`color`/`stroke`). Same class of path icons. MIT.                                                                                                                                                                                                                                                                                                   |
+| **Radix Icons**       | **15×15** crisp set ([README](https://github.com/radix-ui/icons#readme)). Smaller set, still path icons. MIT.                                                                                                                                                                                                                                                                             |
+| **Remix Icon**        | 24 grid, outline + filled. npm package is primarily **webfont + CSS** (`import 'remixicon/fonts/remixicon.css'`, `<i class="ri-…">`) ([README](https://github.com/Remix-Design/RemixIcon#readme)). Apache-2.0. Font ≠ per-bar SVG.                                                                                                                                                        |
+| **Iconoir**           | 24 grid, `iconoir-react` components + `IconoirProvider`. MIT.                                                                                                                                                                                                                                                                                                                             |
 
 **Material Symbols** ([Google Fonts guide](https://developers.google.com/fonts/docs/material_symbols)): **variable font** axes `FILL`, `wght`, `GRAD`, `opsz`. FILL 0↔1 is a **glyph fill** transition, not two SVG lines. Ligatures (`menu` text → glyph). Apache-2.0. Subset with `icon_names` or you load thousands of glyphs (their numbers: default ~295 KB vs subset ~1.7 KB; full variable axes can be **MB**).
 
@@ -126,18 +126,18 @@ SVG 1.1 defines SMIL-in-SVG ([animate](https://www.w3.org/TR/SVG11/animate.html)
 
 Typical **used-icon** payload: small SVG path data + one React wrapper (`createElement` per inner node). Lucide `X`: two paths. Wrapper is shared (`Icon` + `createLucideIcon` + `mergeClasses` + context read). N icons ≈ N path tables + 1 wrapper copy (deduped).
 
-| Package (latest at research time) | Tree-shake story | Unpack (npm `dist`) | React wrapper |
-|-----------------------------------|------------------|---------------------|---------------|
-| **lucide-react 1.34.0** | `sideEffects: false`, per-file icons, **barrel entry**, **no exports** | ~31 MB / 4110 files / 2035 icon `.mjs` | Yes (`Icon` + context) |
-| **@heroicons/react** | `exports` for `./24/outline/*` etc. Official: import from `@heroicons/react/24/solid` ([README](https://github.com/tailwindlabs/heroicons#readme)) | ~3.7 MB / 5183 files | Per-icon component |
-| **@phosphor-icons/react** | Claims tree-shake; **docs warn** main import can **transpile 9000+ modules** in dev. Fix: `@phosphor-icons/react/dist/csr/BellSimple` or Next `optimizePackageImports` ([README](https://github.com/phosphor-icons/react#readme)). `exports` includes `./dist/icons/*`, `./ssr` | ~33 MB / 9089 files | Yes + `IconContext`; SSR build **drops** context |
-| **@tabler/icons-react** | ESM, named import, **no exports** (same barrel class as Lucide) | ~66 MB / 12386 files | Yes |
-| **@radix-ui/react-icons** | ESM `dist/react-icons.esm.js`, `sideEffects: false`, small set | ~3.4 MB / 332 files | Yes |
-| **remixicon** | Font + CSS first; SVG files on the site | ~14 MB / 3245 files | Not the React-component model |
-| **iconoir-react** | ESM barrels `./` `./regular` `./solid` | ~6.4 MB / 3363 files | Yes + `IconoirProvider` |
-| **unplugin-icons** | **Build-time only used icons**; Iconify JSON as **devDep** ([README](https://github.com/unplugin/unplugin-icons)) | plugin ~64 KB; `@iconify/json` is large on disk, not in client | Compiler emits components |
-| **@iconify/react** | Runtime API / offline data | ~211 KB / 16 files (component, not the icon corpus) | One `Icon` + fetch |
-| **lucide-static** | SVG / font / strings; not React | ~48 MB | None |
+| Package (latest at research time) | Tree-shake story                                                                                                                                                                                                                                                                | Unpack (npm `dist`)                                            | React wrapper                                    |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------ |
+| **lucide-react 1.34.0**           | `sideEffects: false`, per-file icons, **barrel entry**, **no exports**                                                                                                                                                                                                          | ~31 MB / 4110 files / 2035 icon `.mjs`                         | Yes (`Icon` + context)                           |
+| **@heroicons/react**              | `exports` for `./24/outline/*` etc. Official: import from `@heroicons/react/24/solid` ([README](https://github.com/tailwindlabs/heroicons#readme))                                                                                                                              | ~3.7 MB / 5183 files                                           | Per-icon component                               |
+| **@phosphor-icons/react**         | Claims tree-shake; **docs warn** main import can **transpile 9000+ modules** in dev. Fix: `@phosphor-icons/react/dist/csr/BellSimple` or Next `optimizePackageImports` ([README](https://github.com/phosphor-icons/react#readme)). `exports` includes `./dist/icons/*`, `./ssr` | ~33 MB / 9089 files                                            | Yes + `IconContext`; SSR build **drops** context |
+| **@tabler/icons-react**           | ESM, named import, **no exports** (same barrel class as Lucide)                                                                                                                                                                                                                 | ~66 MB / 12386 files                                           | Yes                                              |
+| **@radix-ui/react-icons**         | ESM `dist/react-icons.esm.js`, `sideEffects: false`, small set                                                                                                                                                                                                                  | ~3.4 MB / 332 files                                            | Yes                                              |
+| **remixicon**                     | Font + CSS first; SVG files on the site                                                                                                                                                                                                                                         | ~14 MB / 3245 files                                            | Not the React-component model                    |
+| **iconoir-react**                 | ESM barrels `./` `./regular` `./solid`                                                                                                                                                                                                                                          | ~6.4 MB / 3363 files                                           | Yes + `IconoirProvider`                          |
+| **unplugin-icons**                | **Build-time only used icons**; Iconify JSON as **devDep** ([README](https://github.com/unplugin/unplugin-icons))                                                                                                                                                               | plugin ~64 KB; `@iconify/json` is large on disk, not in client | Compiler emits components                        |
+| **@iconify/react**                | Runtime API / offline data                                                                                                                                                                                                                                                      | ~211 KB / 16 files (component, not the icon corpus)            | One `Icon` + fetch                               |
+| **lucide-static**                 | SVG / font / strings; not React                                                                                                                                                                                                                                                 | ~48 MB                                                         | None                                             |
 
 **Icon font vs SVG:** one `.woff2` vs N components. Font: ligatures/`currentColor` via `color`; screen readers may **speak ligature text** (`menu`) unless `aria-hidden` / visually hidden text. Lucide React defaults `aria-hidden="true"` unless `aria-label` / `<title>` ([a11y](https://lucide.dev/guide/react/advanced/accessibility)). Material Symbols docs push `icon_names` subset and ligatures vs codepoints ([guide](https://developers.google.com/fonts/docs/material_symbols)).
 
@@ -149,7 +149,7 @@ Typical **used-icon** payload: small SVG path data + one React wrapper (`createE
 
 Different problem from icon-grid stroke icons.
 
-- **`rvMask.min.svg`:** ~22 KB in `public/` (was ~58 KB after the first SVGO pass; original editor export ~181 KB: `enable-background`, `xml:space="preserve"`, high-precision decimals). Home CSS mask fetches this file.
+- **`rv-mask.min.svg`:** ~22 KB in `public/` (was ~58 KB after the first SVGO pass; original editor export ~181 KB: `enable-background`, `xml:space="preserve"`, high-precision decimals). Home CSS mask fetches this file.
 - **`cloud-5.svg`:** <1 KB in `public/` — `viewBox="0 0 1280 717"`, single transformed/minified `<path>` (no potrace `<metadata>`, no `preserveAspectRatio`, no `<g translate/scale>`). Tiny vs rvMask; still illustration, not a 24×24 icon.
 
 Why SVG files bloat ([SVGO](https://github.com/svg/svgo) `preset-default`): editor metadata (`removeMetadata`, `removeEditorsNSData`, `removeDoctype`, `removeComments`), unused groups (`collapseGroups`, `removeEmptyContainers`), extra precision (`cleanupNumericValues`, `convertPathData`), unused IDs, hidden elems. Inkscape/Illustrator namespaces. Embedded rasters (`<image>`) if present. Path **count** and **decimal places** dominate.
@@ -176,7 +176,7 @@ Tools: [SVGO](https://svgo.dev/docs/preset-default/) (official Node CLI; default
 
 ## 6. What this repo does instead of a pack
 
-**No icon package ships here.** Every glyph is a vendored inline SVG component in [`app/components/icons/`](../app/components/icons), 33 components across 25 modules, built on `IconShell` in [`icon.tsx`](../app/components/icons/icon.tsx). `lucide-react` is not a dependency; the whole set is 6,484 B gzip of client JS. The pack comparison above is kept as the record of *why* — not as a live recommendation.
+**No icon package ships here.** Every glyph is a vendored inline SVG component in [`app/components/icons/`](../app/components/icons), 33 components across 25 modules, built on `IconShell` in [`icon.tsx`](../app/components/icons/icon.tsx). `lucide-react` is not a dependency; the whole set is 6,484 B gzip of client JS. The pack comparison above is kept as the record of _why_ — not as a live recommendation.
 
 The properties that decided it, in the order they mattered:
 
@@ -189,7 +189,7 @@ Still true, and still worth knowing:
 
 - **Do not** add a sprite pipeline or `unplugin-icons`. A `<use>` reference puts its content in a shadow tree where host selectors do not match, which would kill every per-part animation here; see [`docs/research/svg-optimisation.md`](./research/svg-optimisation.md) §2 for the spec quotes and the measurements.
 - **Do not** switch to Phosphor / Tabler / Heroicons for tree-shake or animation. Same static-path limitation, worse barrels.
-- **Do not** replace `rvMask` / `cloud-5` with an icon pack. `rvMask.min.svg` is ~22 KB. `cloud-5.svg` is already <1 KB. They are masks, not 24×24 stroke UI glyphs.
+- **Do not** replace `rvMask` / `cloud-5` with an icon pack. `rv-mask.min.svg` is ~22 KB. `cloud-5.svg` is already <1 KB. They are masks, not 24×24 stroke UI glyphs.
 - **Keep** [`hamburger-icon.tsx`](../app/navigation/components/hamburger-icon.tsx) inside the icon set's conventions even though it predates it: two `<line>`s, CSS transform, no pack can do that morph.
 - **Do not** add SVGO or SVGR steps: the path data is generated from geometry constants at module load, and `preset-default` would merge paths, flatten animation groups and prefix the class names the stylesheet keys on. The conservative allowlist, if one is ever needed, is in the research doc §4.4.
 
@@ -197,19 +197,19 @@ The open questions left in this area — markup weight, geometry freezing and a 
 
 ### Pack comparison (serious candidates)
 
-| Pack | Tree-shake story | Animatability | License | React package |
-|------|------------------|---------------|---------|---------------|
-| Lucide | Per-icon files; **barrel** entry; `sideEffects: false`; no `exports` | Stroke 24; inner paths, no per-child classes; not morph-designed | ISC | `lucide-react` |
-| Heroicons | **Subpath exports** (`24/outline/*`) | Outline/solid separate; hamburger = 1 path | MIT | `@heroicons/react` |
-| Phosphor | Deep `/dist/csr/…` or pay barrel tax | Weights + optional SMIL children; 256 grid | MIT | `@phosphor-icons/react` |
-| Tabler | Named ESM, **no exports**, huge unpack | Stroke 24, same as Lucide | MIT | `@tabler/icons-react` |
-| Radix Icons | Small ESM bundle | 15×15 paths | MIT | `@radix-ui/react-icons` |
-| Remix Icon | Font CSS (or raw SVG from site) | Font, not bar morph | Apache-2.0 | `remixicon` (font) |
-| Iconoir | ESM barrels + provider | Stroke 24 | MIT | `iconoir-react` |
-| Material Symbols | One font; **subset** or huge | Variable axes (FILL etc.), not SVG children | Apache-2.0 | font / SVG from Google |
-| Iconify + unplugin-icons | **Used icons only** at compile | Whatever the SVG is | MIT (plugin) | `unplugin-icons` + `@iconify-json/*` |
-| @iconify/react | Runtime API | Same | MIT | `@iconify/react` |
-| Local SVG + SVGR | Only imported files | You control nodes | your files | `vite-plugin-svgr` |
+| Pack                     | Tree-shake story                                                     | Animatability                                                    | License      | React package                        |
+| ------------------------ | -------------------------------------------------------------------- | ---------------------------------------------------------------- | ------------ | ------------------------------------ |
+| Lucide                   | Per-icon files; **barrel** entry; `sideEffects: false`; no `exports` | Stroke 24; inner paths, no per-child classes; not morph-designed | ISC          | `lucide-react`                       |
+| Heroicons                | **Subpath exports** (`24/outline/*`)                                 | Outline/solid separate; hamburger = 1 path                       | MIT          | `@heroicons/react`                   |
+| Phosphor                 | Deep `/dist/csr/…` or pay barrel tax                                 | Weights + optional SMIL children; 256 grid                       | MIT          | `@phosphor-icons/react`              |
+| Tabler                   | Named ESM, **no exports**, huge unpack                               | Stroke 24, same as Lucide                                        | MIT          | `@tabler/icons-react`                |
+| Radix Icons              | Small ESM bundle                                                     | 15×15 paths                                                      | MIT          | `@radix-ui/react-icons`              |
+| Remix Icon               | Font CSS (or raw SVG from site)                                      | Font, not bar morph                                              | Apache-2.0   | `remixicon` (font)                   |
+| Iconoir                  | ESM barrels + provider                                               | Stroke 24                                                        | MIT          | `iconoir-react`                      |
+| Material Symbols         | One font; **subset** or huge                                         | Variable axes (FILL etc.), not SVG children                      | Apache-2.0   | font / SVG from Google               |
+| Iconify + unplugin-icons | **Used icons only** at compile                                       | Whatever the SVG is                                              | MIT (plugin) | `unplugin-icons` + `@iconify-json/*` |
+| @iconify/react           | Runtime API                                                          | Same                                                             | MIT          | `@iconify/react`                     |
+| Local SVG + SVGR         | Only imported files                                                  | You control nodes                                                | your files   | `vite-plugin-svgr`                   |
 
 ---
 

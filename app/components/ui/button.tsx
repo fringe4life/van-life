@@ -1,6 +1,7 @@
 import type { ComponentProps } from "react";
 import { cx } from "styled-system/css/cx";
-import { type ButtonVariantProps, buttonVariants } from "./button-variants";
+import type { ButtonVariantProps } from "./button-variants";
+import { buttonVariants } from "./button-variants";
 
 function Button({
   className,

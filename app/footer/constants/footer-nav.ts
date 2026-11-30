@@ -1,4 +1,5 @@
-import { href, type LinkProps } from "react-router";
+import type { LinkProps } from "react-router";
+import { href } from "react-router";
 
 interface FooterLink {
   label: string;

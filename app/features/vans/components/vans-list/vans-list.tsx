@@ -1,8 +1,6 @@
 import { useQueryStates } from "nuqs";
-import {
-  startTransition as startReactTransition,
-  type TransitionStartFunction,
-} from "react";
+import type { TransitionStartFunction } from "react";
+import { startTransition as startReactTransition } from "react";
 import { useLocation } from "react-router";
 import { css } from "styled-system/css/css";
 import { cx } from "styled-system/css/cx";

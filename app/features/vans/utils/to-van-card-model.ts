@@ -1,10 +1,9 @@
-import {
-  type HostVanListItem,
-  isPendingVan,
-  ListingChrome,
-  type PendingVan,
-  type VanWithChrome,
+import type {
+  HostVanListItem,
+  PendingVan,
+  VanWithChrome,
 } from "~/features/vans/types";
+import { isPendingVan, ListingChrome } from "~/features/vans/types";
 import type { UUIDv7 } from "~/types/ids.server";
 
 function pendingToVanCardModel(pending: PendingVan): VanWithChrome {

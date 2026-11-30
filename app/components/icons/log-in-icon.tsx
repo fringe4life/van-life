@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import { css } from "styled-system/css/css";
-import { type IconProps, IconShell } from "./icon";
+import type { IconProps } from "./icon";
+import { IconShell } from "./icon";
 
 /*
  * Sign in. Door on the right, arrow travelling into it. The arrow is the

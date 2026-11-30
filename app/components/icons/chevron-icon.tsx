@@ -1,7 +1,8 @@
 import type { ReactElement } from "react";
 import { css } from "styled-system/css/css";
 import { cx } from "styled-system/css/cx";
-import { type IconProps, IconShell } from "./icon";
+import type { IconProps } from "./icon";
+import { IconShell } from "./icon";
 
 /*
  * One chevron for every surface that needs one (#458): the host mobile trigger

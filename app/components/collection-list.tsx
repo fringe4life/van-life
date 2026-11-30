@@ -1,5 +1,6 @@
 import type { ElementType } from "react";
-import { ItemList, type ItemListProps } from "~/components/item-list";
+import type { ItemListProps } from "~/components/item-list";
+import { ItemList } from "~/components/item-list";
 import { OutcomeState } from "~/components/outcome-state";
 import type { CollectionOutcomeProps } from "~/components/types";
 import type { Items } from "~/pagination/types";

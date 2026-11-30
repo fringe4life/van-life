@@ -68,7 +68,7 @@ const HomeImage = () => (
   <div
     className={css({
       inset: 0,
-      maskImage: { md: "url(/rvMask.min.svg)" },
+      maskImage: { md: "url(/rv-mask.min.svg)" },
       maskPosition: "right",
       maskRepeat: "no-repeat",
       maskSize: "cover",

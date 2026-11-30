@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-03. Stack: React Router 8 + Vite 8.3.5 (Rolldown) + React 19 + Panda CSS 2.4, deployed to Cloudflare Workers static assets.
 Tracks: [#412](https://github.com/fringe4life/van-life/issues/412) (custom SVG system) → [#413](https://github.com/fringe4life/van-life/issues/413) (foundation). This document is the evidence behind the research umbrella filed under #413.
-Companion: [`docs/icon-packs.md`](../icon-packs.md) covers *which pack* to use (settled: none). This covers *how the glyphs we now own are optimised and delivered*.
+Companion: [`docs/icon-packs.md`](../icon-packs.md) covers _which pack_ to use (settled: none). This covers _how the glyphs we now own are optimised and delivered_.
 
 ## The question
 
@@ -14,14 +14,14 @@ The set is 33 hand-authored glyph components on `IconShell` with per-part Panda 
 
 ## TL;DR
 
-| # | Finding | Consequence |
-|---|---|---|
-| 1 | Inline is not a size decision. A `<use>` sprite **cannot** be styled from the host document — SVG 2 puts the clone in a use-element shadow tree, and host selectors do not match inside it. | The 33-glyph system cannot move to a sprite or `<use>` without losing every per-part hover/focus/pressed animation. Not a trade-off worth pricing. |
-| 2 | There is no "inline once, render many" for the DOM. Each instance clones its own nodes; the *module* is already shared (one component, many render sites). | Nothing to gain: `ChevronIcon` is imported once and rendered 3×. That is already the win. |
-| 3 | **Total glyph JS is 38.9 kB minified / 6.5 kB gzip** for all 35 exports, React and Panda runtime excluded. | The entire icon set costs less than one font file. JS size is not the problem to solve. |
-| 4 | **The real cost is the markup**: 19 inline SVGs on `/` are **26,445 of 58,725 HTML bytes (45%)**, of which **18,160 bytes are class attribute text** — Panda atomic names on every part of every instance. | That is the optimisation target, and it is not SVG-specific: it is the cost of expressing interactions as atomic class lists. |
-| 5 | Path data is **1.5 kB total across 26 modules**, because most `d` values are computed at module load from geometry constants, not written as literals. | SVGO has almost nothing to bite on. A path-minification pass is worth a rounding pass at most, and it must not touch element structure. |
-| 6 | **Panda's own config shortens those class names.** `hash: { className: true }` cuts the sampled class text by **69%** and the stylesheet by **22% raw**; renaming conditions to one character cuts a further **32%** of what remains. Both are one-file changes. | Do these before considering any structural rewrite. Note they are a raw-byte win with near-zero gzip win — see §3.1. |
+| #   | Finding                                                                                                                                                                                                                                                          | Consequence                                                                                                                                        |
+| --- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Inline is not a size decision. A `<use>` sprite **cannot** be styled from the host document — SVG 2 puts the clone in a use-element shadow tree, and host selectors do not match inside it.                                                                      | The 33-glyph system cannot move to a sprite or `<use>` without losing every per-part hover/focus/pressed animation. Not a trade-off worth pricing. |
+| 2   | There is no "inline once, render many" for the DOM. Each instance clones its own nodes; the _module_ is already shared (one component, many render sites).                                                                                                       | Nothing to gain: `ChevronIcon` is imported once and rendered 3×. That is already the win.                                                          |
+| 3   | **Total glyph JS is 38.9 kB minified / 6.5 kB gzip** for all 35 exports, React and Panda runtime excluded.                                                                                                                                                       | The entire icon set costs less than one font file. JS size is not the problem to solve.                                                            |
+| 4   | **The real cost is the markup**: 19 inline SVGs on `/` are **26,445 of 58,725 HTML bytes (45%)**, of which **18,160 bytes are class attribute text** — Panda atomic names on every part of every instance.                                                       | That is the optimisation target, and it is not SVG-specific: it is the cost of expressing interactions as atomic class lists.                      |
+| 5   | Path data is **1.5 kB total across 26 modules**, because most `d` values are computed at module load from geometry constants, not written as literals.                                                                                                           | SVGO has almost nothing to bite on. A path-minification pass is worth a rounding pass at most, and it must not touch element structure.            |
+| 6   | **Panda's own config shortens those class names.** `hash: { className: true }` cuts the sampled class text by **69%** and the stylesheet by **22% raw**; renaming conditions to one character cuts a further **32%** of what remains. Both are one-file changes. | Do these before considering any structural rewrite. Note they are a raw-byte win with near-zero gzip win — see §3.1.                               |
 
 **Direction: keep inline components. Spend the effort on markup weight, not on delivery — and start with Panda's own config, not with hand-written CSS.** Follow-ups are filed as children of #465.
 
@@ -29,14 +29,14 @@ The set is 33 hand-authored glyph components on `IconShell` with per-part Panda 
 
 Levers A–C landed (`hash: true`, 3-char conditions, `IconShell` presentation attrs → CSS). Numbers vs the §1 baseline below; full write-up was posted on #466.
 
-| Metric | Baseline (2026-11-03) | After A–C | Δ |
-| --- | ---: | ---: | ---: |
-| `app-*.css` raw | 114,440 | **88,585** | **−23%** |
-| `app-*.css` gzip-9 | 21,772 | **24,762** | **+14%** (accepted hash trade-off) |
-| `/` class-attr text | 18,160 | **7,060** | **−61%** |
-| `/` SVG share of HTML | 45% | **36%** | — |
-| Longest class attribute | 611 | **136** | −78% (under-100 / lever D skipped) |
-| All 35 glyphs (React/Panda external) | 38,917 / 6,484 | **37,210 / 6,629** | raw −4% |
+| Metric                               | Baseline (2026-11-03) |          After A–C |                                  Δ |
+| ------------------------------------ | --------------------: | -----------------: | ---------------------------------: |
+| `app-*.css` raw                      |               114,440 |         **88,585** |                           **−23%** |
+| `app-*.css` gzip-9                   |                21,772 |         **24,762** | **+14%** (accepted hash trade-off) |
+| `/` class-attr text                  |                18,160 |          **7,060** |                           **−61%** |
+| `/` SVG share of HTML                |                   45% |            **36%** |                                  — |
+| Longest class attribute              |                   611 |            **136** | −78% (under-100 / lever D skipped) |
+| All 35 glyphs (React/Panda external) |        38,917 / 6,484 | **37,210 / 6,629** |                            raw −4% |
 
 Post-ship hygiene ([#496](https://github.com/fringe4life/van-life/issues/496)): glyph accents read `glyph.amber` / `glyph.sky` (not palette primitives); app CSS helpers import leaf `styled-system/css/{css,cx,…}` modules so clean builds no longer print `panda_call_unextractable` on generated `cva.js` / `sva.js`. Decision notes live in [`DESIGN.md`](../../DESIGN.md).
 
@@ -48,14 +48,14 @@ Measured on `feat/custom-svg-icons` (2026-11-03) with `bun run build` and the ru
 
 ### 1.1 Build output
 
-| Artefact | Raw | Gzip |
-|---|---:|---:|
-| `app-*.css` (the whole atomic sheet) | 114,440 B | 21,772 B |
-| `entry.client-*.js` | 224.69 kB | 70.61 kB |
-| `chevron-icon-*.js` (chunk) | 3.76 kB | 1.39 kB |
-| `status-button-*.js` (chunk, 3 glyphs) | 4.86 kB | 2.08 kB |
-| `star-icon-*.js` (chunk) | 2.80 kB | 1.13 kB |
-| `icon-*.js` (the shell) | 0.91 kB | 0.59 kB |
+| Artefact                               |       Raw |     Gzip |
+| -------------------------------------- | --------: | -------: |
+| `app-*.css` (the whole atomic sheet)   | 114,440 B | 21,772 B |
+| `entry.client-*.js`                    | 224.69 kB | 70.61 kB |
+| `chevron-icon-*.js` (chunk)            |   3.76 kB |  1.39 kB |
+| `status-button-*.js` (chunk, 3 glyphs) |   4.86 kB |  2.08 kB |
+| `star-icon-*.js` (chunk)               |   2.80 kB |  1.13 kB |
+| `icon-*.js` (the shell)                |   0.91 kB |  0.59 kB |
 
 All 35 glyph exports bundled together, minified, with `react`, `react/*` and `styled-system/*` external: **38,917 B / 6,484 B gzip**. In the real build those bytes are split across the route chunks that import them, so no page pays for the full set.
 
@@ -63,10 +63,10 @@ All 35 glyph exports bundled together, minified, with `react`, `react/*` and `st
 
 Server-rendered HTML fetched from the dev server:
 
-| Route | HTML bytes | `<svg>` instances | SVG markup | Share of document | Class-attribute text |
-|---|---:|---:|---:|---:|---:|
-| `/` | 58,725 | 19 | 26,445 B | **45%** | 18,160 B across 69 attributes |
-| `/vans` | 134,371 | 22 | 33,698 B | 25% | — |
+| Route   | HTML bytes | `<svg>` instances | SVG markup | Share of document |          Class-attribute text |
+| ------- | ---------: | ----------------: | ---------: | ----------------: | ----------------------------: |
+| `/`     |     58,725 |                19 |   26,445 B |           **45%** | 18,160 B across 69 attributes |
+| `/vans` |    134,371 |                22 |   33,698 B |               25% |                             — |
 
 On `/`, the average `class` attribute inside a glyph is **263 characters**, and there are 22 distinct class strings across 69 attributes — i.e. a handful of long strings repeated many times. A single ray group in the van glyph serialises as:
 
@@ -86,13 +86,13 @@ Compression rescue: the 26,445 bytes of SVG gzip to **1,977 B (7.5%)**. So the w
 
 ### 1.3 Glyph CSS cost
 
-| Metric | Value |
-|---|---:|
-| Rules in the sheet (rule terminators) | 1,752 |
-| `@keyframes` total | 49 |
-| Glyph keyframes (`icon-*`, `van-*`, `status-*`, `page-*`) | 34, totalling 3,125 B (2.7% of the sheet) |
-| `prefers-reduced-motion` media blocks | 2, totalling 1,852 B |
-| Animation declarations | 86, of which 62 reference a glyph keyframe |
+| Metric                                                    |                                      Value |
+| --------------------------------------------------------- | -----------------------------------------: |
+| Rules in the sheet (rule terminators)                     |                                      1,752 |
+| `@keyframes` total                                        |                                         49 |
+| Glyph keyframes (`icon-*`, `van-*`, `status-*`, `page-*`) |  34, totalling 3,125 B (2.7% of the sheet) |
+| `prefers-reduced-motion` media blocks                     |                       2, totalling 1,852 B |
+| Animation declarations                                    | 86, of which 62 reference a glyph keyframe |
 
 The stylesheet is the cheap half of the system. 34 keyframes cost 3.1 kB raw and compress well.
 
@@ -122,13 +122,13 @@ What crosses the boundary: **inherited** properties (`color`, so `currentColor` 
 
 An **external** sprite (`<use href="sprite.svg#id">`) is worse: the referenced content belongs to another document, and `<use>` permits no cross-origin request, with no defined opt-in (`crossorigin` does not exist for `<use>`) — [SVG 2 §5.5](https://www.w3.org/TR/SVG/struct.html), [MDN](https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/use). Firefox has a reported [Bugzilla 1999686](https://bugzilla.mozilla.org/show_bug.cgi?id=1999686) case of host selectors reaching into an external clone; Chrome and Safari differ. That is an implementation divergence, not a contract to build on.
 
-**Instances are not free.** Every engine deep-clones the referenced subtree per `<use>`: Blink (`svg_use_element.cc`), WebKit [`SVGUseElement.cpp`](https://github.com/WebKit/WebKit/blob/main/Source/WebCore/svg/SVGUseElement.cpp) ("It's expensive to re-clone the entire tree every time."), Gecko (`CloneWithChildren`). The savings would be in *authored markup*, not in rendered nodes. Chrome's own icon guidance reports only "a small performance advantage" for inline SVG in a stress test at thousands of icons — [Chrome for Developers: icons](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-atoms/icons).
+**Instances are not free.** Every engine deep-clones the referenced subtree per `<use>`: Blink (`svg_use_element.cc`), WebKit [`SVGUseElement.cpp`](https://github.com/WebKit/WebKit/blob/main/Source/WebCore/svg/SVGUseElement.cpp) ("It's expensive to re-clone the entire tree every time."), Gecko (`CloneWithChildren`). The savings would be in _authored markup_, not in rendered nodes. Chrome's own icon guidance reports only "a small performance advantage" for inline SVG in a stress test at thousands of icons — [Chrome for Developers: icons](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-atoms/icons).
 
 Note that #412 already lists "no sprite pipeline" as a non-goal. This document does not overturn that; it gives the reason, and prices the alternative.
 
 ### Where `<img>` / CSS masks would be legitimate
 
-`<img src>` or `mask-image` is a fine delivery for a **static silhouette with no per-part state**: it is one replaced element, its internals never enter the page DOM, and the file caches separately ([MDN: replaced elements](https://developer.mozilla.org/en-US/docs/Glossary/Replaced_elements)). That is exactly what `public/rvMask.min.svg` and `public/cloud-5.svg` are, and why they should stay as files.
+`<img src>` or `mask-image` is a fine delivery for a **static silhouette with no per-part state**: it is one replaced element, its internals never enter the page DOM, and the file caches separately ([MDN: replaced elements](https://developer.mozilla.org/en-US/docs/Glossary/Replaced_elements)). That is exactly what `public/rv-mask.min.svg` and `public/cloud-5.svg` are, and why they should stay as files.
 
 It is not fine for an interactive glyph: `<img>` internals cannot be styled or animated from the page at all, and `currentColor` cannot reach them. Splitting the set — 10 static glyphs as images, 23 animated ones inline — would buy a few kilobytes and buy two systems, two a11y paths and two ways to be wrong. Not recommended.
 
@@ -138,27 +138,27 @@ It is not fine for an interactive glyph: `<img>` internals cannot be styled or a
 
 Ranked by measured impact, not by how interesting the technique is:
 
-| Lever | Measured effect | Verdict |
-|---|---|---|
-| `hash: { className: true }` in `panda.config.ts` | class text −69%, built CSS −22% raw, gzip roughly flat | **Do this first.** One line, site-wide, not icon-specific — see §3.1 |
-| One-character condition names in `theme/conditions.ts` | class text −32% on `/` | Second. Mechanical rename, keeps the atomic model — see §3.1 |
-| Per-part atomic class strings in HTML | 18,160 B on `/` (31% of the document) before either lever | The bigger hammer, only if the two above leave it too heavy. See §4.1 |
-| Repeated root boilerplate on `IconShell` | ~225 B per instance, 19 instances ≈ 4.3 kB/page, of which `fill`/`stroke`/`stroke-width`/`stroke-linecap`/`stroke-linejoin` are all expressible in CSS | Worth a class; `viewBox` must stay an attribute |
-| Whole-set JS | 6.5 kB gzip for all 35 glyphs; chunk raw bytes fall ~8–27% under `hash` | Already negligible; a budget guard, not a project |
-| Path data | 1.5 kB of literals total; rounding to 1 dp changes 3.1% of that | Noise. Do not run SVGO over computed geometry for size |
-| Glyph keyframes in CSS | 3,125 B raw / 34 keyframes | Already cheap; Panda already drops unreferenced ones |
-| Delivery as files/sprite | ~2 kB gzip per page at most, and breaks §2 | Do not |
+| Lever                                                  | Measured effect                                                                                                                                        | Verdict                                                               |
+| ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------- |
+| `hash: { className: true }` in `panda.config.ts`       | class text −69%, built CSS −22% raw, gzip roughly flat                                                                                                 | **Do this first.** One line, site-wide, not icon-specific — see §3.1  |
+| One-character condition names in `theme/conditions.ts` | class text −32% on `/`                                                                                                                                 | Second. Mechanical rename, keeps the atomic model — see §3.1          |
+| Per-part atomic class strings in HTML                  | 18,160 B on `/` (31% of the document) before either lever                                                                                              | The bigger hammer, only if the two above leave it too heavy. See §4.1 |
+| Repeated root boilerplate on `IconShell`               | ~225 B per instance, 19 instances ≈ 4.3 kB/page, of which `fill`/`stroke`/`stroke-width`/`stroke-linecap`/`stroke-linejoin` are all expressible in CSS | Worth a class; `viewBox` must stay an attribute                       |
+| Whole-set JS                                           | 6.5 kB gzip for all 35 glyphs; chunk raw bytes fall ~8–27% under `hash`                                                                                | Already negligible; a budget guard, not a project                     |
+| Path data                                              | 1.5 kB of literals total; rounding to 1 dp changes 3.1% of that                                                                                        | Noise. Do not run SVGO over computed geometry for size                |
+| Glyph keyframes in CSS                                 | 3,125 B raw / 34 keyframes                                                                                                                             | Already cheap; Panda already drops unreferenced ones                  |
+| Delivery as files/sprite                               | ~2 kB gzip per page at most, and breaks §2                                                                                                             | Do not                                                                |
 
 ### 3.1 Panda's own levers (measured)
 
 `Config extends CodegenOptions`, so `hash` is a **top-level** config key. `codegen: { hash: true }` is accepted silently and does nothing — `Config` has no `codegen` key, and the rendered markup came back byte-identical (verified, not assumed).
 
-| Lever | Sample (9 glyphs) | Built CSS | gzip |
-|---|---|---|---|
-| baseline | 9,224 B class text, longest attribute 611 chars | 114,440 B | 21,772 B |
+| Lever                       | Sample (9 glyphs)                                                               | Built CSS           | gzip                                                               |
+| --------------------------- | ------------------------------------------------------------------------------- | ------------------- | ------------------------------------------------------------------ |
+| baseline                    | 9,224 B class text, longest attribute 611 chars                                 | 114,440 B           | 21,772 B                                                           |
 | `hash: { className: true }` | **2,815 B (−69%)**, longest attribute 250 chars; markup 14,053 → 7,644 B (−46%) | **89,170 B (−22%)** | 22,575 B (**+803 B, +3.7%**); sampled markup 2,401 → 2,382 (−19 B) |
-| 1-char condition names | `/` projected: class text 18,160 → 12,339 (−32%), document 58,725 → 52,904 | flat | flat |
-| 3-char condition names | `/` projected: class text 18,160 → 13,339 (−24%) | flat | flat |
+| 1-char condition names      | `/` projected: class text 18,160 → 12,339 (−32%), document 58,725 → 52,904      | flat                | flat                                                               |
+| 3-char condition names      | `/` projected: class text 18,160 → 13,339 (−24%)                                | flat                | flat                                                               |
 
 Notes:
 
@@ -196,7 +196,7 @@ Instead of every part carrying its full condition matrix inline, emit one short 
 
 The `<path d>` values are produced by `buildChevron`, `layoutRows`, `buildRays`, `pointAt`, etc., each already rounding with `Math.round(v * 100) / 100`. SVGO's `convertPathData` default is `floatPrecision: 3` ([svgo docs](https://svgo.dev/docs/plugins/convertPathData/)); ours are effectively at 2 dp. Measured: 1 dp rounding would change 46 of 1,496 path bytes (3.1%). There is nothing here worth a build step.
 
-The geometry helpers do have a real *readability* cost (chevron is the largest single glyph module at 3.8 kB min / 1.2 kB gzip, larger than its markup justifies) — but that is a source-structure question, not an SVG-delivery one.
+The geometry helpers do have a real _readability_ cost (chevron is the largest single glyph module at 3.8 kB min / 1.2 kB gzip, larger than its markup justifies) — but that is a source-structure question, not an SVG-delivery one.
 
 ### 4.4 SVGO over the sources: what it would break
 
@@ -204,18 +204,18 @@ SVGO cannot read TSX (it takes SVG markup strings; `--js2svg` is serialisation f
 
 If it were run, `preset-default` contains plugins that would silently break this set ([preset-default list](https://svgo.dev/docs/preset-default/)):
 
-| Plugin | Effect | Safe here? |
-|---|---|---|
-| `mergePaths` | Merges adjacent sibling `<path>`s with matching attributes ([source](https://github.com/svg/svgo/blob/main/plugins/mergePaths.js)) | **No** — destroys per-part targeting (barbs, streaks, shaft) |
-| `collapseGroups` | Unwraps/attribute-shifts `<g>` ([docs](https://svgo.dev/docs/plugins/collapseGroups/)) | **No** — `<g class={burst}>`, `signInArrow`, `chevronBody` are animation targets and `fill-box` reference boxes |
-| `convertShapeToPath` / `convertEllipseToCircle` | Changes element type | **No** — `<rect>` bars and the spinner `<circle>` are selected/positioned as authored |
-| `moveElemsAttrsToGroup` / `moveGroupAttrsToElems` | Moves attributes across the tree | **No** — same reason |
-| `removeHiddenElems` | Removes `opacity: 0` elements | **No** — several glyphs *start* hidden and animate in (`streakPulse`, `shaftReveal`, van beams) |
-| `removeUselessStrokeAndFill` | Drops "redundant" stroke/fill | **No** — attributes are the rest state that animation overrides |
-| `inlineStyles` / `minifyStyles` | Operates on in-document `<style>` | Inert (we have none), but would break if CSS were moved into the SVG |
-| `convertColors` | Shortens colours; `currentColor` option defaults `false` | Safe **only** with `currentColor` conversion left off ([docs](https://svgo.dev/docs/plugins/convertColors/)) |
-| `cleanupIds` / `prefixIds` | Minifies/prefixes ids **and classes** | **No** — SVGR enables `prefixIds` implicitly, which would rename `class` values out from under the stylesheet ([SVGR options](https://react-svgr.com/docs/options/)) |
-| `removeViewBox` | Removes `viewBox` | Never — "This plugin prevents SVGs from scaling" ([docs](https://svgo.dev/docs/plugins/removeViewBox/)) |
+| Plugin                                            | Effect                                                                                                                             | Safe here?                                                                                                                                                           |
+| ------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `mergePaths`                                      | Merges adjacent sibling `<path>`s with matching attributes ([source](https://github.com/svg/svgo/blob/main/plugins/mergePaths.js)) | **No** — destroys per-part targeting (barbs, streaks, shaft)                                                                                                         |
+| `collapseGroups`                                  | Unwraps/attribute-shifts `<g>` ([docs](https://svgo.dev/docs/plugins/collapseGroups/))                                             | **No** — `<g class={burst}>`, `signInArrow`, `chevronBody` are animation targets and `fill-box` reference boxes                                                      |
+| `convertShapeToPath` / `convertEllipseToCircle`   | Changes element type                                                                                                               | **No** — `<rect>` bars and the spinner `<circle>` are selected/positioned as authored                                                                                |
+| `moveElemsAttrsToGroup` / `moveGroupAttrsToElems` | Moves attributes across the tree                                                                                                   | **No** — same reason                                                                                                                                                 |
+| `removeHiddenElems`                               | Removes `opacity: 0` elements                                                                                                      | **No** — several glyphs _start_ hidden and animate in (`streakPulse`, `shaftReveal`, van beams)                                                                      |
+| `removeUselessStrokeAndFill`                      | Drops "redundant" stroke/fill                                                                                                      | **No** — attributes are the rest state that animation overrides                                                                                                      |
+| `inlineStyles` / `minifyStyles`                   | Operates on in-document `<style>`                                                                                                  | Inert (we have none), but would break if CSS were moved into the SVG                                                                                                 |
+| `convertColors`                                   | Shortens colours; `currentColor` option defaults `false`                                                                           | Safe **only** with `currentColor` conversion left off ([docs](https://svgo.dev/docs/plugins/convertColors/))                                                         |
+| `cleanupIds` / `prefixIds`                        | Minifies/prefixes ids **and classes**                                                                                              | **No** — SVGR enables `prefixIds` implicitly, which would rename `class` values out from under the stylesheet ([SVGR options](https://react-svgr.com/docs/options/)) |
+| `removeViewBox`                                   | Removes `viewBox`                                                                                                                  | Never — "This plugin prevents SVGs from scaling" ([docs](https://svgo.dev/docs/plugins/removeViewBox/))                                                              |
 
 SVGO has no knowledge of external CSS, so it cannot know a class is targeted. There is no official claim for typical size reduction, and the savings it does advertise come from editor metadata that hand-authored TSX does not carry ([SVGO introduction](https://svgo.dev/docs/introduction/)).
 
@@ -225,11 +225,11 @@ SVGO has no knowledge of external CSS, so it cannot know a class is targeted. Th
 
 For completeness, since "use Vite's built-in static bundling" was part of the question:
 
-| Mode | What happens | Fit |
-|---|---|---|
-| `import url from "./x.svg"` | Emitted as a hashed asset URL; below `assetsInlineLimit` (default **4096 B**) it becomes a base64 data URL — [Vite assets](https://vite.dev/guide/assets), [build options](https://vite.dev/config/build-options) | An `<img>`-grade delivery: no `currentColor`, no per-part CSS. Wrong tool for interactive glyphs |
-| `?url` / `?raw` / `?inline` / `?no-inline` | Explicit control of the same pipelines ([Vite assets](https://vite.dev/guide/assets)) | Same limitation |
-| `?react` via `vite-plugin-svgr` | Transforms the file into a component; plugin sets `enforce: "pre"` to pre-empt Vite's asset handling; **SVGO is not enabled by default**, you must add `@svgr/plugin-svgo` to `svgrOptions.plugins` ([README](https://github.com/pd4d10/vite-plugin-svgr)) | Would reintroduce a build step to author what we already author by hand, and the JSX would carry no per-part classes unless injected by a custom template |
+| Mode                                       | What happens                                                                                                                                                                                                                                               | Fit                                                                                                                                                       |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `import url from "./x.svg"`                | Emitted as a hashed asset URL; below `assetsInlineLimit` (default **4096 B**) it becomes a base64 data URL — [Vite assets](https://vite.dev/guide/assets), [build options](https://vite.dev/config/build-options)                                          | An `<img>`-grade delivery: no `currentColor`, no per-part CSS. Wrong tool for interactive glyphs                                                          |
+| `?url` / `?raw` / `?inline` / `?no-inline` | Explicit control of the same pipelines ([Vite assets](https://vite.dev/guide/assets))                                                                                                                                                                      | Same limitation                                                                                                                                           |
+| `?react` via `vite-plugin-svgr`            | Transforms the file into a component; plugin sets `enforce: "pre"` to pre-empt Vite's asset handling; **SVGO is not enabled by default**, you must add `@svgr/plugin-svgo` to `svgrOptions.plugins` ([README](https://github.com/pd4d10/vite-plugin-svgr)) | Would reintroduce a build step to author what we already author by hand, and the JSX would carry no per-part classes unless injected by a custom template |
 
 Hashed asset names (`assets/[name]-[hash][extname]`) plus `_headers` `Cache-Control: public, max-age=31556952, immutable` is the correct pattern **for real static SVG files**; Cloudflare's default for static assets is `public, max-age=0, must-revalidate`, and `_headers` overrides it ([Cloudflare Pages headers](https://developers.cloudflare.com/pages/configuration/headers/), [Workers static asset headers](https://developers.cloudflare.com/workers/static-assets/headers/)). Our glyphs ride inside hashed JS chunks already, so this changes nothing for them.
 
@@ -311,7 +311,7 @@ The projection columns for `/` scale the measured class-text ratio onto the page
 - MDN `<use>` — https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/use
 - WebKit `SVGUseElement.cpp`; Blink `svg_use_element.cc`; Gecko `SVGUseElement.cpp` (`CloneWithChildren`)
 - Mozilla Bugzilla 1999686 (external `<use>` style leakage, engine divergence)
-- Chrome for Developers, *Using and managing icons* (inline vs embedded, caching, small inline advantage at scale)
+- Chrome for Developers, _Using and managing icons_ (inline vs embedded, caching, small inline advantage at scale)
 - MDN: replaced elements, `aria-hidden`, `pathLength`, `stroke-dasharray`, HTTP compression, `mask-image`
 - web.dev: scope and complexity of style calculations; text compression
 - React: `renderToString` (SVG markup ships in server HTML), `ReactFiberConfigDOM` (`createElementNS` for SVG)

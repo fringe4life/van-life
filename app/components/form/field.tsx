@@ -1,9 +1,5 @@
-import {
-  type ComponentProps,
-  type ReactNode,
-  useId,
-  ViewTransition,
-} from "react";
+import type { ComponentProps, ReactNode } from "react";
+import { useId, ViewTransition } from "react";
 import { css } from "styled-system/css/css";
 import { cx } from "styled-system/css/cx";
 import { vstack } from "styled-system/patterns";

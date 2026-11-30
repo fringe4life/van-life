@@ -1,4 +1,5 @@
-import { type ReactNode, ViewTransition } from "react";
+import type { ReactNode } from "react";
+import { ViewTransition } from "react";
 import { viewTransition } from "styled-system/css/view-transition";
 import { grid } from "styled-system/patterns";
 import {

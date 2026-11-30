@@ -9,13 +9,13 @@
 
 **Defer a full migration.** Vite+’s auto-migrator is built for ESLint/Prettier/Vitest consolidation. van-life already avoided that trio (Biome + `bun test`), so the biggest “one CLI replaces N tools” wins do not land for free. Bun as package manager is supported; Bun as the `vp test` runtime is not—keep `bun test` via `vp run` if adopting any of Vite+.
 
-| Area | Vite+ default | van-life | Fit |
-| --- | --- | --- | --- |
-| Package manager | Bun supported for `vp install` / add / remove | Bun | Good |
-| Lint / format | Oxlint + Oxfmt; ESLint/Prettier auto-migrated | Biome / Ultracite | Manual only |
-| Tests | `vp test` = Node-hosted Vitest | `bun test` + happy-dom + Testing Library | Keep Bun via `vp run` |
-| Hooks | Own `vp staged` / hooks; Husky left alone | husky + lint-staged | Manual if changing |
-| Dev / build | `vp dev` / `vp build` (Vite + Rolldown) | Already Vite 8 + Cloudflare + RR framework | Possible, needs validation |
+| Area            | Vite+ default                                 | van-life                                   | Fit                        |
+| --------------- | --------------------------------------------- | ------------------------------------------ | -------------------------- |
+| Package manager | Bun supported for `vp install` / add / remove | Bun                                        | Good                       |
+| Lint / format   | Oxlint + Oxfmt; ESLint/Prettier auto-migrated | Biome / Ultracite                          | Manual only                |
+| Tests           | `vp test` = Node-hosted Vitest                | `bun test` + happy-dom + Testing Library   | Keep Bun via `vp run`      |
+| Hooks           | Own `vp staged` / hooks; Husky left alone     | husky + lint-staged                        | Manual if changing         |
+| Dev / build     | `vp dev` / `vp build` (Vite + Rolldown)       | Already Vite 8 + Cloudflare + RR framework | Possible, needs validation |
 
 ---
 
@@ -31,7 +31,7 @@ Config is meant to live in one root `vite.config.ts` (`test`, `lint`, `fmt`, `ru
 
 ## Bun: package manager yes, `vp test` runtime no
 
-**Package manager.** PR [#1005](https://github.com/voidzero-dev/vite-plus/pull/1005) adds Bun as a first-class package manager (detect `packageManager`, `bun.lock` / `bun.lockb`, `bunfig.toml`). Explicit scope: *“Bun is added only as a package manager and runtime support is not planned.”* Site copy lists `pnpm` / `npm` / `yarn` / `bun` for installs ([viteplus.dev](https://viteplus.dev/)).
+**Package manager.** PR [#1005](https://github.com/voidzero-dev/vite-plus/pull/1005) adds Bun as a first-class package manager (detect `packageManager`, `bun.lock` / `bun.lockb`, `bunfig.toml`). Explicit scope: _“Bun is added only as a package manager and runtime support is not planned.”_ Site copy lists `pnpm` / `npm` / `yarn` / `bun` for installs ([viteplus.dev](https://viteplus.dev/)).
 
 **Tests.** Official discussion [#2852](https://github.com/voidzero-dev/vite-plus/discussions/2852): Vite+ manages **Node** as the tool runtime; there is no setting that makes built-in Vite/Vitest a Bun process. `vp test` is always Vitest on managed Node ([test guide](https://viteplus.dev/guide/test)). To keep Bun’s test runner: put `"test": "bun test"` (or `test:bun`) in scripts and run **`vp run test`** / `vp run test:bun`—not `vp test`.
 
@@ -51,15 +51,15 @@ For van-life that means: Ultracite/Biome configs, scripts, and editor wiring wou
 
 ## Benefits vs this stack
 
-| Potential win | Relevance here |
-| --- | --- |
-| One `vp` entry + shared Vite config for test/lint/fmt | Partial: already one Vite app config; lint/test live outside Vite+ defaults |
-| ESLint/Prettier → Oxc speed | **Low**—already on Biome, not ESLint/Prettier |
-| Vitest sharing Vite transform/resolve | **Cost**, not win—would replace happy-dom + `bun test` unless dual suites |
-| Bun still as PM | **Real**—aligned with [#1005](https://github.com/voidzero-dev/vite-plus/pull/1005) |
-| `vp check` + tsgo type-aware lint | Interesting alongside TypeScript 7, but duplicates/competes with current Biome + `tsc`/doctor flows |
-| Task caching / `setup-vp` CI | Optional; happas found Bun-test cache savings tiny and skipped cross-job cache complexity ([happas](https://happas.jp/blog/en/post/1314/)) |
-| Framework plugins (Cloudflare, RR) | Claimed Vite-plugin meta-framework support ([viteplus.dev](https://viteplus.dev/)); still needs van-life-specific proof under `vite-plus` aliases |
+| Potential win                                         | Relevance here                                                                                                                                    |
+| ----------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| One `vp` entry + shared Vite config for test/lint/fmt | Partial: already one Vite app config; lint/test live outside Vite+ defaults                                                                       |
+| ESLint/Prettier → Oxc speed                           | **Low**—already on Biome, not ESLint/Prettier                                                                                                     |
+| Vitest sharing Vite transform/resolve                 | **Cost**, not win—would replace happy-dom + `bun test` unless dual suites                                                                         |
+| Bun still as PM                                       | **Real**—aligned with [#1005](https://github.com/voidzero-dev/vite-plus/pull/1005)                                                                |
+| `vp check` + tsgo type-aware lint                     | Interesting alongside TypeScript 7, but duplicates/competes with current Biome + `tsc`/doctor flows                                               |
+| Task caching / `setup-vp` CI                          | Optional; happas found Bun-test cache savings tiny and skipped cross-job cache complexity ([happas](https://happas.jp/blog/en/post/1314/))        |
+| Framework plugins (Cloudflare, RR)                    | Claimed Vite-plugin meta-framework support ([viteplus.dev](https://viteplus.dev/)); still needs van-life-specific proof under `vite-plus` aliases |
 
 ---
 

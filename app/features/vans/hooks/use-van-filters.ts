@@ -1,28 +1,26 @@
 import { useQueryStates } from "nuqs";
+import type { TransitionStartFunction } from "react";
 import {
   startTransition as startReactTransition,
-  type TransitionStartFunction,
   useEffect,
   useReducer,
   useRef,
   useState,
 } from "react";
 import type { VanType } from "~/db/enums";
-import {
-  VAN_STATE_FILTERS,
-  type VanStateFilterKey,
-} from "~/features/vans/components/van-filters/van-state-filter-config";
+import type { VanStateFilterKey } from "~/features/vans/components/van-filters/van-state-filter-config";
+import { VAN_STATE_FILTERS } from "~/features/vans/components/van-filters/van-state-filter-config";
+import type { VanFiltersDraftAction } from "~/features/vans/hooks/van-filters-draft-reducer";
 import {
   filterStateKey,
   planUrlDraftSync,
-  type VanFiltersDraftAction,
   vanFiltersDraftReducer,
 } from "~/features/vans/hooks/van-filters-draft-reducer";
 import { vansFilterUrlParsers } from "~/features/vans/parsers";
+import type { VanFilterUrlState } from "~/features/vans/utils/van-filter-url";
 import {
   activeFilterCount,
   snapshotFilterState,
-  type VanFilterUrlState,
 } from "~/features/vans/utils/van-filter-url";
 import {
   DEFAULT_CURSOR,

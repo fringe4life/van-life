@@ -1,5 +1,6 @@
 import type { ReactElement } from "react";
-import { type IconProps, IconShell } from "./icon";
+import type { IconProps } from "./icon";
+import { IconShell } from "./icon";
 import { moneyInflow, moneyOutflow } from "./money-ink";
 
 /*

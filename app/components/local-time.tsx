@@ -1,4 +1,5 @@
-import { type ComponentProps, Suspense, use } from "react";
+import type { ComponentProps } from "react";
+import { Suspense, use } from "react";
 import { browser } from "react-dom";
 import type { Prettify } from "~/types";
 

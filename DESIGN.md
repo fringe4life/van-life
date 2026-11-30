@@ -10,29 +10,29 @@ and a11y contracts live in the owning module. Long evidence lives in `docs/`.
 
 ## Sources
 
-| Need | Open |
-| --- | --- |
-| Panda API | Panda MCP |
-| Primitives, semantics, conditions, keyframes, view-transition bags, global CSS | `theme/` (wired by `panda.config.ts`) |
-| Light/dark preference cookie and `data-theme` | `app/theme/` — not the design vocabulary |
-| Layout helpers, skeleton | `app/styles.ts` |
-| Shared primitives | `app/components/ui` |
-| Glyphs | `app/components/icons` → [`docs/icon-packs.md`](./docs/icon-packs.md) |
-| Type evidence (stacks, weights, money) | [`docs/typography.md`](./docs/typography.md) |
-| Hand CSS outside Panda's object model | `app/app.css` — not a second token file |
-| Generated helpers | `styled-system/*` — import, never edit. CSS helpers: leaf paths (`styled-system/css/css`, `…/cx`, …), not the `css/index` barrel — barrel `export *` of `cva`/`sva` trips `panda_call_unextractable` under `@pandacss/vite` `transform: true` ([#496](https://github.com/fringe4life/van-life/issues/496), [dollar-holler#283](https://github.com/fringe4life/dollar-holler/issues/283)) |
+| Need                                                                           | Open                                                                                                                                                                                                                                                                                                                                                                                     |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Panda API                                                                      | Panda MCP                                                                                                                                                                                                                                                                                                                                                                                |
+| Primitives, semantics, conditions, keyframes, view-transition bags, global CSS | `theme/` (wired by `panda.config.ts`)                                                                                                                                                                                                                                                                                                                                                    |
+| Light/dark preference cookie and `data-theme`                                  | `app/theme/` — not the design vocabulary                                                                                                                                                                                                                                                                                                                                                 |
+| Layout helpers, skeleton                                                       | `app/styles.ts`                                                                                                                                                                                                                                                                                                                                                                          |
+| Shared primitives                                                              | `app/components/ui`                                                                                                                                                                                                                                                                                                                                                                      |
+| Glyphs                                                                         | `app/components/icons` → [`docs/icon-packs.md`](./docs/icon-packs.md)                                                                                                                                                                                                                                                                                                                    |
+| Type evidence (stacks, weights, money)                                         | [`docs/typography.md`](./docs/typography.md)                                                                                                                                                                                                                                                                                                                                             |
+| Hand CSS outside Panda's object model                                          | `app/app.css` — not a second token file                                                                                                                                                                                                                                                                                                                                                  |
+| Generated helpers                                                              | `styled-system/*` — import, never edit. CSS helpers: leaf paths (`styled-system/css/css`, `…/cx`, …), not the `css/index` barrel — barrel `export *` of `cva`/`sva` trips `panda_call_unextractable` under `@pandacss/vite` `transform: true` ([#496](https://github.com/fringe4life/van-life/issues/496), [dollar-holler#283](https://github.com/fringe4life/dollar-holler/issues/283)) |
 
 ## Colour
 
 Consume semantic roles from `theme/semantic-tokens.ts`. Primitives in
 `theme/tokens.ts` stay unread at call sites.
 
-- A strong fill *pairs* with its `.foreground` at the point of use.
+- A strong fill _pairs_ with its `.foreground` at the point of use.
 - Opacity lives in the token (`primary/90`), not a second translucent colour.
-- Colour always *pairs* with text, a glyph, a label, or a disabled state.
+- Colour always _pairs_ with text, a glyph, a label, or a disabled state.
 - Availability (`status.*`), van type (`type.*`), and action availability are
   three families — a visual change in one must not redefine another.
-- Orange is *earned*: action, route, rating, or deliberate emphasis.
+- Orange is _earned_: action, route, rating, or deliberate emphasis.
 - Glyph accents: `glyph.amber` (sun, star glint, wallet coin, van beam, package
   tape, search slash, alert mark) and `glyph.sky` (moon, monitor). Money marks
   stay on `chart.inflow` / `chart.outflow` via [`money-ink.ts`](./app/components/icons/money-ink.ts).
@@ -46,12 +46,12 @@ or a CSS function.
 Faces and weights are defined in `theme/tokens.ts`; the short roles below are
 the only ones. Evidence and per-face rounding: [`docs/typography.md`](./docs/typography.md).
 
-| Role | Treatment |
-| --- | --- |
-| Body / UI | `fontFamily: "sans"`; weights `normal` \| `medium` \| `bold` only |
-| Displayed money (`displayPrice()`) | `money` from [`figures.ts`](./app/components/ui/figures.ts) |
-| Aligned statistic (column or in-place update) | `tabularNums` from the same file |
-| Inline numeral or typed input | body face |
+| Role                                          | Treatment                                                         |
+| --------------------------------------------- | ----------------------------------------------------------------- |
+| Body / UI                                     | `fontFamily: "sans"`; weights `normal` \| `medium` \| `bold` only |
+| Displayed money (`displayPrice()`)            | `money` from [`figures.ts`](./app/components/ui/figures.ts)       |
+| Aligned statistic (column or in-place update) | `tabularNums` from the same file                                  |
+| Inline numeral or typed input                 | body face                                                         |
 
 Keep prose out of a `money` element — suffix and label get their own nodes.
 Money styles use `normal` or `bold` only. Metadata uses `muted.foreground`.
@@ -66,7 +66,7 @@ conditions over hand-written media queries.
   order is visual order. Intrinsic or data-flow grids stay on explicit placement.
 - Components that reflow inside a band use container queries against that band
   (`HostSummaryBand` / `summary`). Bound a middle step with a range condition;
-  state the numeric *basis* once in the header, not on every figure.
+  state the numeric _basis_ once in the header, not on every figure.
 - Shell breakouts and shared tracks: `gridMax`, `fullBleed`, `fullLayout`,
   `bgSkeleton` in `app/styles.ts`.
 

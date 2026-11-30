@@ -1,18 +1,8 @@
 import { useQueryStates } from "nuqs";
-import {
-  Activity,
-  type SubmitEventHandler,
-  useOptimistic,
-  useState,
-  useTransition,
-} from "react";
-import {
-  data,
-  href,
-  type ShouldRevalidateFunctionArgs,
-  useFetcher,
-  useLocation,
-} from "react-router";
+import type { SubmitEventHandler } from "react";
+import { Activity, useOptimistic, useState, useTransition } from "react";
+import type { ShouldRevalidateFunctionArgs } from "react-router";
+import { data, href, useFetcher, useLocation } from "react-router";
 import { css } from "styled-system/css/css";
 import { cx } from "styled-system/css/cx";
 import { grid } from "styled-system/patterns";
@@ -30,10 +20,8 @@ import { VanForm } from "~/features/host/components/van-form";
 import { HOST_VANS_EMPTY_MESSAGE } from "~/features/host/constants/constants";
 import { VanCard } from "~/features/vans/components/van-card";
 import { VanHeader } from "~/features/vans/components/van-header";
-import {
-  type HostVansListAction,
-  hostVansListReducer,
-} from "~/features/vans/hooks/host-vans-list-reducer";
+import type { HostVansListAction } from "~/features/vans/hooks/host-vans-list-reducer";
+import { hostVansListReducer } from "~/features/vans/hooks/host-vans-list-reducer";
 import { useDisplayHostVans } from "~/features/vans/hooks/use-display-host-vans";
 import { addVanSchema } from "~/features/vans/schema";
 import type {

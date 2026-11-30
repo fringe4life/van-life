@@ -11,7 +11,8 @@ import type {
   HostNavItem,
 } from "../../constants/host-nav-types";
 import { HostNavHeader } from "./host-nav-header";
-import { HostNavLink, type HostNavLinkProps } from "./host-nav-link";
+import type { HostNavLinkProps } from "./host-nav-link";
+import { HostNavLink } from "./host-nav-link";
 import {
   hostNavGroupClassName,
   hostNavListClassName,

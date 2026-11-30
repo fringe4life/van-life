@@ -1,8 +1,6 @@
 import type { ElementType, ReactNode } from "react";
-import {
-  CollectionList,
-  type CollectionListProps,
-} from "~/components/collection-list";
+import type { CollectionListProps } from "~/components/collection-list";
+import { CollectionList } from "~/components/collection-list";
 import { Pagination } from "~/pagination/components/pagination";
 import {
   PaginationOffsetTransition,

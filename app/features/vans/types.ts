@@ -1,5 +1,6 @@
 import type { VanModel } from "~/db/client.server";
-import { VanState, type VanType } from "~/db/enums";
+import type { VanType } from "~/db/enums";
+import { VanState } from "~/db/enums";
 import type { Prettify } from "~/types";
 
 export interface VanFilters {

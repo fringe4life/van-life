@@ -19,25 +19,25 @@ Smell-check of Van Life against [React Stinky](https://saschb2b.com/ai/skills/re
 
 **Resolved since last sweep:**
 
-| Old finding | Status |
-|-------------|--------|
+| Old finding                                                       | Status                                                                                       |
+| ----------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
 | `useHostWallet` props-in-state + `formData.get("type") as string` | **Gone.** Type derived: `typeOverride ?? formData.type ?? DEPOSIT`; `String(...)` on submit. |
-| `host-vans.tsx` `(vans ?? []) as HostVanListItem[]` | **Gone.** |
-| `UnsuccesfulState` typo | **Gone.** Replaced by `outcome-state/`. |
-| Auth page Card shell | **Gone.** Shared `AuthCard`. |
-| Auth form fetcher/status wiring | **Gone.** `useAuthForm` + `AuthForm`. |
-| Public vans `VanCard` `renderProps` | **Gone from route.** `createVansListCardProps` in `vans-list-card.tsx`. |
-| VanDetail rent CTA dup + lying cast | Still fixed. |
-| VanForm callback/cast soup | Still fixed. |
-| Van state-filter boolean pile | Still fixed (facet API). |
-| PendingUI dynamic `opacity-${…}` | Still fixed. |
-| Host van-detail nested ternary | Still fixed. |
-| Listed-vans empty copy drift | Still fixed (`HOST_VANS_EMPTY_MESSAGE`). |
-| `SearchInput` unlabeled + `handleKeyPress` | **Gone.** `aria-label="Search vans"`; handler `handleKeyDown`. |
-| Van-detail broken `sizes` + `alt={description}` | **Gone.** Valid `sizes`; `alt={name}` on detail + card. |
-| `VanCardProps.state` loose location state | **Gone.** Prop dropped (no call site used it). |
-| Wallet form hook-shaped props + ungrouped radios | **Gone.** Behavior props; `<fieldset>` + visually-hidden legend. |
-| `PendingUI` `Prettify` from `better-auth` | **Gone.** Import from `~/types`. |
+| `host-vans.tsx` `(vans ?? []) as HostVanListItem[]`               | **Gone.**                                                                                    |
+| `UnsuccesfulState` typo                                           | **Gone.** Replaced by `outcome-state/`.                                                      |
+| Auth page Card shell                                              | **Gone.** Shared `AuthCard`.                                                                 |
+| Auth form fetcher/status wiring                                   | **Gone.** `useAuthForm` + `AuthForm`.                                                        |
+| Public vans `VanCard` `renderProps`                               | **Gone from route.** `createVansListCardProps` in `vans-list-card.tsx`.                      |
+| VanDetail rent CTA dup + lying cast                               | Still fixed.                                                                                 |
+| VanForm callback/cast soup                                        | Still fixed.                                                                                 |
+| Van state-filter boolean pile                                     | Still fixed (facet API).                                                                     |
+| PendingUI dynamic `opacity-${…}`                                  | Still fixed.                                                                                 |
+| Host van-detail nested ternary                                    | Still fixed.                                                                                 |
+| Listed-vans empty copy drift                                      | Still fixed (`HOST_VANS_EMPTY_MESSAGE`).                                                     |
+| `SearchInput` unlabeled + `handleKeyPress`                        | **Gone.** `aria-label="Search vans"`; handler `handleKeyDown`.                               |
+| Van-detail broken `sizes` + `alt={description}`                   | **Gone.** Valid `sizes`; `alt={name}` on detail + card.                                      |
+| `VanCardProps.state` loose location state                         | **Gone.** Prop dropped (no call site used it).                                               |
+| Wallet form hook-shaped props + ungrouped radios                  | **Gone.** Behavior props; `<fieldset>` + visually-hidden legend.                             |
+| `PendingUI` `Prettify` from `better-auth`                         | **Gone.** Import from `~/types`.                                                             |
 
 ---
 
@@ -106,7 +106,6 @@ Smell-check of Van Life against [React Stinky](https://saschb2b.com/ai/skills/re
 - **Contract (JSDoc):** remount when `src` changes — pass `key={src}` / `key={imageUrl}`. `VanCard` already does. Not a code change.
 
 ---
-
 
 ### `app/routes/host/host-vans.tsx`
 
@@ -202,10 +201,10 @@ Smell-check of Van Life against [React Stinky](https://saschb2b.com/ai/skills/re
 ## Summary
 
 | Rating | Count |
-|--------|------:|
-| Rancid | 0 |
-| Funky | 7 |
-| Whiff | 3 |
+| ------ | ----: |
+| Rancid |     0 |
+| Funky  |     7 |
+| Whiff  |     3 |
 
 Open leftovers: outcome-action union; CustomLink/NavLink; host VanCard factories; collection gate; activity pages; 404 shell; `GenericComponent` on static lists; `CustomForm` className; pending `link: "#"`; generic error strings.
 

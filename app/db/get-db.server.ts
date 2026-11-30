@@ -1,5 +1,6 @@
 import { env } from "cloudflare:workers";
-import { type AppDb, createDb } from "./client.server";
+import type { AppDb } from "./client.server";
+import { createDb } from "./client.server";
 
 let instance: AppDb | undefined;
 

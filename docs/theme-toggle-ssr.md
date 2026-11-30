@@ -10,28 +10,28 @@
 
 Shipped theme work (#372) uses **CSS `light-dark()` semantic tokens** and optional **`data-theme` on `<html>`** for stored light/dark overrides. System preference needs **no** cookie and **no** blocking bootstrap script.
 
-| Piece | Code |
-| --- | --- |
-| Cookie + loader | [`app/theme/theme-cookie.server.ts`](../app/theme/theme-cookie.server.ts), root `loader` in [`app/root.tsx`](../app/root.tsx) |
-| Document attribute | [`htmlThemeAttribute()`](../app/theme/theme.ts) → `<html data-theme={…}>` only when light/dark is stored |
-| Colors | [`theme/semantic-tokens.ts`](../theme/semantic-tokens.ts) `light-dark(base, dark)`; [`theme/global-styles.ts`](../theme/global-styles.ts) `color-scheme: light dark` with `[data-theme]` overrides |
-| Client updates | [`applyDocumentTheme()`](../app/theme/theme.ts) sets/removes `data-theme`; toggle in [`theme-toggle.tsx`](../app/navigation/components/theme-toggle.tsx) |
-| View transition | [`theme-toggle-transition.ts`](../app/navigation/components/theme-toggle-transition.ts) + inner `data-theme` wrapper in `Layout` (see [`docs/react-view-transition.md`](./react-view-transition.md)) |
-| Removed | `theme-bootstrap.server.ts` stream inject — do not restore for new work |
+| Piece              | Code                                                                                                                                                                                                 |
+| ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Cookie + loader    | [`app/theme/theme-cookie.server.ts`](../app/theme/theme-cookie.server.ts), root `loader` in [`app/root.tsx`](../app/root.tsx)                                                                        |
+| Document attribute | [`htmlThemeAttribute()`](../app/theme/theme.ts) → `<html data-theme={…}>` only when light/dark is stored                                                                                             |
+| Colors             | [`theme/semantic-tokens.ts`](../theme/semantic-tokens.ts) `light-dark(base, dark)`; [`theme/global-styles.ts`](../theme/global-styles.ts) `color-scheme: light dark` with `[data-theme]` overrides   |
+| Client updates     | [`applyDocumentTheme()`](../app/theme/theme.ts) sets/removes `data-theme`; toggle in [`theme-toggle.tsx`](../app/navigation/components/theme-toggle.tsx)                                             |
+| View transition    | [`theme-toggle-transition.ts`](../app/navigation/components/theme-toggle-transition.ts) + inner `data-theme` wrapper in `Layout` (see [`docs/react-view-transition.md`](./react-view-transition.md)) |
+| Removed            | `theme-bootstrap.server.ts` stream inject — do not restore for new work                                                                                                                              |
 
 Older sections below still explain cookie/FOUC tradeoffs and historical bootstrap patterns for comparison.
 
 ## Repo context
 
-| Piece | This app |
-| --- | --- |
-| Router | `react-router` / `@react-router/dev` **8.3.1**, framework mode, `ssr: true` |
-| React | **19.3** canary |
-| Runtime | Cloudflare Workers (`workers/app.ts` → `createRequestHandler`) |
-| Styles | Panda CSS **2.0.0**; semantic tokens already use `_dark` |
-| Document shell | [`app/root.tsx`](../app/root.tsx) `Layout` export renders `<html data-theme>` when a stored override exists |
-| HTML stream | [`app/entry.server.tsx`](../app/entry.server.tsx) `handleRequest` — streams `ServerRouter` only (no theme bootstrap inject) |
-| Chrome layout | [`app/routes/layout/layout.tsx`](../app/routes/layout/layout.tsx) is **Nav / main / footer**, not the document |
+| Piece             | This app                                                                                                                                  |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| Router            | `react-router` / `@react-router/dev` **8.3.1**, framework mode, `ssr: true`                                                               |
+| React             | **19.3** canary                                                                                                                           |
+| Runtime           | Cloudflare Workers (`workers/app.ts` → `createRequestHandler`)                                                                            |
+| Styles            | Panda CSS **2.0.0**; semantic tokens already use `_dark`                                                                                  |
+| Document shell    | [`app/root.tsx`](../app/root.tsx) `Layout` export renders `<html data-theme>` when a stored override exists                               |
+| HTML stream       | [`app/entry.server.tsx`](../app/entry.server.tsx) `handleRequest` — streams `ServerRouter` only (no theme bootstrap inject)               |
+| Chrome layout     | [`app/routes/layout/layout.tsx`](../app/routes/layout/layout.tsx) is **Nav / main / footer**, not the document                            |
 | Public HTML cache | [`app/constants/cache-headers.ts`](../app/constants/cache-headers.ts) `PUBLIC_SHORT_CACHE_HEADERS` = `public, max-age=…` + `Vary: Cookie` |
 
 React Router 7 was the Remix merge. v8 is current. Cookie, `Layout`, and loader APIs cited below are the current docs at [reactrouter.com](https://reactrouter.com/). They do **not** mention “theme” or “dark mode” as a feature. Closest first-party hint: the root `Layout` example injects a CSS `--themeVar` from `useRouteLoaderData("root")`.
@@ -49,7 +49,7 @@ Classic `next-themes` flash:
 3. JS loads. `ThemeProvider` / `useEffect` reads `localStorage` and sets `class="dark"` or `data-theme`.
 4. Colors **jump**. If React’s VDOM still thinks there is no class, hydrate warns; `next-themes` tells you to put [`suppressHydrationWarning` on `<html>`](https://www.npmjs.com/package/next-themes) because it **mutates that node**.
 
-`next-themes` README is explicit: *“we cannot know the `theme` on the server, so it will always be `undefined` until mounted on the client.”* Toggle UI that reads `useTheme().theme` during SSR is hydration-unsafe.
+`next-themes` README is explicit: _“we cannot know the `theme` on the server, so it will always be `undefined` until mounted on the client.”_ Toggle UI that reads `useTheme().theme` during SSR is hydration-unsafe.
 
 That is the problem this app must not copy onto Cloudflare SSR.
 
@@ -90,10 +90,10 @@ This is the same shape as React Router’s own **user-prefs cookie** example ([s
 
 ## 3. Cookie vs `localStorage` (and the first-paint race)
 
-| Storage | On the Worker request? | Survives SSR? | First paint |
-| --- | --- | --- | --- |
-| `Cookie` | Yes — `request.headers.get("Cookie")` | Yes — class in HTML | Correct once cookie exists |
-| `localStorage` | **No** — browser only | No | Wrong until script/effect |
+| Storage        | On the Worker request?                | Survives SSR?       | First paint                |
+| -------------- | ------------------------------------- | ------------------- | -------------------------- |
+| `Cookie`       | Yes — `request.headers.get("Cookie")` | Yes — class in HTML | Correct once cookie exists |
+| `localStorage` | **No** — browser only                 | No                  | Wrong until script/effect  |
 
 `HttpOnly` cookies are **not** readable from `document.cookie` ([MDN `HttpOnly`](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie)). A blocking script **cannot** use an HttpOnly theme cookie. That is fine: if the cookie exists, SSR already painted correctly; the script is only for the no-cookie case (`matchMedia`). `remix-themes` uses `httpOnly: true` on its session cookie.
 
@@ -157,12 +157,12 @@ return data({ ok: true }, {
 
 ## 5. Where to set the class on `<html>`
 
-| Place | Verdict |
-| --- | --- |
-| [`app/root.tsx`](../app/root.tsx) **`Layout` export** | **Correct.** This is already the document. Add `className` / `data-theme` from `useRouteLoaderData("root")`. |
-| Default `App` export rendering `<html>` | Works in the RR default-root example, but this repo **split** `Layout` vs `App`. Do not duplicate `<html>`. |
-| [`app/routes/layout/layout.tsx`](../app/routes/layout/layout.tsx) | **Wrong node.** That file is chrome (`<Nav>`, `<main>`, `<footer>`). Class there does not drive Panda `_dark` (` .dark &` looks **up** for `.dark`). |
-| `useEffect(() => { document.documentElement.classList.add("dark") })` | **Causes the flash.** Runs after paint + hydrate. Also a hydration mismatch if SSR omitted the class. |
+| Place                                                                 | Verdict                                                                                                                                              |
+| --------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`app/root.tsx`](../app/root.tsx) **`Layout` export**                 | **Correct.** This is already the document. Add `className` / `data-theme` from `useRouteLoaderData("root")`.                                         |
+| Default `App` export rendering `<html>`                               | Works in the RR default-root example, but this repo **split** `Layout` vs `App`. Do not duplicate `<html>`.                                          |
+| [`app/routes/layout/layout.tsx`](../app/routes/layout/layout.tsx)     | **Wrong node.** That file is chrome (`<Nav>`, `<main>`, `<footer>`). Class there does not drive Panda `_dark` (` .dark &` looks **up** for `.dark`). |
+| `useEffect(() => { document.documentElement.classList.add("dark") })` | **Causes the flash.** Runs after paint + hydrate. Also a hydration mismatch if SSR omitted the class.                                                |
 
 Panda default `_dark` is **`.dark &`** ([conditional styles reference](https://panda-css.com/docs/concepts/conditional-styles)): the **ancestor** (typically `<html>`) needs class `dark`. Putting `dark` on `<body>` also works for descendants, but `<html>` is what `next-themes` / `remix-themes` / UA `color-scheme` expect.
 
@@ -174,12 +174,12 @@ This repo’s `Layout` sets **`data-theme`** via `htmlThemeAttribute(themeChoice
 
 FOUC is **first paint / hydrate**. A later click is a normal update.
 
-| Pattern | Flash risk | Notes |
-| --- | --- | --- |
-| `<Form method="post">` / `fetcher.Form` → resource `action` → `Set-Cookie` | None on hydrate. Possible **one-frame** delay until revalidate unless optimistic. | Official. Progressive enhancement. `fetcher` + `formData` optimistic class on `<html>`. |
-| Client `document.cookie = …` + `useRevalidator()` | Hydrate OK if SSR already matched. | Fights HttpOnly. RR: revalidator is the wrong tool for this mutation. |
-| Optimistic `document.documentElement.classList` in the click handler **and** POST | None if the next loader returns the same theme. | Fine as a click-time paint. Do **not** do this in `useEffect` on mount. |
-| Render toggle from `localStorage` / `useTheme()` before mount | **Hydration mismatch** (`next-themes` warning). | Cookie + loader data makes the toggle SSR-safe: the server knows the stored choice. |
+| Pattern                                                                           | Flash risk                                                                        | Notes                                                                                   |
+| --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `<Form method="post">` / `fetcher.Form` → resource `action` → `Set-Cookie`        | None on hydrate. Possible **one-frame** delay until revalidate unless optimistic. | Official. Progressive enhancement. `fetcher` + `formData` optimistic class on `<html>`. |
+| Client `document.cookie = …` + `useRevalidator()`                                 | Hydrate OK if SSR already matched.                                                | Fights HttpOnly. RR: revalidator is the wrong tool for this mutation.                   |
+| Optimistic `document.documentElement.classList` in the click handler **and** POST | None if the next loader returns the same theme.                                   | Fine as a click-time paint. Do **not** do this in `useEffect` on mount.                 |
+| Render toggle from `localStorage` / `useTheme()` before mount                     | **Hydration mismatch** (`next-themes` warning).                                   | Cookie + loader data makes the toggle SSR-safe: the server knows the stored choice.     |
 
 Root `Layout` does not own the fetcher. Options:
 
@@ -214,11 +214,11 @@ Cookie values: `light` | `dark` | omit (`system`). Omitting keeps CSS/script in 
 
 Official table ([conditional styles](https://panda-css.com/docs/concepts/conditional-styles)):
 
-| Condition | Selector |
-| --- | --- |
-| `_dark` | `.dark &` |
-| `_light` | `.light &` |
-| `_osDark` | `@media (prefers-color-scheme: dark)` |
+| Condition  | Selector                               |
+| ---------- | -------------------------------------- |
+| `_dark`    | `.dark &`                              |
+| `_light`   | `.light &`                             |
+| `_osDark`  | `@media (prefers-color-scheme: dark)`  |
 | `_osLight` | `@media (prefers-color-scheme: light)` |
 
 This repo’s [`theme/semantic-tokens.ts`](../theme/semantic-tokens.ts) is **class strategy**: `_dark` on almost every color. [`theme/conditions.ts`](../theme/conditions.ts) does **not** override `dark`. So **`<html class="dark">` is required** for those tokens. `_osDark` is a **different** condition; swapping tokens to `_osDark` would follow the OS **always** and ignore a user override.
@@ -258,11 +258,11 @@ Expected CSS: one block `.dark .token`, plus `@media (prefers-color-scheme: dark
 
 ## 9. Libraries
 
-| Library | What it is | RR v8 / Workers |
-| --- | --- | --- |
-| **`next-themes` 0.4.6** | React theme helper. Peer: `react` / `react-dom` only — **not** Next-only. Default store: **`localStorage`**. Blocking script + `suppressHydrationWarning` on `<html>`. | Runs in the browser. **Does not** put the class in Worker HTML. README: theme unknown on server. Rocket Loader caveat. **Do not install here.** Steal the **script-before-paint** idea only. |
+| Library                  | What it is                                                                                                                                                                                               | RR v8 / Workers                                                                                                                                                                                                                                                                                                                                          |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **`next-themes` 0.4.6**  | React theme helper. Peer: `react` / `react-dom` only — **not** Next-only. Default store: **`localStorage`**. Blocking script + `suppressHydrationWarning` on `<html>`.                                   | Runs in the browser. **Does not** put the class in Worker HTML. README: theme unknown on server. Rocket Loader caveat. **Do not install here.** Steal the **script-before-paint** idea only.                                                                                                                                                             |
 | **`remix-themes` 2.0.4** | Cookie **session** + `ThemeProvider` + `PreventFlashOnWrongTheme` + `createThemeAction`. Peer: `react-router >= 7.0.0`. README: v2 is **RR v7**; Remix stays on ≤1.6.1. Last npm publish **2025-01-14**. | Semver includes 8.x. APIs it uses (`createCookieSessionStorage`, loaders, actions) still exist in current docs. Example puts `<html>` in the **default App** inside `ThemeProvider`, which **fights this repo’s `Layout` export**. HttpOnly session needs a `secrets` array (theme does not need signing). ~20 months without a release as of this note. |
-| **RR official recipe** | **None** named “theme”. Use cookies + `Layout`. | This is the path. |
+| **RR official recipe**   | **None** named “theme”. Use cookies + `Layout`.                                                                                                                                                          | This is the path.                                                                                                                                                                                                                                                                                                                                        |
 
 **Verdict for van-life:** skip both libraries. Cookie + root `Layout` class + resource `action` + no-cookie script from **`entry.server`** (or Panda media extend). `remix-themes` is acceptable if someone wants tab-sync and `PreventFlashOnWrongTheme` packaged, but wire `data-theme`/`class` in **`Layout`**, not a second `<html>`, and do not copy its in-React flash script.
 
@@ -294,14 +294,14 @@ Expected CSS: one block `.dark .token`, plus `@media (prefers-color-scheme: dark
 
 ## Alternatives and tradeoffs
 
-| Rank | Approach | When | Cost |
-| --- | --- | --- | --- |
-| 1 | Cookie + `Layout` class + no-cookie script from `entry.server` | This app | Small. Matches RR docs. SSR-safe. |
-| 2 | `remix-themes` | Want packaged flash script + tab sync now | Session secrets, ThemeProvider vs `Layout`, stale v7 README, extra dep. |
-| 3 | `next-themes` as-is | SPA / SSG only | **FOUC on this Worker SSR.** Hydration-unsafe toggle. |
-| 4 | `_osDark` tokens only | No user override | First paint free. Toggle impossible. |
-| 5 | Client hint only | Extra fast first paint in Chromium | Not Baseline. `Vary` + `Accept-CH`. First request still often missing. |
-| 6 | `useEffect` + `localStorage` | Never on SSR | Classic flash. |
+| Rank | Approach                                                       | When                                      | Cost                                                                    |
+| ---- | -------------------------------------------------------------- | ----------------------------------------- | ----------------------------------------------------------------------- |
+| 1    | Cookie + `Layout` class + no-cookie script from `entry.server` | This app                                  | Small. Matches RR docs. SSR-safe.                                       |
+| 2    | `remix-themes`                                                 | Want packaged flash script + tab sync now | Session secrets, ThemeProvider vs `Layout`, stale v7 README, extra dep. |
+| 3    | `next-themes` as-is                                            | SPA / SSG only                            | **FOUC on this Worker SSR.** Hydration-unsafe toggle.                   |
+| 4    | `_osDark` tokens only                                          | No user override                          | First paint free. Toggle impossible.                                    |
+| 5    | Client hint only                                               | Extra fast first paint in Chromium        | Not Baseline. `Vary` + `Accept-CH`. First request still often missing.  |
+| 6    | `useEffect` + `localStorage`                                   | Never on SSR                              | Classic flash.                                                          |
 
 ---
 
@@ -337,7 +337,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 export function Layout({ children }: Children) {
   const loaderData = useRouteLoaderData("root");
   const [themeChoice, setThemeChoice] = useState<ThemeChoice>(
-    loaderData?.theme ?? "system",
+    loaderData?.theme ?? "system"
   );
   const themeAttribute = htmlThemeAttribute(themeChoice);
 
@@ -375,12 +375,16 @@ export async function action({ request }: Route.ActionArgs) {
   if (next === "system") {
     return data(
       { theme: null },
-      { headers: { "Set-Cookie": await themeCookie.serialize("", { maxAge: 0 }) } },
+      {
+        headers: {
+          "Set-Cookie": await themeCookie.serialize("", { maxAge: 0 }),
+        },
+      }
     );
   }
   return data(
     { theme: next },
-    { headers: { "Set-Cookie": await themeCookie.serialize(next) } },
+    { headers: { "Set-Cookie": await themeCookie.serialize(next) } }
   );
 }
 ```
@@ -410,7 +414,8 @@ Inline script body (only if needed). Inject from `entry.server` after the color-
 (() => {
   try {
     const root = document.documentElement;
-    if (root.classList.contains("dark") || root.classList.contains("light")) return;
+    if (root.classList.contains("dark") || root.classList.contains("light"))
+      return;
     const dark = matchMedia("(prefers-color-scheme: dark)").matches;
     root.classList.add(dark ? "dark" : "light");
     root.style.colorScheme = dark ? "dark" : "light";

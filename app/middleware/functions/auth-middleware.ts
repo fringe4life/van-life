@@ -1,4 +1,5 @@
-import { type MiddlewareFunction, redirect } from "react-router";
+import type { MiddlewareFunction } from "react-router";
+import { redirect } from "react-router";
 import { authContext } from "~/middleware/contexts/auth";
 import {
   getLoginRedirectUrl,

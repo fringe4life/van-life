@@ -1,11 +1,10 @@
-import { and, asc, count, desc, eq, type SQL } from "drizzle-orm";
+import type { SQL } from "drizzle-orm";
+import { and, asc, count, desc, eq } from "drizzle-orm";
 import type { AppDb } from "~/db/client.server";
 import { user } from "~/db/schema/auth";
 import { rent, review } from "~/db/schema/van";
-import {
-  COMMON_SORT_CONFIGS,
-  type OrderByClause,
-} from "~/lib/generic-sorting.server";
+import type { OrderByClause } from "~/lib/generic-sorting.server";
+import { COMMON_SORT_CONFIGS } from "~/lib/generic-sorting.server";
 import type { PaginationParams } from "~/pagination/types";
 import { createKeysetCursorPredicate } from "~/pagination/utils/create-keyset-cursor.server";
 import { resolveSortedCursor } from "~/pagination/utils/resolve-sorted-cursor.server";

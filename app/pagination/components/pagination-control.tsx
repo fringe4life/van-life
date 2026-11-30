@@ -1,8 +1,8 @@
 import { useQueryStates } from "nuqs";
+import type { TransitionStartFunction } from "react";
 import {
   addTransitionType,
   startTransition as startReactTransition,
-  type TransitionStartFunction,
 } from "react";
 import { hstack } from "styled-system/patterns";
 import { arrowRecipe } from "~/components/arrow-recipe";

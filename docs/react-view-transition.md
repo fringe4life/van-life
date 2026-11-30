@@ -26,12 +26,12 @@ These are **two different layers**. Do not conflate them. Also distinguish raw C
 
 Status labels:
 
-| Label | Meaning |
-|-------|---------|
-| **Docs** | Stated in react.dev or reactrouter.com |
-| **Source** | Stated in React or React Router source / first-party PR |
-| **Spec** | CSS View Transitions Module / MDN browser behavior |
-| **Issue** | First-party GitHub issue/PR/discussion |
+| Label         | Meaning                                                      |
+| ------------- | ------------------------------------------------------------ |
+| **Docs**      | Stated in react.dev or reactrouter.com                       |
+| **Source**    | Stated in React or React Router source / first-party PR      |
+| **Spec**      | CSS View Transitions Module / MDN browser behavior           |
+| **Issue**     | First-party GitHub issue/PR/discussion                       |
 | **Inference** | Reasonable from those sources; not specified as this pairing |
 
 ---
@@ -40,11 +40,11 @@ Status labels:
 
 Three things people call “view transitions”:
 
-| Layer | API | Who starts `document.startViewTransition` | Who assigns `view-transition-name` |
-|-------|-----|-------------------------------------------|--------------------------------------|
-| **A. React `<ViewTransition>`** | `import { ViewTransition } from "react"` | **React**, during Transition / Suspense / `useDeferredValue` commits | React, **only when the boundary activates**. Auto-generated unless `name` is set. Reverted after `transition.ready`. |
-| **B. RR `viewTransition`** | boolean on `Link` / `NavLink` / `Form` / `navigate` / `submit` | **React Router**, around the **final navigation state update** | You, via CSS / inline `viewTransitionName`, often gated by `useViewTransitionState` or NavLink `transitioning` |
-| **C. Raw CSS `view-transition-name`** | `style={{ viewTransitionName }}` or Panda `css({ viewTransitionName })` | Whoever called `startViewTransition` (A or B or you) | Always on that element whenever the style is present — participates in **any** active document VT |
+| Layer                                 | API                                                                     | Who starts `document.startViewTransition`                            | Who assigns `view-transition-name`                                                                                   |
+| ------------------------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| **A. React `<ViewTransition>`**       | `import { ViewTransition } from "react"`                                | **React**, during Transition / Suspense / `useDeferredValue` commits | React, **only when the boundary activates**. Auto-generated unless `name` is set. Reverted after `transition.ready`. |
+| **B. RR `viewTransition`**            | boolean on `Link` / `NavLink` / `Form` / `navigate` / `submit`          | **React Router**, around the **final navigation state update**       | You, via CSS / inline `viewTransitionName`, often gated by `useViewTransitionState` or NavLink `transitioning`       |
+| **C. Raw CSS `view-transition-name`** | `style={{ viewTransitionName }}` or Panda `css({ viewTransitionName })` | Whoever called `startViewTransition` (A or B or you)                 | Always on that element whenever the style is present — participates in **any** active document VT                    |
 
 **Layer A — React.** [ViewTransition](https://react.dev/reference/react/ViewTransition):
 
@@ -74,13 +74,13 @@ Names are not applied eagerly:
 
 Source: [react.dev/reference/react/ViewTransition](https://react.dev/reference/react/ViewTransition) (`version: canary`).
 
-| Prop | Role |
-|------|------|
-| `name` | Shared-element pair key. Omit unless sharing across unmount/mount trees. React auto-names otherwise. |
-| `enter` / `exit` / `share` / `update` | View Transition **Class**: `"auto"` \| `"none"` \| CSS class name \| `{ [transitionType]: class, default?: class }` |
-| `default` | Fallback class for unspecified triggers. **`default="none"` turns off all other triggers unless they are listed.** |
-| `onEnter` / `onExit` / `onShare` / `onUpdate` | JS Web Animations hooks. `onShare` wins over enter/exit. Return a cleanup. |
-| `children` | Nearest DOM node(s) get the name when activated. Multiple sibling DOM nodes get a suffix. |
+| Prop                                          | Role                                                                                                                |
+| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `name`                                        | Shared-element pair key. Omit unless sharing across unmount/mount trees. React auto-names otherwise.                |
+| `enter` / `exit` / `share` / `update`         | View Transition **Class**: `"auto"` \| `"none"` \| CSS class name \| `{ [transitionType]: class, default?: class }` |
+| `default`                                     | Fallback class for unspecified triggers. **`default="none"` turns off all other triggers unless they are listed.**  |
+| `onEnter` / `onExit` / `onShare` / `onUpdate` | JS Web Animations hooks. `onShare` wins over enter/exit. Return a cleanup.                                          |
+| `children`                                    | Nearest DOM node(s) get the name when activated. Multiple sibling DOM nodes get a suffix.                           |
 
 Activation triggers (React decides; you do not call `startViewTransition`):
 
@@ -101,13 +101,13 @@ Sources: [how-to/view-transitions](https://reactrouter.com/how-to/view-transitio
 
 Surfaces (`[modes: framework, data]` — **not** declarative `BrowserRouter`):
 
-| Surface | How |
-|---------|-----|
-| `<Link viewTransition>` | Prop. Same as navigate option. |
-| `<NavLink viewTransition>` | Same, plus `isTransitioning` render prop, `transitioning` class, `useViewTransitionState(to)` internally. |
-| `<Form viewTransition>` | Same for submissions that navigate. |
-| `navigate(to, { viewTransition: true })` | Same. |
-| `submit(..., { viewTransition: true })` | Same. |
+| Surface                                  | How                                                                                                       |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `<Link viewTransition>`                  | Prop. Same as navigate option.                                                                            |
+| `<NavLink viewTransition>`               | Same, plus `isTransitioning` render prop, `transitioning` class, `useViewTransitionState(to)` internally. |
+| `<Form viewTransition>`                  | Same for submissions that navigate.                                                                       |
+| `navigate(to, { viewTransition: true })` | Same.                                                                                                     |
+| `submit(..., { viewTransition: true })`  | Same.                                                                                                     |
 
 **When RR starts a VT:** after loaders/actions complete, on the **final** state update (`completeNavigation` → subscriber `viewTransitionOpts`). Not around the click. Async loaders are why RR owns this instead of wrapping `navigate()` at the call site ([#10696](https://github.com/remix-run/react-router/issues/10696) brophdawg11).
 
@@ -133,19 +133,21 @@ Feature detect: `typeof document.startViewTransition === "function"`. Missing �
 **NavLink `transitioning`:** applied when `viewTransition` is true **and** `useViewTransitionState(path)` is true. Official CSS pattern:
 
 ```css
-a.transitioning img { view-transition-name: image-expand; }
+a.transitioning img {
+  view-transition-name: image-expand;
+}
 ```
 
 ### 2.3 When React starts a VT vs when RR starts one
 
-| Event | RR `viewTransition` | React `<ViewTransition>` |
-|-------|---------------------|--------------------------|
-| `<Link viewTransition>` click, loaders done | Yes: `document.startViewTransition` around final `setState` | Maybe: that `setState` is inside `React.startTransition`, which **is** a React VT trigger |
-| Same click, no RR `viewTransition` | No | Still maybe: RR **still** wraps updates in `startTransition` by default, so React VT **can** run without RR’s flag |
-| Pagination via `startTransition` + nuqs (this app’s `PaginationControl`) | No (not a RR navigate with the flag) | Yes, if a `<ViewTransition>` activates |
-| Suspense fallback → content | Only if a RR navigation’s final update is still in flight | Yes (Suspense is a documented trigger) |
-| Sync `flushSync: true` navigation | RR starts VT **with** `flushSync` inside the callback | React **skips** its own VT (cannot complete synchronously) |
-| Back button (popstate) | RR may start VT if the original PUSH opted in | React **skips** popstate animations unless the router uses the Navigation API |
+| Event                                                                    | RR `viewTransition`                                         | React `<ViewTransition>`                                                                                           |
+| ------------------------------------------------------------------------ | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `<Link viewTransition>` click, loaders done                              | Yes: `document.startViewTransition` around final `setState` | Maybe: that `setState` is inside `React.startTransition`, which **is** a React VT trigger                          |
+| Same click, no RR `viewTransition`                                       | No                                                          | Still maybe: RR **still** wraps updates in `startTransition` by default, so React VT **can** run without RR’s flag |
+| Pagination via `startTransition` + nuqs (this app’s `PaginationControl`) | No (not a RR navigate with the flag)                        | Yes, if a `<ViewTransition>` activates                                                                             |
+| Suspense fallback → content                                              | Only if a RR navigation’s final update is still in flight   | Yes (Suspense is a documented trigger)                                                                             |
+| Sync `flushSync: true` navigation                                        | RR starts VT **with** `flushSync` inside the callback       | React **skips** its own VT (cannot complete synchronously)                                                         |
+| Back button (popstate)                                                   | RR may start VT if the original PUSH opted in               | React **skips** popstate animations unless the router uses the Navigation API                                      |
 
 **Inference, not specified as a combined recipe:** RR’s default `viewTransition` path is `startTransition` **inside** `document.startViewTransition`. React `<ViewTransition>` also wants to call `document.startViewTransition` for that same Transition. Spec: a second `startViewTransition` **cancels** the first. React docs: React **interrupts** a non-React VT. See pitfall 1.
 
@@ -167,12 +169,12 @@ a.transitioning img { view-transition-name: image-expand; }
 
 ### 2.6 Canary vs stable React
 
-| Channel | `<ViewTransition>` / `addTransitionType` |
-|---------|------------------------------------------|
-| 19.0 / 19.1 | Not present |
-| 19.2 stable | **Activity** shipped. **ViewTransition did not.** 19.2 only prepared IDs / SSR batching “for supporting ViewTransition for Suspense during SSR”. |
+| Channel               | `<ViewTransition>` / `addTransitionType`                                                                                                                                                                                  |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 19.0 / 19.1           | Not present                                                                                                                                                                                                               |
+| 19.2 stable           | **Activity** shipped. **ViewTransition did not.** 19.2 only prepared IDs / SSR batching “for supporting ViewTransition for Suspense during SSR”.                                                                          |
 | Canary / Experimental | Shipped to canary in [facebook/react #34712](https://github.com/facebook/react/issues/34712) (2025-10). Docs banner: **Canary and Experimental only**. Current export is `ViewTransition`, not `unstable_ViewTransition`. |
-| This app | `19.3.0-canary-eb8feb71-20260814` — matches react.dev sandbox pins. |
+| This app              | `19.3.0-canary-eb8feb71-20260814` — matches react.dev sandbox pins.                                                                                                                                                       |
 
 ### 2.7 Framework mode vs data mode
 
@@ -202,7 +204,7 @@ a.transitioning img { view-transition-name: image-expand; }
 
 ### 3. Nested named transitions / duplicate `view-transition-name`
 
-- **Symptom:** Dev error: *There are two `<ViewTransition>` components with the same name mounted at the same time.* Or whole CSS VT aborted (L1). Or only the duplicate name dropped (L2 resolution, not necessarily shipped).
+- **Symptom:** Dev error: _There are two `<ViewTransition>` components with the same name mounted at the same time._ Or whole CSS VT aborted (L1). Or only the duplicate name dropped (L2 resolution, not necessarily shipped).
 - **Cause:** CSS names are document-global ([L1](https://www.w3.org/TR/css-view-transitions-1/#view-transition-name-prop)). React: only one `name` mounted in the **entire app** ([troubleshooting](https://react.dev/reference/react/ViewTransition#two-viewtransition-with-same-name)). Nested **unnamed** VTs are OK; nested **named** VTs must still be unique. Parent `card-${id}` + children `van-image-${id}` etc. are unique **per id**; two cards of the same van must not both mount.
 - **Who hit it:** React docs troubleshooting. List-item `name="item"` is the official anti-pattern.
 - **Status:** Docs. Spec L1 abort vs L2 skip-one ([#13438](https://github.com/w3c/csswg-drafts/issues/13438)).
@@ -458,7 +460,7 @@ Official React opt-out:
 ```tsx
 <ViewTransition name="nav" default="none" update="none">
   …
-</ViewTransition>
+</ViewTransition>;
 ```
 
 or wrap inner content in `<ViewTransition update="none">` ([docs](https://react.dev/reference/react/ViewTransition#opting-out-of-an-animation)).
@@ -487,24 +489,24 @@ If you want skeleton→content **cross-fade** instead of exit+enter, use the **o
 
 ### Raw CSS `viewTransitionName` vs React `name` vs Panda class
 
-| Use | Tool |
-|-----|------|
-| Share across routes (React-owned) | `<ViewTransition name={unique}>` only |
-| Share across routes (RR-owned) | `viewTransition` + conditional CSS name |
-| Enter/exit class animation | React `enter`/`exit` **class** (Panda `viewTransition("deferred")`) — v2 browsers |
-| Always-on CSS name | Only when you want that node in **every** document VT (usually wrong) |
+| Use                               | Tool                                                                              |
+| --------------------------------- | --------------------------------------------------------------------------------- |
+| Share across routes (React-owned) | `<ViewTransition name={unique}>` only                                             |
+| Share across routes (RR-owned)    | `viewTransition` + conditional CSS name                                           |
+| Enter/exit class animation        | React `enter`/`exit` **class** (Panda `viewTransition("deferred")`) — v2 browsers |
+| Always-on CSS name                | Only when you want that node in **every** document VT (usually wrong)             |
 
 Replace global `host-chart` / `van-header` / `income-amount` always-on names with either React `<ViewTransition name>` (activated only when needed) or RR-gated names.
 
 ### Practical split for van-life (**inference**)
 
-| Flow | Starter | Names |
-|------|---------|-------|
-| Van list ↔ detail | React `<ViewTransition name>` + RR **without** `viewTransition` on those links | `van-*` / `card-*` ids |
-| Host/public chrome | React `default="none"` `update="none"` or no VT | none |
-| Pagination | React only (`addTransitionType` + key) | auto / classes |
-| Deferred Await | React enter/exit `default="none"` | auto / `deferred` class |
-| Auth card morph | Pick **one**: CSS names + RR flag **or** React names, not both | `AUTH_VT.*` today is CSS always-on + Panda class |
+| Flow               | Starter                                                                        | Names                                            |
+| ------------------ | ------------------------------------------------------------------------------ | ------------------------------------------------ |
+| Van list ↔ detail  | React `<ViewTransition name>` + RR **without** `viewTransition` on those links | `van-*` / `card-*` ids                           |
+| Host/public chrome | React `default="none"` `update="none"` or no VT                                | none                                             |
+| Pagination         | React only (`addTransitionType` + key)                                         | auto / classes                                   |
+| Deferred Await     | React enter/exit `default="none"`                                              | auto / `deferred` class                          |
+| Auth card morph    | Pick **one**: CSS names + RR flag **or** React names, not both                 | `AUTH_VT.*` today is CSS always-on + Panda class |
 
 ---
 

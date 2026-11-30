@@ -1,10 +1,5 @@
-import {
-  type BaseIssue,
-  type GenericSchema,
-  getDotPath,
-  type InferOutput,
-  safeParse,
-} from "valibot";
+import type { BaseIssue, GenericSchema, InferOutput } from "valibot";
+import { getDotPath, safeParse } from "valibot";
 
 interface ValidationFailure {
   errors: [BaseIssue<unknown>, ...BaseIssue<unknown>[]];

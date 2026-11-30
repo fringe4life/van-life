@@ -2,11 +2,11 @@ import { href } from "react-router";
 import { CopyrightYear } from "~/components/copyright-year";
 import { CustomLink } from "~/components/links/custom-link";
 import { ThemeToggle } from "~/navigation/components/theme-toggle";
+import type { FooterLink } from "../constants/footer-nav";
 import {
   authenticatedFooterLinks,
   exploreFooterLinks,
   FOOTER_BLURB,
-  type FooterLink,
   signedOutFooterLinks,
 } from "../constants/footer-nav";
 import {
@@ -72,7 +72,7 @@ const SiteFooter = ({ hasToken }: SiteFooterProps) => (
             decoding="async"
             height={1200}
             loading="lazy"
-            src="/rvMask.min.svg"
+            src="/rv-mask.min.svg"
             width={1200}
           />
           <div className={glassPanelClassName}>

@@ -1,10 +1,7 @@
 import { createCookie } from "react-router";
 import { ONE_YEAR_IN_SECONDS } from "~/constants/time-constants";
-import {
-  parseStoredTheme,
-  type StoredTheme,
-  type ThemeChoice,
-} from "~/theme/schema";
+import type { StoredTheme, ThemeChoice } from "~/theme/schema";
+import { parseStoredTheme } from "~/theme/schema";
 
 export const THEME_COOKIE_NAME = "theme";
 

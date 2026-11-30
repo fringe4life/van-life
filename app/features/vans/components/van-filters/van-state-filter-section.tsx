@@ -3,7 +3,8 @@ import { css } from "styled-system/css/css";
 import { cx } from "styled-system/css/cx";
 import { grid } from "styled-system/patterns";
 import type { Prettify } from "~/types";
-import { FilterOption, type FilterTone } from "./filter-option";
+import type { FilterTone } from "./filter-option";
+import { FilterOption } from "./filter-option";
 import type { VanStateFilterChange, VanStateFilterFacet } from "./types";
 import type { VanStateFilterKey } from "./van-state-filter-config";
 

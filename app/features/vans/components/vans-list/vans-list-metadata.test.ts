@@ -1,8 +1,6 @@
 import { describe, expect, it } from "bun:test";
-import {
-  getVansListMetadataItems,
-  type VansListMetadataItem,
-} from "./vans-list-metadata";
+import type { VansListMetadataItem } from "./vans-list-metadata";
+import { getVansListMetadataItems } from "./vans-list-metadata";
 
 const noFilters = {
   excludeInRepair: false,

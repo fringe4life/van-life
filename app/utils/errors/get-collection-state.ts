@@ -3,7 +3,8 @@ import type {
   CollectionOutcomeProps,
 } from "~/components/types";
 import type { List } from "~/types";
-import { err, ok, type Result } from "~/utils/result";
+import type { Result } from "~/utils/result";
+import { err, ok } from "~/utils/result";
 
 type NonEmptyArray<T> = [T, ...T[]];
 
