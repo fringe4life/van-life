@@ -7,7 +7,7 @@ import pandacss from "@pandacss/vite";
 import { reactRouter } from "@react-router/dev/vite";
 import { varlockCloudflareVitePlugin } from "@varlock/cloudflare-integration";
 import { defineConfig } from "vite";
-import { workerEmptyStubs } from "./scripts/worker-empty-stubs-plugin";
+import { workerEmptyStubs } from "./scripts/worker-empty-stubs-plugin.ts";
 
 const shouldAnalyze = process.env.VITE_ANALYZE === "true";
 

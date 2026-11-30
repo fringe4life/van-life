@@ -249,7 +249,7 @@ workers/
 
 scripts/
 ├── worker-empty-stubs-plugin.ts  # Vite plugin: stub Better Auth codegen + Chartlite on SSR
-└── worker-empty-stubs/           # Empty modules resolved into the Worker graph
+└── worker-empty-stubs/           # generate-drizzle-schema, memory-adapter, chartlite stand-ins
 
 theme/                      # Authored Panda define* modules (sibling of app/)
 ├── tokens.ts               # defineTokens — palette, easings, fonts, sizes
@@ -775,7 +775,7 @@ The `toPagination` utility implements correct cursor pagination logic:
 
 ## Van card recipe
 
-`vanCard` Panda recipe in `app/features/vans/components/van-card-recipe.ts` maps `listingChrome` (`AVAILABLE` / `IN_REPAIR` / `ON_SALE` / `NEW`) to border/wash tokens. Morph name lives on React `<ViewTransition name={\`card-${van.id}\`}>`(not inline CSS). List cards also apply`scrollReveal` (`lift`vans,`sweep`transactions,`tilt` reviews).
+`vanCard` Panda recipe in `app/features/vans/components/van-card-recipe.ts` maps `listingChrome` (`AVAILABLE` / `IN_REPAIR` / `ON_SALE` / `NEW`) to border/wash tokens. Morph name lives on React `ViewTransition` (`name={\`card-${van.id}\`}`), not inline CSS. List cards also apply `scrollReveal`: lift for vans, sweep for transactions, tilt for reviews.
 
 ```tsx
 <ViewTransition {...viewTransitionShare} name={`card-${van.id}`}>
