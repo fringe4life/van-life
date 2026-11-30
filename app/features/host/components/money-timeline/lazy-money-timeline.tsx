@@ -1,5 +1,6 @@
 import type { LazyExoticComponent, ReactNode } from "react";
-import { lazy, Suspense, ViewTransition } from "react";
+import { lazy, Suspense, use, ViewTransition } from "react";
+import { browser } from "react-dom";
 import { OutcomeState } from "~/components/outcome-state";
 import type { CollectionOutcomeProps } from "~/components/types";
 import { chromeViewTransitionName } from "~/components/view-transition-names";
@@ -34,6 +35,26 @@ type MoneyTimelineChart = LazyExoticComponent<
 const MoneyTimelineComponent: MoneyTimelineChart | null = import.meta.env.SSR
   ? null
   : lazy(() => import("./money-timeline"));
+
+const ClientMoneyTimeline = ({
+  data,
+  inflowLabel,
+  outflowLabel,
+}: MoneyTimelineChartProps) => {
+  use(browser("host money timeline chart"));
+
+  if (!MoneyTimelineComponent) {
+    return <MoneyTimelineSkeleton />;
+  }
+
+  return (
+    <MoneyTimelineComponent
+      data={data}
+      inflowLabel={inflowLabel}
+      outflowLabel={outflowLabel}
+    />
+  );
+};
 
 /** Shared by both money routes; direction labels are the only difference. */
 const LazyMoneyTimeline = ({
@@ -74,13 +95,9 @@ const LazyMoneyTimeline = ({
     return null;
   }
 
-  if (import.meta.env.SSR || !MoneyTimelineComponent) {
-    return <MoneyTimelineSkeleton />;
-  }
-
   return (
     <Suspense fallback={<MoneyTimelineSkeleton />}>
-      <MoneyTimelineComponent
+      <ClientMoneyTimeline
         data={data}
         inflowLabel={inflowLabel}
         outflowLabel={outflowLabel}

@@ -906,11 +906,15 @@ const MoneyTimelineChart = import.meta.env.SSR
   : lazy(() => import("./money-timeline"));
 
 <Suspense fallback={<MoneyTimelineSkeleton />}>
-  <MoneyTimelineChart
-    data={data}
-    inflowLabel={inflowLabel}
-    outflowLabel={outflowLabel}
-  />
+  {MoneyTimelineChart ? (
+    <MoneyTimelineChart
+      data={data}
+      inflowLabel={inflowLabel}
+      outflowLabel={outflowLabel}
+    />
+  ) : (
+    <MoneyTimelineSkeleton />
+  )}
 </Suspense>;
 ```
 
