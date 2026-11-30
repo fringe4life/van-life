@@ -1,10 +1,10 @@
 import { debounce, defaultRateLimit, useQueryStates } from "nuqs";
-import {
-  type ChangeEventHandler,
-  type KeyboardEventHandler,
-  startTransition as startReactTransition,
-  type TransitionStartFunction,
+import type {
+  ChangeEventHandler,
+  KeyboardEventHandler,
+  TransitionStartFunction,
 } from "react";
+import { startTransition as startReactTransition } from "react";
 import { DEFAULT_DEBOUNCE } from "~/constants/constants";
 import {
   DEFAULT_CURSOR,

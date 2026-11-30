@@ -1,10 +1,10 @@
 # OctaneJS compatibility with van-life
 
-**Date:** 2026-09-02
+**Date:** 2026-09-02 (charts row refreshed for [#510](https://github.com/fringe4life/van-life/issues/510) after Chartlite swap [#504](https://github.com/fringe4life/van-life/issues/504) / [PR #508](https://github.com/fringe4life/van-life/pull/508); rest of matrix unchanged)
 
 **Question:** Does this project still have any remaining **hard block** on adopting [OctaneJS](https://octanejs.dev/)? Distinguish hard block (documented unsupported / throwing stubs / explicit non-goal), soft friction (alpha/beta, missing adapter, extra work, islands-only), and unblocked / officially supported. Cover two adoption paths: (1) full Octane rewrite that drops React Router framework mode; (2) Octane islands / `OctaneCompat` while keeping the current host stack. Re-verify GitHub issue [#115](https://github.com/fringe4life/van-life/issues/115) against current primary sources.
 
-**Method:** Primary sources only: [octanejs.dev](https://octanejs.dev/) official docs and [llms.txt](https://octanejs.dev/llms.txt); [octanejs/octane](https://github.com/octanejs/octane) (`docs/bindings-status.md`, package READMEs, adapter/remix-router source, PR #199); [nuqs docs](https://nuqs.47ng.com/) and [47ng/nuqs](https://github.com/47ng/nuqs); [TanStack Charts docs](https://tanstack.com/charts/latest) and [TanStack/charts](https://github.com/TanStack/charts); React Router docs for what framework mode actually requires. No blogs, tweets, or SEO roundups. Gaps labeled **inference, not specified**.
+**Method:** Primary sources only: [octanejs.dev](https://octanejs.dev/) official docs and [llms.txt](https://octanejs.dev/llms.txt); [octanejs/octane](https://github.com/octanejs/octane) (`docs/bindings-status.md`, package READMEs, adapter/remix-router source, PR #199); [nuqs docs](https://nuqs.47ng.com/) and [47ng/nuqs](https://github.com/47ng/nuqs); [TanStack Charts docs](https://tanstack.com/charts/latest) and [TanStack/charts](https://github.com/TanStack/charts) (historical for the 2026-09-02 charts research; this repo no longer depends on them); React Router docs for what framework mode actually requires. No blogs, tweets, or SEO roundups. Gaps labeled **inference, not specified**.
 
 **Van Life (this repo)** — facts from source, not from Octane:
 
@@ -14,18 +14,18 @@
 - Vite 8.2.2 (rolldown), `@acusti/vite-plugin-react-compiler` + `oxc-transform-react`.
 - React `19.3.0-canary-eb8feb71-20260814`.
 - nuqs 2.10.1 with `NuqsAdapter` from `nuqs/adapters/react-router/v8`, client `useQueryStates`, `nuqs/server` serializers/loaders.
-- `@tanstack/charts` 0.16.0 via `@tanstack/charts/react` (not recharts).
+- `@chartlite/react` 1.1.0 for the host money timeline (`LazyMoneyTimeline` → `money-timeline.tsx`). `@tanstack/charts` is not in `package.json` (removed in #504 / PR #508).
 - Panda CSS 2.0.0 (`css()` / `cx()` class strings; no `@base-ui/react`, no Radix).
 - better-auth 1.7.3 (`better-auth/minimal` + `auth.handler(request)` + drizzle D1 adapter). No `better-auth/react` client in this tree.
 - Bun, varlock.
 
 Status labels used below:
 
-| Label | Meaning |
-|-------|---------|
-| **Hard block** | Documented unsupported, throwing stub, or explicit non-goal |
+| Label             | Meaning                                                                               |
+| ----------------- | ------------------------------------------------------------------------------------- |
+| **Hard block**    | Documented unsupported, throwing stub, or explicit non-goal                           |
 | **Soft friction** | Alpha/beta, missing adapter, extra work, islands-only, version pin, unspecified combo |
-| **Unblocked** | Officially documented supported path |
+| **Unblocked**     | Officially documented supported path                                                  |
 
 ---
 
@@ -35,33 +35,33 @@ Status labels used below:
 
 **Islands (`OctaneCompat`, keep current host):** no documented hard block. Official React 19 host path. Soft: mixed toolchain example uses `@vitejs/plugin-react`'s `react()`, not `reactRouter()`; TypeScript 7 editor plugin gap; dual compilers; Octane islands cannot hoist `<title>`/`<meta>`/`<link>` during React SSR.
 
-**Data-mode / Octane-native cutover (drop `@react-router/dev`):** no remaining hard block of the stub/non-goal kind. Cloudflare Workers + Vite + Static Assets are documented for **Octane-native** apps via `@octanejs/adapter-cloudflare`. TanStack Charts has an official Octane adapter at the same 0.16.0 line this repo already uses. nuqs, Panda, better-auth server, Drizzle D1, and React Compiler are not hard blocks. Remaining work is a rewrite plus missing Octane nuqs react-router adapters, a different Cloudflare Vite pipeline than varlock's, and a required wrangler `not_found_handling` change.
+**Data-mode / Octane-native cutover (drop `@react-router/dev`):** no remaining hard block of the stub/non-goal kind. Cloudflare Workers + Vite + Static Assets are documented for **Octane-native** apps via `@octanejs/adapter-cloudflare`. Chartlite (current charts dep) has no documented Octane adapter; TanStack Charts still publishes `@tanstack/charts/octane`, but this app no longer uses TanStack Charts. nuqs, Panda, better-auth server, Drizzle D1, and React Compiler are not hard blocks. Remaining work is a rewrite plus missing Octane nuqs react-router adapters, a different Cloudflare Vite pipeline than varlock's, and a required wrangler `not_found_handling` change.
 
-Owner notes after issue 115 (nuqs compiler, Cloudflare, TanStack Charts): Cloudflare and TanStack Charts **are** now first-party supported on the Octane-native path. A product named “nuqs compiler” was **not found** in nuqs docs or the 47ng/nuqs tree. Closest specified items: nuqs 2.10 SPA `serverSearch` islands, and Octane's own compiler-slotted `@octanejs/nuqs` port of nuqs 2.9.1.
+Owner notes after issue 115 (nuqs compiler, Cloudflare, TanStack Charts): Cloudflare **is** first-party supported on the Octane-native path. TanStack Charts **was** first-party supported when this note shipped; the host timeline has since moved to Chartlite (#504 / PR #508), which has no Octane adapter in Octane bindings. A product named “nuqs compiler” was **not found** in nuqs docs or the 47ng/nuqs tree. Closest specified items: nuqs 2.10 SPA `serverSearch` islands, and Octane's own compiler-slotted `@octanejs/nuqs` port of nuqs 2.9.1.
 
 ---
 
 ## 2. Dependency × path × status
 
-| Dependency | Islands (keep RR framework) | Full rewrite / data-mode | Evidence |
-|------------|----------------------------|--------------------------|----------|
-| React Router v8 **framework** (`@react-router/dev`, `createRequestHandler`, `Meta`/`Links`/`Scripts`) | Host stays React. Octane is a child island. **Unblocked** as host. | **Hard block** if you try to keep framework mode. Drop it, then data-mode is **Unblocked** (pinned 8.2.0). | [framework-stubs.ts](https://github.com/octanejs/octane/blob/main/packages/remix-router/src/lib/framework-stubs.ts), [remix-router README](https://github.com/octanejs/octane/blob/main/packages/remix-router/README.md), [port plan §1](https://github.com/octanejs/octane/blob/main/docs/remix-router-port-plan.md), [bindings-status](https://github.com/octanejs/octane/blob/main/docs/bindings-status.md) |
-| React Router v8 **data/library** (`createBrowserRouter`, loaders/actions, `Form`, static SSR) | N/A (host is framework). | **Unblocked** via `@octanejs/remix-router` (soft: pin 8.2.0 vs this repo 8.3.1; bounded tests). | [remix-router README](https://github.com/octanejs/octane/blob/main/packages/remix-router/README.md), [RR data mode install](https://reactrouter.com/start/data/installation) |
-| Octane Vite plugin | **Soft friction**: official mixed example is `octane({ requireDirective: true })` + `react()`, **not** `reactRouter()`. Combo unspecified. | **Unblocked**. Peer `vite: ^8.0.16`. | [react-compat toolchain](https://octanejs.dev/docs/react-compat), [build tools](https://octanejs.dev/docs/build-tools), [vite-plugin package.json](https://github.com/octanejs/octane/blob/main/packages/vite-plugin-octane/package.json) |
-| Cloudflare Workers + Static Assets | Keep current `@cloudflare/vite-plugin` / varlock. **Unblocked** for the React host. | **Unblocked** for Octane-native apps via `@octanejs/adapter-cloudflare`. **Soft**: not documented with varlock / `@cloudflare/vite-plugin`. Must **not** use SPA `not_found_handling`. | [adapter README](https://github.com/octanejs/octane/blob/main/packages/adapter-cloudflare/README.md), [PR #199](https://github.com/octanejs/octane/pull/199), [build tools Cloudflare](https://octanejs.dev/docs/build-tools), [docs/ssr.md](https://github.com/octanejs/octane/blob/main/docs/ssr.md) |
-| D1 | Unchanged (Worker `env.DB`). **Unblocked**. | **Unblocked** as a wrangler binding on `context.platform.env`. D1 not named in Octane docs. **Inference:** any `env` binding, including D1, is in scope of the platform object. | [adapter README `CloudflarePlatform`](https://github.com/octanejs/octane/blob/main/packages/adapter-cloudflare/README.md) |
-| Vite 8 / rolldown | Same as host. | **Unblocked** (`vite ^8.0.16` peer). Rolldown-specific incompatibility **not specified**. | [vite-plugin package.json](https://github.com/octanejs/octane/blob/main/packages/vite-plugin-octane/package.json), [browser support / Vite 8 target](https://octanejs.dev/llms.txt) |
-| React 19 canary | `OctaneCompat` supports React 19. **Soft**: canary vs “19.2+” for `ReactCompat` not specified. | Same. Native Octane does not run React. | [react-compat](https://octanejs.dev/docs/react-compat) |
-| React Compiler | Stays on React files. Octane files use Octane compiler. **Unblocked** coexistence at ownership split. | Octane replaces that model for Octane components. Not a block. | [build tools mixed toolchains](https://octanejs.dev/docs/build-tools), [differences from React / Strong](https://octanejs.dev/docs/differences-from-react) |
-| nuqs runtime adapters | Keep `nuqs/adapters/react-router/v8`. **Unblocked**. | Octane binding ships **react / custom / testing only**. **Soft friction**, not a stub-throw hard block. Workarounds specified. | [nuqs adapters](https://nuqs.47ng.com/docs/adapters), [@octanejs/nuqs README](https://github.com/octanejs/octane/blob/main/packages/nuqs/README.md), [bindings-status nuqs](https://github.com/octanejs/octane/blob/main/docs/bindings-status.md) |
-| “nuqs compiler” | **Not found** as a nuqs product. | Same. | Search of [nuqs docs](https://nuqs.47ng.com/docs), README, v2.10.0/v2.10.1 releases; GitHub code search on 47ng/nuqs for `compiler` returned no matching source |
-| TanStack Charts 0.16.0 | Keep `@tanstack/charts/react`. **Unblocked**. | **Unblocked**: `@tanstack/charts/octane` / `@tanstack/octane-charts@0.16.0`, SSR documented. | [Octane adapter](https://tanstack.com/charts/latest/docs/framework/octane/adapter), [SSR guide](https://tanstack.com/charts/latest/docs/guides/ssr-and-hydration) |
-| Panda CSS | Class-string CSS. **Unblocked** / orthogonal. No Octane binding. | Same. | [bindings directory](https://octanejs.dev/docs/bindings) (no Panda package), this repo `panda.config.ts` + `styled-system/css` |
-| better-auth + Drizzle D1 | Server Fetch handler already. **Unblocked**. | Client binding exists (`@octanejs/better-auth`); server stays `auth.handler(request)`. **Soft**: binding pins better-auth 1.6.29 vs this repo 1.7.3. This app has no `better-auth/react` client. | [better-auth README](https://github.com/octanejs/octane/blob/main/packages/better-auth/README.md), [bindings-status](https://github.com/octanejs/octane/blob/main/docs/bindings-status.md), `app/lib/auth.server.ts` |
-| Base UI / current UI kit | This repo does **not** depend on `@base-ui/react`. Native HTML + Panda variants. **Unblocked**. | `@octanejs/base-ui` exists (alpha, 35/43 subpaths) if needed later. **Soft**, not required today. | this repo `package.json` / `app/components/ui`; [base-ui README](https://github.com/octanejs/octane/blob/main/packages/base-ui/README.md) |
-| Octane maturity | Alpha/beta. **Soft**. | Same. | [llms.txt “alpha”](https://octanejs.dev/llms.txt) vs [bindings “beta”](https://octanejs.dev/docs/bindings) |
-| TypeScript 7 | **Soft**: Octane `.tsrx` editor plugin “unavailable in TS 7 previews”. This repo uses TypeScript 7.0.2. | Same. | [react-compat editor](https://octanejs.dev/docs/react-compat) |
-| Bun / varlock | Keep current. Unspecified vs Octane. **Soft** / orthogonal. | Octane docs show pnpm + wrangler after `vite build`. varlock composition **not specified**. | [adapter README](https://github.com/octanejs/octane/blob/main/packages/adapter-cloudflare/README.md) |
+| Dependency                                                                                            | Islands (keep RR framework)                                                                                                                | Full rewrite / data-mode                                                                                                                                                                         | Evidence                                                                                                                                                                                                                                                                                                                                                                                                       |
+| ----------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| React Router v8 **framework** (`@react-router/dev`, `createRequestHandler`, `Meta`/`Links`/`Scripts`) | Host stays React. Octane is a child island. **Unblocked** as host.                                                                         | **Hard block** if you try to keep framework mode. Drop it, then data-mode is **Unblocked** (pinned 8.2.0).                                                                                       | [framework-stubs.ts](https://github.com/octanejs/octane/blob/main/packages/remix-router/src/lib/framework-stubs.ts), [remix-router README](https://github.com/octanejs/octane/blob/main/packages/remix-router/README.md), [port plan §1](https://github.com/octanejs/octane/blob/main/docs/remix-router-port-plan.md), [bindings-status](https://github.com/octanejs/octane/blob/main/docs/bindings-status.md) |
+| React Router v8 **data/library** (`createBrowserRouter`, loaders/actions, `Form`, static SSR)         | N/A (host is framework).                                                                                                                   | **Unblocked** via `@octanejs/remix-router` (soft: pin 8.2.0 vs this repo 8.3.1; bounded tests).                                                                                                  | [remix-router README](https://github.com/octanejs/octane/blob/main/packages/remix-router/README.md), [RR data mode install](https://reactrouter.com/start/data/installation)                                                                                                                                                                                                                                   |
+| Octane Vite plugin                                                                                    | **Soft friction**: official mixed example is `octane({ requireDirective: true })` + `react()`, **not** `reactRouter()`. Combo unspecified. | **Unblocked**. Peer `vite: ^8.0.16`.                                                                                                                                                             | [react-compat toolchain](https://octanejs.dev/docs/react-compat), [build tools](https://octanejs.dev/docs/build-tools), [vite-plugin package.json](https://github.com/octanejs/octane/blob/main/packages/vite-plugin-octane/package.json)                                                                                                                                                                      |
+| Cloudflare Workers + Static Assets                                                                    | Keep current `@cloudflare/vite-plugin` / varlock. **Unblocked** for the React host.                                                        | **Unblocked** for Octane-native apps via `@octanejs/adapter-cloudflare`. **Soft**: not documented with varlock / `@cloudflare/vite-plugin`. Must **not** use SPA `not_found_handling`.           | [adapter README](https://github.com/octanejs/octane/blob/main/packages/adapter-cloudflare/README.md), [PR #199](https://github.com/octanejs/octane/pull/199), [build tools Cloudflare](https://octanejs.dev/docs/build-tools), [docs/ssr.md](https://github.com/octanejs/octane/blob/main/docs/ssr.md)                                                                                                         |
+| D1                                                                                                    | Unchanged (Worker `env.DB`). **Unblocked**.                                                                                                | **Unblocked** as a wrangler binding on `context.platform.env`. D1 not named in Octane docs. **Inference:** any `env` binding, including D1, is in scope of the platform object.                  | [adapter README `CloudflarePlatform`](https://github.com/octanejs/octane/blob/main/packages/adapter-cloudflare/README.md)                                                                                                                                                                                                                                                                                      |
+| Vite 8 / rolldown                                                                                     | Same as host.                                                                                                                              | **Unblocked** (`vite ^8.0.16` peer). Rolldown-specific incompatibility **not specified**.                                                                                                        | [vite-plugin package.json](https://github.com/octanejs/octane/blob/main/packages/vite-plugin-octane/package.json), [browser support / Vite 8 target](https://octanejs.dev/llms.txt)                                                                                                                                                                                                                            |
+| React 19 canary                                                                                       | `OctaneCompat` supports React 19. **Soft**: canary vs “19.2+” for `ReactCompat` not specified.                                             | Same. Native Octane does not run React.                                                                                                                                                          | [react-compat](https://octanejs.dev/docs/react-compat)                                                                                                                                                                                                                                                                                                                                                         |
+| React Compiler                                                                                        | Stays on React files. Octane files use Octane compiler. **Unblocked** coexistence at ownership split.                                      | Octane replaces that model for Octane components. Not a block.                                                                                                                                   | [build tools mixed toolchains](https://octanejs.dev/docs/build-tools), [differences from React / Strong](https://octanejs.dev/docs/differences-from-react)                                                                                                                                                                                                                                                     |
+| nuqs runtime adapters                                                                                 | Keep `nuqs/adapters/react-router/v8`. **Unblocked**.                                                                                       | Octane binding ships **react / custom / testing only**. **Soft friction**, not a stub-throw hard block. Workarounds specified.                                                                   | [nuqs adapters](https://nuqs.47ng.com/docs/adapters), [@octanejs/nuqs README](https://github.com/octanejs/octane/blob/main/packages/nuqs/README.md), [bindings-status nuqs](https://github.com/octanejs/octane/blob/main/docs/bindings-status.md)                                                                                                                                                              |
+| “nuqs compiler”                                                                                       | **Not found** as a nuqs product.                                                                                                           | Same.                                                                                                                                                                                            | Search of [nuqs docs](https://nuqs.47ng.com/docs), README, v2.10.0/v2.10.1 releases; GitHub code search on 47ng/nuqs for `compiler` returned no matching source                                                                                                                                                                                                                                                |
+| Chartlite 1.1.0 (`@chartlite/react`)                                                                  | Keep React chart on the host. **Unblocked** for islands.                                                                                   | **Soft friction**: no documented Chartlite ↔ Octane adapter. TanStack’s `@tanstack/charts/octane` exists but is irrelevant while this app stays on Chartlite.                                    | this repo `package.json` + `money-timeline.tsx` (#504 / PR #508); historical TanStack Octane path: [Octane adapter](https://tanstack.com/charts/latest/docs/framework/octane/adapter)                                                                                                                                                                                                                          |
+| Panda CSS                                                                                             | Class-string CSS. **Unblocked** / orthogonal. No Octane binding.                                                                           | Same.                                                                                                                                                                                            | [bindings directory](https://octanejs.dev/docs/bindings) (no Panda package), this repo `panda.config.ts` + `styled-system/css`                                                                                                                                                                                                                                                                                 |
+| better-auth + Drizzle D1                                                                              | Server Fetch handler already. **Unblocked**.                                                                                               | Client binding exists (`@octanejs/better-auth`); server stays `auth.handler(request)`. **Soft**: binding pins better-auth 1.6.29 vs this repo 1.7.3. This app has no `better-auth/react` client. | [better-auth README](https://github.com/octanejs/octane/blob/main/packages/better-auth/README.md), [bindings-status](https://github.com/octanejs/octane/blob/main/docs/bindings-status.md), `app/lib/auth.server.ts`                                                                                                                                                                                           |
+| Base UI / current UI kit                                                                              | This repo does **not** depend on `@base-ui/react`. Native HTML + Panda variants. **Unblocked**.                                            | `@octanejs/base-ui` exists (alpha, 35/43 subpaths) if needed later. **Soft**, not required today.                                                                                                | this repo `package.json` / `app/components/ui`; [base-ui README](https://github.com/octanejs/octane/blob/main/packages/base-ui/README.md)                                                                                                                                                                                                                                                                      |
+| Octane maturity                                                                                       | Alpha/beta. **Soft**.                                                                                                                      | Same.                                                                                                                                                                                            | [llms.txt “alpha”](https://octanejs.dev/llms.txt) vs [bindings “beta”](https://octanejs.dev/docs/bindings)                                                                                                                                                                                                                                                                                                     |
+| TypeScript 7                                                                                          | **Soft**: Octane `.tsrx` editor plugin “unavailable in TS 7 previews”. This repo uses TypeScript 7.0.2.                                    | Same.                                                                                                                                                                                            | [react-compat editor](https://octanejs.dev/docs/react-compat)                                                                                                                                                                                                                                                                                                                                                  |
+| Bun / varlock                                                                                         | Keep current. Unspecified vs Octane. **Soft** / orthogonal.                                                                                | Octane docs show pnpm + wrangler after `vite build`. varlock composition **not specified**.                                                                                                      | [adapter README](https://github.com/octanejs/octane/blob/main/packages/adapter-cloudflare/README.md)                                                                                                                                                                                                                                                                                                           |
 
 ---
 
@@ -86,14 +86,22 @@ function frameworkStub(name: string): never {
       `@react-router/dev compiler/runtime), which @octanejs/remix-router does ` +
       `not support. Library mode (data routers, declarative routers, Form/` +
       `fetchers, static SSR) is fully supported — see ` +
-      `docs/remix-router-port-plan.md for the scope policy.`,
+      `docs/remix-router-port-plan.md for the scope policy.`
   );
 }
 
-export function Meta(): never { frameworkStub(' '); }
-export function Links(): never { frameworkStub(' '); }
-export function Scripts(): never { frameworkStub(' '); }
-export function createRequestHandler(): never { frameworkStub('createRequestHandler'); }
+export function Meta(): never {
+  frameworkStub(" ");
+}
+export function Links(): never {
+  frameworkStub(" ");
+}
+export function Scripts(): never {
+  frameworkStub(" ");
+}
+export function createRequestHandler(): never {
+  frameworkStub("createRequestHandler");
+}
 ```
 
 Package README repeats: “Framework mode (`Meta`/`Links`/`Scripts`, `createRequestHandler`) and RSC are permanently out of scope.” [remix-router README](https://github.com/octanejs/octane/blob/main/packages/remix-router/README.md)
@@ -123,17 +131,17 @@ Dropping `@react-router/dev` / framework mode is the **documented** cutover. Dat
 
 Still unsupported or extra work on that path:
 
-| Item | Kind | Specified? |
-|------|------|------------|
-| Framework document APIs (`Meta`/`Links`/`Scripts`), `createRequestHandler`, fog-of-war, turbo-stream single fetch, RSC | **Hard** (out of scope) | Yes — stubs + port plan |
-| `@react-router/dev` `routes.ts` / `+types` / `reactRouter()` Vite plugin | Goes away with the cutover | RR framework docs |
-| remix-router pin **8.2.0** vs this repo **8.3.1** | **Soft** version drift | [bindings-status](https://github.com/octanejs/octane/blob/main/docs/bindings-status.md) |
-| Bounded evidence (nine client + five SSR differential cases), not exhaustive React parity | **Soft** | bindings-status |
-| Block-children `<Routes>` SSR (collector is client-only); use route objects | **Soft** documented divergence | bindings-status SSR note |
-| nuqs `adapters/react-router` on Octane | **Soft** missing; custom or SPA adapter specified | [@octanejs/nuqs](https://github.com/octanejs/octane/blob/main/packages/nuqs/README.md) |
-| Cloudflare via **Octane's** Vite plugin + `adapter: cloudflare()`, not `@cloudflare/vite-plugin` / varlock | **Soft** pipeline swap; composition **not specified** | [adapter README](https://github.com/octanejs/octane/blob/main/packages/adapter-cloudflare/README.md) |
-| `assets.not_found_handling: "single-page-application"` | **Must change** for Octane SSR (this repo currently sets it) | adapter README / [build tools](https://octanejs.dev/docs/build-tools) |
-| Octane-native alternative: drop RR entirely, use `RenderRoute` / `ServerRoute` in `octane.config.ts` | **Unblocked** Octane-native routing | [build tools full app config](https://octanejs.dev/docs/build-tools) |
+| Item                                                                                                                   | Kind                                                         | Specified?                                                                                           |
+| ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| Framework document APIs (`Meta`/`Links`/`Scripts`), `createRequestHandler`, fog-of-war, turbo-stream single fetch, RSC | **Hard** (out of scope)                                      | Yes — stubs + port plan                                                                              |
+| `@react-router/dev` `routes.ts` / `+types` / `reactRouter()` Vite plugin                                               | Goes away with the cutover                                   | RR framework docs                                                                                    |
+| remix-router pin **8.2.0** vs this repo **8.3.1**                                                                      | **Soft** version drift                                       | [bindings-status](https://github.com/octanejs/octane/blob/main/docs/bindings-status.md)              |
+| Bounded evidence (nine client + five SSR differential cases), not exhaustive React parity                              | **Soft**                                                     | bindings-status                                                                                      |
+| Block-children `<Routes>` SSR (collector is client-only); use route objects                                            | **Soft** documented divergence                               | bindings-status SSR note                                                                             |
+| nuqs `adapters/react-router` on Octane                                                                                 | **Soft** missing; custom or SPA adapter specified            | [@octanejs/nuqs](https://github.com/octanejs/octane/blob/main/packages/nuqs/README.md)               |
+| Cloudflare via **Octane's** Vite plugin + `adapter: cloudflare()`, not `@cloudflare/vite-plugin` / varlock             | **Soft** pipeline swap; composition **not specified**        | [adapter README](https://github.com/octanejs/octane/blob/main/packages/adapter-cloudflare/README.md) |
+| `assets.not_found_handling: "single-page-application"`                                                                 | **Must change** for Octane SSR (this repo currently sets it) | adapter README / [build tools](https://octanejs.dev/docs/build-tools)                                |
+| Octane-native alternative: drop RR entirely, use `RenderRoute` / `ServerRoute` in `octane.config.ts`                   | **Unblocked** Octane-native routing                          | [build tools full app config](https://octanejs.dev/docs/build-tools)                                 |
 
 **Inference, not specified:** whether remix-router data-mode + adapter-cloudflare in one app is a tested combo. Docs describe (a) remix-router as an Octane library binding and (b) adapter-cloudflare as the deploy adapter for Octane full-app Vite/Rsbuild builds. Wiring `createBrowserRouter` loaders to `context.platform.env.DB` is application work, not a documented template.
 
@@ -177,25 +185,26 @@ Closest specified features that might have been meant:
 
 1. **nuqs 2.10 SPA islands:** `NuqsAdapter` `serverSearch` for Astro / Fastify / Hono-style SSR islands. Docs: “Supported only in React SPA. Not supported in … React Router (v8)”. [adapters](https://nuqs.47ng.com/docs/adapters)
 2. **Octane compiler slotting** of `@octanejs/nuqs` hooks (compiler-injected call-site Symbols). That is Octane's compiler, not a nuqs compiler. [nuqs README “How it works”](https://github.com/octanejs/octane/blob/main/packages/nuqs/README.md)
-3. **React Compiler** used *inside* the nuqs repo's own Next.js e2e (historical PRs). That does not add an Octane adapter.
+3. **React Compiler** used _inside_ the nuqs repo's own Next.js e2e (historical PRs). That does not add an Octane adapter.
 
 **Inference, not specified:** owner note “nuqs now has a compiler” does not match a published nuqs compiler product as of this fetch. It does **not** add `adapters/react-router` to `@octanejs/nuqs`.
 
 ---
 
-## 6. TanStack Charts: official Octane support?
+## 6. Charts: Chartlite now; TanStack Octane adapter historical
 
-**Yes.** First-party adapter, not an Octane org binding.
+**This repo (after #504 / PR #508):** the host money timeline uses `ComboChart` from `@chartlite/react` **1.1.0** (`app/features/host/components/money-timeline/money-timeline.tsx`, loaded only on the client via `LazyMoneyTimeline`). `@tanstack/charts` is not in `package.json`. Chartlite has **no** documented Octane adapter in [Octane bindings](https://octanejs.dev/docs/bindings) or this refresh (**soft friction** on a full rewrite; islands keep the React chart on the host).
 
-- Docs: [`@tanstack/charts/octane`](https://tanstack.com/charts/latest/docs/framework/octane/adapter) — “native TSRX lifecycle and SSR adapter around `@tanstack/charts`”.
-- Package: `@tanstack/octane-charts` **0.16.0** (same major/minor/patch as this repo's `@tanstack/charts` 0.16.0). Peer `octane: ^0.1.13`. [package.json](https://github.com/TanStack/charts/blob/main/packages/octane-charts/package.json)
-- Also listed under rendering exports: `Chart` from `@tanstack/charts/octane`, canvas at `/octane/canvas`. [Rendering and export](https://tanstack.com/charts/latest/docs/reference/rendering-and-export)
+**Historical (research date 2026-09-02):** when this note first shipped, the app used `@tanstack/charts` **0.16.0** via `@tanstack/charts/react`. TanStack published a first-party Octane adapter (not an Octane org binding):
 
-**SSR:** Octane row in the official SSR table: server output “SVG, Canvas, or mixed shell”; browser “Hydrates and adopts the existing surface”. Canvas Octane entry renders a deterministic shell, no server pixels. [SSR and Hydration](https://tanstack.com/charts/latest/docs/guides/ssr-and-hydration)
+- Docs: [`@tanstack/charts/octane`](https://tanstack.com/charts/latest/docs/framework/octane/adapter) — “native TSRX lifecycle and SSR adapter around `@tanstack/charts`”
+- Package: `@tanstack/octane-charts` **0.16.0**. Peer `octane: ^0.1.13`. [package.json](https://github.com/TanStack/charts/blob/main/packages/octane-charts/package.json)
+- Rendering exports: `Chart` from `@tanstack/charts/octane`, canvas at `/octane/canvas`. [Rendering and export](https://tanstack.com/charts/latest/docs/reference/rendering-and-export)
+- **SSR:** Octane row in TanStack’s SSR table: server output “SVG, Canvas, or mixed shell”; browser “Hydrates and adopts the existing surface”. [SSR and Hydration](https://tanstack.com/charts/latest/docs/guides/ssr-and-hydration)
 
-This app currently imports `Chart` from `@tanstack/charts/react` (`app/features/host/components/bar-chart/bar-chart.tsx`). Full rewrite would switch the import to `/octane`. Islands can keep the React adapter inside React, or wrap an Octane `Chart` in `OctaneCompat`.
+That TanStack `/octane` import path is **gone from this app**. A future Octane port would either keep Chartlite inside React islands / `OctaneCompat`, or pick a chart library that documents an Octane path (TanStack still does; Chartlite does not as of #510).
 
-Issue 115's recharts row is **stale**: this repo no longer uses recharts. `@octanejs/recharts` still exists and still records SSR as “Untested; text measurement returns 0×0”. Irrelevant to current charts code.
+Issue 115's recharts row remains **stale**: this repo uses neither recharts nor TanStack Charts. `@octanejs/recharts` still exists and still records SSR as “Untested; text measurement returns 0×0”. Irrelevant to current charts code.
 
 ---
 
@@ -309,44 +318,44 @@ Soft: remix-router 8.2.0 pin, nuqs missing RR adapter, Cloudflare pipeline is Oc
 
 Issue [#115](https://github.com/fringe4life/van-life/issues/115) research comment (2026-08-08) vs sources fetched 2026-09-02:
 
-| Claim in #115 | Now |
-|---------------|-----|
-| Octane + Vite official plugin | **Still true.** `@octanejs/vite-plugin` 0.1.52, peer Vite `^8.0.16`. |
-| Octane + Cloudflare `@octanejs/adapter-cloudflare` (PR #199) | **Still true, more documented.** PR merged 2026-07-20 (already before #115). README + build-tools + ssr.md now spell wrangler, `nodejs_compat`, `not_found_handling`, `context.platform`. Package inventory `0.0.42`. |
-| remix-router ports react-router 8.2.0 data/library | **Still true.** README now says library-mode port complete; framework/RSC still stubs. |
-| Framework `createRequestHandler` / Meta/Links/Scripts throwing stubs, explicit non-goal | **Unchanged hard block.** Source file still throws. |
-| nuqs binding, **no** `adapters/react-router` | **Unchanged.** Still react/custom/testing only. Pin still nuqs 2.9.1. |
-| recharts binding, SSR weak | **Stale for this repo.** App uses TanStack Charts 0.16.0. Official `@tanstack/charts/octane` with SSR. |
-| `@base-ui/react` → `@octanejs/base-ui` alpha | **Stale for this repo.** No `@base-ui/react` dependency. Binding still alpha if needed. |
-| React Compiler different model | **Still true.** Mixed ownership is now more documented (`requireDirective`). |
-| better-auth / Drizzle / D1 survivable | **Still true.** `@octanejs/better-auth` now exists for the client; this app does not need it yet. |
-| Octane “alpha”, silent misconfig | Docs disagree with themselves: [llms.txt](https://octanejs.dev/llms.txt) still says **alpha**; [bindings](https://octanejs.dev/docs/bindings) says **beta**. Soft either way. `octane doctor` still recommended in CLI docs. |
+| Claim in #115                                                                           | Now                                                                                                                                                                                                                          |
+| --------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Octane + Vite official plugin                                                           | **Still true.** `@octanejs/vite-plugin` 0.1.52, peer Vite `^8.0.16`.                                                                                                                                                         |
+| Octane + Cloudflare `@octanejs/adapter-cloudflare` (PR #199)                            | **Still true, more documented.** PR merged 2026-07-20 (already before #115). README + build-tools + ssr.md now spell wrangler, `nodejs_compat`, `not_found_handling`, `context.platform`. Package inventory `0.0.42`.        |
+| remix-router ports react-router 8.2.0 data/library                                      | **Still true.** README now says library-mode port complete; framework/RSC still stubs.                                                                                                                                       |
+| Framework `createRequestHandler` / Meta/Links/Scripts throwing stubs, explicit non-goal | **Unchanged hard block.** Source file still throws.                                                                                                                                                                          |
+| nuqs binding, **no** `adapters/react-router`                                            | **Unchanged.** Still react/custom/testing only. Pin still nuqs 2.9.1.                                                                                                                                                        |
+| recharts binding, SSR weak                                                              | **Stale for this repo.** App moved TanStack Charts → Chartlite 1.1.0 (#504 / PR #508). TanStack’s `@tanstack/charts/octane` remains upstream; unused here.                                                                   |
+| `@base-ui/react` → `@octanejs/base-ui` alpha                                            | **Stale for this repo.** No `@base-ui/react` dependency. Binding still alpha if needed.                                                                                                                                      |
+| React Compiler different model                                                          | **Still true.** Mixed ownership is now more documented (`requireDirective`).                                                                                                                                                 |
+| better-auth / Drizzle / D1 survivable                                                   | **Still true.** `@octanejs/better-auth` now exists for the client; this app does not need it yet.                                                                                                                            |
+| Octane “alpha”, silent misconfig                                                        | Docs disagree with themselves: [llms.txt](https://octanejs.dev/llms.txt) still says **alpha**; [bindings](https://octanejs.dev/docs/bindings) says **beta**. Soft either way. `octane doctor` still recommended in CLI docs. |
 
 Owner later notes (prompt, not in the #115 thread fetch):
 
 - “nuqs now has a compiler” — **not verified** against nuqs primary sources. See §5.
 - “Cloudflare is supported to some extent” — **yes**, for Octane-native full apps; not as a drop-in on `@react-router/dev` + `@cloudflare/vite-plugin`.
-- “TanStack Charts also seem supported” — **yes**, official adapter, SSR, version-aligned with 0.16.0.
+- “TanStack Charts also seem supported” — **yes for TanStack**, official adapter and SSR when this note shipped; **stale for this repo** after the Chartlite swap (#504 / PR #508). Chartlite has no documented Octane adapter (#510).
 
 ---
 
 ## 14. Open questions (inference vs specified)
 
-| Topic | Specified | Inference |
-|-------|-----------|-----------|
-| Framework mode + Octane as host | Hard block (stubs) | — |
-| `OctaneCompat` in a React 19 app | Supported | — |
-| `reactRouter()` Vite plugin + `octane({ requireDirective: true })` | Not documented | May work if ownership split is honored; untested in Octane docs |
-| varlock / `@cloudflare/vite-plugin` + Octane vite plugin | Not documented | Full rewrite replaces that plugin; islands keep it |
-| D1 through `context.platform.env` | `env` forwarded; KV shown | D1 is the same `env` object |
-| remix-router 8.2.0 vs app 8.3.1 | Pin is 8.2.0 | 8.3.1 APIs this app uses may or may not exist in the vendored core |
-| `@octanejs/nuqs` 2.9.1 vs app nuqs 2.10.1 (`serverSearch`, etc.) | Pins published | 2.10 island APIs are not in the Octane port |
-| “nuqs compiler” | Not found | Owner may have meant SPA `serverSearch` or Octane hook slotting |
-| React 19 canary vs 19.2 stable | 19 / 19.2+ stated | Canary not certified |
-| Rolldown-specific Octane bugs | Vite 8 peer only | None disclosed |
-| Panda `css()` on Octane `class` | No Panda binding | Class strings should work |
-| Bun as Octane install/runtime | Docs show pnpm/npm | Unknown |
-| TypeScript 7.0.2 + `.tsrx` | Plugin “unavailable in TS 7 previews” | Editor DX gap; `tsrx-tsc` still specified for typecheck |
+| Topic                                                              | Specified                             | Inference                                                          |
+| ------------------------------------------------------------------ | ------------------------------------- | ------------------------------------------------------------------ |
+| Framework mode + Octane as host                                    | Hard block (stubs)                    | —                                                                  |
+| `OctaneCompat` in a React 19 app                                   | Supported                             | —                                                                  |
+| `reactRouter()` Vite plugin + `octane({ requireDirective: true })` | Not documented                        | May work if ownership split is honored; untested in Octane docs    |
+| varlock / `@cloudflare/vite-plugin` + Octane vite plugin           | Not documented                        | Full rewrite replaces that plugin; islands keep it                 |
+| D1 through `context.platform.env`                                  | `env` forwarded; KV shown             | D1 is the same `env` object                                        |
+| remix-router 8.2.0 vs app 8.3.1                                    | Pin is 8.2.0                          | 8.3.1 APIs this app uses may or may not exist in the vendored core |
+| `@octanejs/nuqs` 2.9.1 vs app nuqs 2.10.1 (`serverSearch`, etc.)   | Pins published                        | 2.10 island APIs are not in the Octane port                        |
+| “nuqs compiler”                                                    | Not found                             | Owner may have meant SPA `serverSearch` or Octane hook slotting    |
+| React 19 canary vs 19.2 stable                                     | 19 / 19.2+ stated                     | Canary not certified                                               |
+| Rolldown-specific Octane bugs                                      | Vite 8 peer only                      | None disclosed                                                     |
+| Panda `css()` on Octane `class`                                    | No Panda binding                      | Class strings should work                                          |
+| Bun as Octane install/runtime                                      | Docs show pnpm/npm                    | Unknown                                                            |
+| TypeScript 7.0.2 + `.tsrx`                                         | Plugin “unavailable in TS 7 previews” | Editor DX gap; `tsrx-tsc` still specified for typecheck            |
 
 ---
 

@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import { css } from "styled-system/css/css";
-import { type IconProps, IconShell } from "./icon";
+import type { IconProps } from "./icon";
+import { IconShell } from "./icon";
 
 /*
  * Wallet. The long back panel is the hinge — it lifts on `glide` at its left

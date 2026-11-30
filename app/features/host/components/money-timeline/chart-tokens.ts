@@ -2,7 +2,7 @@ import { css } from "styled-system/css/css";
 /**
  * Values shared by the lazy chart and its eager skeleton. Kept out of
  * `money-timeline.tsx` so the skeleton never pulls `@chartlite/react` into the
- * main bundle.
+ * Worker or the main client bundle.
  */
 
 /** Scene height in pixels: the chart takes a number, not a CSS length. */

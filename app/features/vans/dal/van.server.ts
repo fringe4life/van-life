@@ -1,3 +1,4 @@
+import type { SQL } from "drizzle-orm";
 import {
   and,
   asc,
@@ -9,7 +10,6 @@ import {
   lt,
   ne,
   or,
-  type SQL,
   sql,
 } from "drizzle-orm";
 import type { AppDb, VanModel } from "~/db/client.server";

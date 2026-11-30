@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import { css } from "styled-system/css/css";
-import { type IconProps, IconShell } from "./icon";
+import type { IconProps } from "./icon";
+import { IconShell } from "./icon";
 
 /*
  * Light. All eight rays are always drawn — four rays around a disc reads as a

@@ -1,8 +1,5 @@
-import {
-  createGenericOrderBy,
-  type OrderByClause,
-  type SortConfig,
-} from "~/lib/generic-sorting.server";
+import type { OrderByClause, SortConfig } from "~/lib/generic-sorting.server";
+import { createGenericOrderBy } from "~/lib/generic-sorting.server";
 import type { BasePaginationParams, SortObject } from "~/pagination/types";
 import type { Prettify } from "~/types";
 import { getCursorMetadata } from "./get-cursor-metadata.server";

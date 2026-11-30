@@ -1,5 +1,6 @@
 import type { ReactElement } from "react";
-import { type IconProps, IconShell } from "./icon";
+import type { IconProps } from "./icon";
+import { IconShell } from "./icon";
 
 /*
  * Pagination density marks: 5, 10, 20 and 50 rows per page.

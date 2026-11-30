@@ -3,7 +3,8 @@ import { css } from "styled-system/css/css";
 import { Badge } from "~/components/ui/badge";
 import { viewTransitionShare } from "~/components/view-transition-share";
 import { formatEnumLabel } from "~/features/vans/utils/format-enum";
-import { ListingChrome, type VanProps } from "../types";
+import type { VanProps } from "../types";
+import { ListingChrome } from "../types";
 import { vanViewTransitionName } from "./van-view-transitions";
 
 interface VanBadgeProps extends VanProps {}

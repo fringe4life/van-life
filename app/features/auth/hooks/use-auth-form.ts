@@ -1,4 +1,5 @@
-import { type SubmitEventHandler, useTransition } from "react";
+import type { SubmitEventHandler } from "react";
+import { useTransition } from "react";
 import { useFetcher } from "react-router";
 import type { FormActionFailure } from "~/components/form/form-action-result";
 import { getFetcherStatus } from "~/components/form/get-fetcher-status";

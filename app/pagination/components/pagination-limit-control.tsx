@@ -1,9 +1,6 @@
 import { useQueryStates } from "nuqs";
-import {
-  type ChangeEvent,
-  startTransition as startReactTransition,
-  type TransitionStartFunction,
-} from "react";
+import type { ChangeEvent, TransitionStartFunction } from "react";
+import { startTransition as startReactTransition } from "react";
 import { css } from "styled-system/css/css";
 import { cx } from "styled-system/css/cx";
 import { square } from "styled-system/patterns";

@@ -1,6 +1,7 @@
 /**
  * Chartlite money timeline. Use `LazyMoneyTimeline` from
- * `./lazy-money-timeline` so `@chartlite/react` is code-split via React.lazy().
+ * `./lazy-money-timeline` so `@chartlite/react` is client-only (`import.meta.env.SSR`
+ * + React.lazy). Do not import this module from a server graph.
  *
  * Spike for #504: ComboChart (grouped inflow/outflow bars + cumulative line).
  * Chartlite does not stack combo bars, so diverging series sit side-by-side
@@ -16,11 +17,11 @@ import { flex } from "styled-system/patterns";
 import { tabularNums } from "~/components/ui/figures";
 import { chromeViewTransitionName } from "~/components/view-transition-names";
 import { viewTransitionPage } from "~/components/view-transition-share";
-import {
-  formatAxisAmount,
-  type MoneyTimelineBucket,
-  type MoneyTimelineData,
+import type {
+  MoneyTimelineBucket,
+  MoneyTimelineData,
 } from "~/features/host/utils/money-timeline";
+import { formatAxisAmount } from "~/features/host/utils/money-timeline";
 import { displayPrice } from "~/features/vans/utils/display-price";
 import {
   INFLOW_FILL,

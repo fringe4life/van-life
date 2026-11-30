@@ -14,11 +14,11 @@ Fallow already ships a first-class Cursor MCP server (`fallow-mcp`, stdio). This
 
 Four official layers, complementary:
 
-| Layer | What it is | This repo |
-| --- | --- | --- |
-| CLI | Shell JSON (`fallow --format json`) | Yes (`bun run fallow`, lint-staged, CI Action) |
-| Skill | Teaches when/how to call fallow | Yes (`.agents/skills/fallow`, also user skill) |
-| MCP | Typed tools, no CLI text parsing | **No** (`.cursor/mcp.json` has only Panda) |
+| Layer                   | What it is                                   | This repo                                                       |
+| ----------------------- | -------------------------------------------- | --------------------------------------------------------------- |
+| CLI                     | Shell JSON (`fallow --format json`)          | Yes (`bun run fallow`, lint-staged, CI Action)                  |
+| Skill                   | Teaches when/how to call fallow              | Yes (`.agents/skills/fallow`, also user skill)                  |
+| MCP                     | Typed tools, no CLI text parsing             | **No** (`.cursor/mcp.json` has only Panda)                      |
 | LSP / VS Code extension | Human diagnostics, Code Lens, health sidebar | **No** (`fallow-lsp` binary present, extension not recommended) |
 
 Official stance: CLI is primary; MCP is optional structured layer; best agent experience is **skill + MCP + CLI fallback**. ([mcp.md](https://docs.fallow.tools/integrations/mcp.md), [agent-skills.md](https://docs.fallow.tools/integrations/agent-skills.md))
@@ -41,12 +41,12 @@ Facts from the tree + `fallow agent status` (fallow 3.22.0):
 
 `fallow agent install --harness cursor --dry-run` plan:
 
-| Step | Status | Path | Note |
-| --- | --- | --- | --- |
-| `guide` | would write | `AGENTS.md` | Appends fallow task-map block. Ultracite already owns this file. |
-| `skill` | **refused** | `.agents/skills/fallow` | `skill_name_taken`. Needs `--force` to replace. |
-| `mcp` | would write | `.cursor/mcp.json` | Adds `mcpServers.fallow`. Would keep existing Panda entry (installer only touches a fallow-owned command). |
-| `hooks` | **skipped** | — | `unsupported_harness`: "Cursor's beforeShellExecution hook uses a different contract; Cursor still reads AGENTS.md" |
+| Step    | Status      | Path                    | Note                                                                                                                |
+| ------- | ----------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `guide` | would write | `AGENTS.md`             | Appends fallow task-map block. Ultracite already owns this file.                                                    |
+| `skill` | **refused** | `.agents/skills/fallow` | `skill_name_taken`. Needs `--force` to replace.                                                                     |
+| `mcp`   | would write | `.cursor/mcp.json`      | Adds `mcpServers.fallow`. Would keep existing Panda entry (installer only touches a fallow-owned command).          |
+| `hooks` | **skipped** | —                       | `unsupported_harness`: "Cursor's beforeShellExecution hook uses a different contract; Cursor still reads AGENTS.md" |
 
 Installer is idempotent and marker-based. Foreign MCP entries are refused without `--force`. ([agent.md](https://docs.fallow.tools/cli/agent.md))
 
@@ -88,6 +88,7 @@ Project `devDependency` (this repo — bun, matches existing Panda server):
 Docs also list `npx fallow-mcp`, `pnpm exec fallow-mcp`, `yarn fallow-mcp`. Start the agent from the project root so the runner sees `node_modules/.bin`. ([mcp.md](https://docs.fallow.tools/integrations/mcp.md))
 
 **Gotchas:**
+
 - `"command": "fallow-mcp"` with no PATH → `ENOENT`.
 - Installer MCP probe is `npx --no fallow-mcp` (npm-installed), then `PATH`, then the running multicall binary — **not `bunx`**. Bun snippet is hand-written only. A `--without guide --without skill --without hooks` install here would likely write `npx`, which is wrong for this repo; prefer the bun snippet below.
 - Cursor STDIO extras (`type`, `envFile`, `${env:NAME}` interpolation) are Cursor-native, not in Fallow snippets. ([Cursor MCP](https://cursor.com/docs/context/mcp.md))
@@ -114,16 +115,16 @@ Hardened variant for this workspace:
 
 Optional MCP `env` (inherited by spawned CLI):
 
-| Var | Why |
-| --- | --- |
-| `FALLOW_BIN` | Pin the 3.22.0 local binary |
-| `FALLOW_TIMEOUT_SECS` | Raise for huge dumps / `check_runtime_coverage` |
-| `FALLOW_AGENT_SOURCE` | `cursor` |
-| `FALLOW_CHANGED_SINCE` | Default git-ref scope for analysis tools |
-| `FALLOW_DIFF_FILE` | Line-level diff scoping |
-| `FALLOW_SUGGESTIONS` | `off` to drop `next_steps[]` |
-| `FALLOW_AUDIT_BASE` | Pin audit base for forks / worktrees |
-| `FALLOW_COVERAGE` / `FALLOW_COVERAGE_ROOT` | Istanbul dump + path rebase; tool params win |
+| Var                                        | Why                                             |
+| ------------------------------------------ | ----------------------------------------------- |
+| `FALLOW_BIN`                               | Pin the 3.22.0 local binary                     |
+| `FALLOW_TIMEOUT_SECS`                      | Raise for huge dumps / `check_runtime_coverage` |
+| `FALLOW_AGENT_SOURCE`                      | `cursor`                                        |
+| `FALLOW_CHANGED_SINCE`                     | Default git-ref scope for analysis tools        |
+| `FALLOW_DIFF_FILE`                         | Line-level diff scoping                         |
+| `FALLOW_SUGGESTIONS`                       | `off` to drop `next_steps[]`                    |
+| `FALLOW_AUDIT_BASE`                        | Pin audit base for forks / worktrees            |
+| `FALLOW_COVERAGE` / `FALLOW_COVERAGE_ROOT` | Istanbul dump + path rebase; tool params win    |
 
 Do **not** set `FALLOW_INTEGRATION_SURFACE` or `FALLOW_MCP_TOOL` in `env` — the MCP server stamps those on the CLI it spawns. ([environment.md](https://docs.fallow.tools/configuration/environment.md))
 
@@ -133,23 +134,23 @@ MCP also exposes **resources** (no subprocess): `fallow://tools`, `fallow://issu
 
 The skill table is a subset. Docs add tools the agent should prefer once MCP is live:
 
-| Tool | Use |
-| --- | --- |
-| `analyze` / `check_changed` / `audit` | Dead code / incremental / PR verdict |
-| `inspect_target` | One file or export: trace + dead-code + dupes + complexity + security in one bundle |
-| `code_execute` | Read-only JS sandbox composing multiple fallow calls (`fallow.run(tool, params)`). No fs/network/shell. Mutating fix tools not exposed |
-| `recommend` | Cold-start config proposal (`auto` / `default` / `taste`) |
-| `decision_surface` | Ranked structural review questions (coupling, public API, new dep) |
-| `security_candidates` | Unverified local candidates; this repo already enables a subset in `.fallowrc.jsonc` |
-| `trace_symbol` / `symbol_impact` | Type-aware exact-symbol proof (`trace_symbol`, not `symbol_trace`). Repo already has `typeAware.enabled` |
-| `get_token_blast_radius` | Static design-token consumers. **PandaCSS `defineTokens` is a documented consumer kind** |
-| `check_health` (`css: true`) | CSS + Panda token reverse index |
-| `find_dupes` / `trace_clone` | Duplication + fingerprint deep-dive |
-| `fix_preview` / `fix_apply` | Dry-run then apply. `fix_apply` is destructive — keep behind Cursor approval |
-| `trace_export` / `trace_file` / `trace_dependency` | Before deleting "unused" things |
-| `feature_flags` / `list_boundaries` / `list_suppressions` / `project_info` | Inventory |
-| `check_runtime_coverage` + `get_hot_paths` / `get_blast_radius` / `get_importance` / `get_cleanup_candidates` | Runtime. One local capture free; continuous/cloud paid |
-| `impact` / `impact_closure` / `impact_all` | Read-only local value report. Do not enable tracking for the user |
+| Tool                                                                                                          | Use                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `analyze` / `check_changed` / `audit`                                                                         | Dead code / incremental / PR verdict                                                                                                   |
+| `inspect_target`                                                                                              | One file or export: trace + dead-code + dupes + complexity + security in one bundle                                                    |
+| `code_execute`                                                                                                | Read-only JS sandbox composing multiple fallow calls (`fallow.run(tool, params)`). No fs/network/shell. Mutating fix tools not exposed |
+| `recommend`                                                                                                   | Cold-start config proposal (`auto` / `default` / `taste`)                                                                              |
+| `decision_surface`                                                                                            | Ranked structural review questions (coupling, public API, new dep)                                                                     |
+| `security_candidates`                                                                                         | Unverified local candidates; this repo already enables a subset in `.fallowrc.jsonc`                                                   |
+| `trace_symbol` / `symbol_impact`                                                                              | Type-aware exact-symbol proof (`trace_symbol`, not `symbol_trace`). Repo already has `typeAware.enabled`                               |
+| `get_token_blast_radius`                                                                                      | Static design-token consumers. **PandaCSS `defineTokens` is a documented consumer kind**                                               |
+| `check_health` (`css: true`)                                                                                  | CSS + Panda token reverse index                                                                                                        |
+| `find_dupes` / `trace_clone`                                                                                  | Duplication + fingerprint deep-dive                                                                                                    |
+| `fix_preview` / `fix_apply`                                                                                   | Dry-run then apply. `fix_apply` is destructive — keep behind Cursor approval                                                           |
+| `trace_export` / `trace_file` / `trace_dependency`                                                            | Before deleting "unused" things                                                                                                        |
+| `feature_flags` / `list_boundaries` / `list_suppressions` / `project_info`                                    | Inventory                                                                                                                              |
+| `check_runtime_coverage` + `get_hot_paths` / `get_blast_radius` / `get_importance` / `get_cleanup_candidates` | Runtime. One local capture free; continuous/cloud paid                                                                                 |
+| `impact` / `impact_closure` / `impact_all`                                                                    | Read-only local value report. Do not enable tracking for the user                                                                      |
 
 `next_steps[]` on analyze/health/dupes/audit maps `id` → MCP tool (`trace_export`, `trace_clone`, `audit`, `code_execute`), not a shell string. ([mcp.md](https://docs.fallow.tools/integrations/mcp.md))
 
@@ -196,11 +197,11 @@ Fallow MCP exposes many tools (`analyze` through `impact_all`). Cursor Auto-revi
 
 From [agent-skills.md](https://docs.fallow.tools/integrations/agent-skills.md) and [integrations/index.md](https://docs.fallow.tools/integrations/index.md):
 
-| | Skill | MCP | CLI | LSP |
-| --- | --- | --- | --- | --- |
-| Provides | Knowledge | Typed tools | Any shell agent | Editor diagnostics |
-| This repo | Present | Missing | Present | Binary present, extension not installed |
-| Best for | Routing intent | Agent frameworks | CI, lint-staged, fallback | Human squiggles / Code Lens |
+|           | Skill          | MCP              | CLI                       | LSP                                     |
+| --------- | -------------- | ---------------- | ------------------------- | --------------------------------------- |
+| Provides  | Knowledge      | Typed tools      | Any shell agent           | Editor diagnostics                      |
+| This repo | Present        | Missing          | Present                   | Binary present, extension not installed |
+| Best for  | Routing intent | Agent frameworks | CI, lint-staged, fallback | Human squiggles / Code Lens             |
 
 Skill still tells the agent `--format json --quiet` + `|| true`. Once MCP is connected, prefer MCP tools; CLI remains fallback and the only path for write-only setup (`init`, `hooks install`, `license activate`).
 

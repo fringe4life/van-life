@@ -18,10 +18,10 @@ diff.
 
 ## Two stacks, no bytes
 
-| Token | Stack | Role |
-| --- | --- | --- |
-| `fonts.sans` | `Avenir, Montserrat, Corbel, "URW Gothic", source-sans-pro, sans-serif` | everything that is not money |
-| `fonts.mono` | `ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono", monospace` | money only |
+| Token        | Stack                                                                                              | Role                         |
+| ------------ | -------------------------------------------------------------------------------------------------- | ---------------------------- |
+| `fonts.sans` | `Avenir, Montserrat, Corbel, "URW Gothic", source-sans-pro, sans-serif`                            | everything that is not money |
+| `fonts.mono` | `ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, "DejaVu Sans Mono", monospace` | money only                   |
 
 Both are copied **verbatim** from Modern Font Stacks: [Geometric
 Humanist](https://github.com/system-fonts/modern-font-stacks#geometric-humanist)
@@ -39,12 +39,12 @@ build ships **no font bytes** and no font declarations at all.
 
 ## What each OS resolves to
 
-| Platform | Sans lands on | Mono lands on |
-| --- | --- | --- |
-| macOS / iOS | Avenir | SF Mono through `ui-monospace` in Safari; Menlo elsewhere |
-| Windows | Corbel | Cascadia Code on 11+, Consolas on anything older |
-| Linux | Montserrat where it is installed, else URW Gothic, else the generic | Source Code Pro where it is installed, else DejaVu Sans Mono |
-| Android | `source-sans-pro` (the platform's name for Source Sans Pro) | Droid Sans Mono through `monospace` |
+| Platform    | Sans lands on                                                       | Mono lands on                                                |
+| ----------- | ------------------------------------------------------------------- | ------------------------------------------------------------ |
+| macOS / iOS | Avenir                                                              | SF Mono through `ui-monospace` in Safari; Menlo elsewhere    |
+| Windows     | Corbel                                                              | Cascadia Code on 11+, Consolas on anything older             |
+| Linux       | Montserrat where it is installed, else URW Gothic, else the generic | Source Code Pro where it is installed, else DejaVu Sans Mono |
+| Android     | `source-sans-pro` (the platform's name for Source Sans Pro)         | Droid Sans Mono through `monospace`                          |
 
 Montserrat is the one name no OS ships. On a machine that has it — this dev box
 does — the stack jumps to a full 100–900 family and the local render is not what
@@ -53,13 +53,13 @@ documenting one machine's answer as the truth.
 
 ## Weight coverage is the trade
 
-| Face | Weights it ships | 600 | 800 |
-| --- | --- | --- | --- |
-| Avenir | 300, 400, 500, 800, 900 | synthesised | real |
-| Montserrat | 100–900 | real | real |
-| Corbel | 300, 400, 700 | synthesised | synthesised |
-| URW Gothic | 300, 600 | real | synthesised |
-| source-sans-pro | 400, 600, 700 | real | synthesised |
+| Face            | Weights it ships        | 600         | 800         |
+| --------------- | ----------------------- | ----------- | ----------- |
+| Avenir          | 300, 400, 500, 800, 900 | synthesised | real        |
+| Montserrat      | 100–900                 | real        | real        |
+| Corbel          | 300, 400, 700           | synthesised | synthesised |
+| URW Gothic      | 300, 600                | real        | synthesised |
+| source-sans-pro | 400, 600, 700           | real        | synthesised |
 
 Inter's variable axis had every weight on every OS. The geometric stack has an
 800 on two of five faces, and 600 on three of them — Avenir and Corbel have
@@ -82,12 +82,12 @@ accent every face in the stack can honour, so it is what the UI uses.
 That trades weight truth for a different cost, rounding, which is per-OS and
 worth knowing before adding a weight:
 
-| Request | Avenir (300, 400, 500, 800, 900) | Corbel (300, 400, 700) | URW Gothic (300, 600) | source-sans-pro (400, 600, 700) |
-| --- | --- | --- | --- | --- |
-| 400 body | 400 | 400 | → 300 | 400 |
-| 500 accent | 500 | → 400 | → 300 | → 400 |
-| 600 — not used | → 800 | → 700 | 600 | 600 |
-| 700 | → 800 | 700 | → 600 | 700 |
+| Request        | Avenir (300, 400, 500, 800, 900) | Corbel (300, 400, 700) | URW Gothic (300, 600) | source-sans-pro (400, 600, 700) |
+| -------------- | -------------------------------- | ---------------------- | --------------------- | ------------------------------- |
+| 400 body       | 400                              | 400                    | → 300                 | 400                             |
+| 500 accent     | 500                              | → 400                  | → 300                 | → 400                           |
+| 600 — not used | → 800                            | → 700                  | 600                   | 600                             |
+| 700            | → 800                            | 700                    | → 600                 | 700                             |
 
 Three things to know before leaning on a row: on Avenir `bold` renders at 800
 (real, but heavier than the request); on Corbel and source-sans-pro a 500 accent
@@ -98,7 +98,7 @@ becomes a problem the fix is a different stack from the catalogue, not a synth
 flag — `font-synthesis: weight none` would restore the smear, which is the thing
 this setting exists to avoid.
 
-The lab's *Compression and shaping* band has the card to see it, marked `shipped`.
+The lab's _Compression and shaping_ band has the card to see it, marked `shipped`.
 
 ## The money role
 

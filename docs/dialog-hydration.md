@@ -18,13 +18,13 @@ This can happen **before JS** on supporting browsers ([MDN Invoker Commands](htt
 
 Official: [`.client` modules](https://reactrouter.com/api/framework-conventions/client-modules). Local: [special-files.md](../.agents/skills/react-router-framework-mode/references/special-files.md).
 
-| Fact | Source |
-|------|--------|
-| Force file **out of the server bundle** (`*.client.ts` or `.client/` dir) | RR client-modules |
-| Job: browser **side effects** (`window`, analytics, feature detect) | same |
-| Exports are **`undefined` on the server** | same |
-| Read those exports only in **`useEffect` or event handlers** | same |
-| Not a “Client Component” that still SSRs | contrast Next `"use client"` |
+| Fact                                                                      | Source                       |
+| ------------------------------------------------------------------------- | ---------------------------- |
+| Force file **out of the server bundle** (`*.client.ts` or `.client/` dir) | RR client-modules            |
+| Job: browser **side effects** (`window`, analytics, feature detect)       | same                         |
+| Exports are **`undefined` on the server**                                 | same                         |
+| Read those exports only in **`useEffect` or event handlers**              | same                         |
+| Not a “Client Component” that still SSRs                                  | contrast Next `"use client"` |
 
 If `dialog.tsx` → `dialog.client.tsx` and `MobileNav` (SSR layout) does `import { Dialog } from "…/dialog.client"`:
 
@@ -54,13 +54,13 @@ Not a license to suppress the whole nav tree.
 
 ## Ranked options (this app)
 
-| Rank | Approach | Verdict |
-|------|----------|---------|
-| 1 | SSR uncontrolled `<dialog>` + `suppressHydrationWarning` on that node | **Best.** HTML invokers work pre-JS. Warning silenced. Modal not slammed shut. |
-| 2 | Two-pass `useEffect` / `isClient` (React “different client vs server” section) | Valid when you **want** different UI. Extra render, slower hydrate, menu dead until JS. Against invoker PE. |
-| 3 | `dialog.client.tsx` imported from SSR `MobileNav` | **Wrong tool.** `undefined` on server. No dialog in HTML. |
-| 4 | Controlled `open={false}` | Can close an already-open modal. |
-| 5 | Wait for hydrate before `command` / polyfill | Kills pre-JS `show-modal`. |
+| Rank | Approach                                                                       | Verdict                                                                                                     |
+| ---- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
+| 1    | SSR uncontrolled `<dialog>` + `suppressHydrationWarning` on that node          | **Best.** HTML invokers work pre-JS. Warning silenced. Modal not slammed shut.                              |
+| 2    | Two-pass `useEffect` / `isClient` (React “different client vs server” section) | Valid when you **want** different UI. Extra render, slower hydrate, menu dead until JS. Against invoker PE. |
+| 3    | `dialog.client.tsx` imported from SSR `MobileNav`                              | **Wrong tool.** `undefined` on server. No dialog in HTML.                                                   |
+| 4    | Controlled `open={false}`                                                      | Can close an already-open modal.                                                                            |
+| 5    | Wait for hydrate before `command` / polyfill                                   | Kills pre-JS `show-modal`.                                                                                  |
 
 `entry.client.tsx` + `invokers-polyfill` stays the polyfill slot ([docs/invokers-polyfill.md](./invokers-polyfill.md)). That is **not** the same as making `Dialog` a `.client` module.
 

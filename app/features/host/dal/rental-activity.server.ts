@@ -1,3 +1,4 @@
+import type { SQL } from "drizzle-orm";
 import {
   and,
   asc,
@@ -7,7 +8,6 @@ import {
   inArray,
   max,
   min,
-  type SQL,
   sql,
   sum,
 } from "drizzle-orm";

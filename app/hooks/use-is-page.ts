@@ -1,4 +1,5 @@
-import { type LinkProps, useLocation, useResolvedPath } from "react-router";
+import type { LinkProps } from "react-router";
+import { useLocation, useResolvedPath } from "react-router";
 
 /**
  * Custom hook to determine if the current location matches the given 'to' prop.

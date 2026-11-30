@@ -1,3 +1,4 @@
+import type { LazyExoticComponent, ReactNode } from "react";
 import { lazy, Suspense, ViewTransition } from "react";
 import { OutcomeState } from "~/components/outcome-state";
 import type { CollectionOutcomeProps } from "~/components/types";
@@ -16,7 +17,23 @@ type LazyMoneyTimelineProps = Prettify<
   }
 >;
 
-const MoneyTimelineComponent = lazy(() => import("./money-timeline"));
+interface MoneyTimelineChartProps {
+  data: MoneyTimelineData;
+  inflowLabel: string;
+  outflowLabel: string;
+}
+
+type MoneyTimelineChart = LazyExoticComponent<
+  (props: MoneyTimelineChartProps) => ReactNode
+>;
+
+/**
+ * Host ComboChart is client-only. `import.meta.env.SSR` is compile-time, so the
+ * Worker never `import()`s `@chartlite/react` (same idea as dollar-holler Prism).
+ */
+const MoneyTimelineComponent: MoneyTimelineChart | null = import.meta.env.SSR
+  ? null
+  : lazy(() => import("./money-timeline"));
 
 /** Shared by both money routes; direction labels are the only difference. */
 const LazyMoneyTimeline = ({
@@ -55,6 +72,10 @@ const LazyMoneyTimeline = ({
 
   if (!data) {
     return null;
+  }
+
+  if (import.meta.env.SSR || !MoneyTimelineComponent) {
+    return <MoneyTimelineSkeleton />;
   }
 
   return (

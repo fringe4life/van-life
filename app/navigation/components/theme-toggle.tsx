@@ -10,7 +10,8 @@ import { MoonIcon } from "~/components/icons/moon-icon";
 import { SunIcon } from "~/components/icons/sun-icon";
 import { Popover } from "~/components/ui/popover";
 import { closeClosestPopover } from "~/components/ui/popover/utils";
-import { isThemeChoice, THEME_CHOICES, type ThemeChoice } from "~/theme/schema";
+import type { ThemeChoice } from "~/theme/schema";
+import { isThemeChoice, THEME_CHOICES } from "~/theme/schema";
 import { THEME_TRANSITION_TYPE, useThemeChange } from "~/theme/theme";
 import type { Route as RootRoute } from "../../+types/root";
 

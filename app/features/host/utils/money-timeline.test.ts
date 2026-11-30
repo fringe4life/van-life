@@ -1,10 +1,10 @@
 import { describe, expect, it } from "bun:test";
 import { TransactionType } from "~/db/enums";
+import type { MoneyTimelineRow } from "./money-timeline";
 import {
   formatPeriodLabel,
   formatRangeLabel,
   MONEY_DIRECTION_BY_TYPE,
-  type MoneyTimelineRow,
   pickTimelineGranularity,
   TIMELINE_DAY_MAX_SPAN_DAYS,
   toMoneyTimeline,

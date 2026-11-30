@@ -70,12 +70,12 @@ URL search state is handled by **nuqs** via `NuqsAdapter` in `app/root.tsx` and 
 
 ## Recommended Follow-Ups (Optional)
 
-| Area | Suggestion |
-|------|------------|
+| Area                     | Suggestion                                                                                                                                                                                                                     |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | **Login / signup forms** | Optional `useFetcher` + `fetcher.Form` for validation errors — avoids the navigation/revalidation cycle (`useNavigation` pending, loader re-run); does **not** fix full page reloads (regular `<Form>` is already client-side) |
-| **SEO consistency** | Document or unify the split: inline `<title>`/`<meta>` on host/auth vs `SeoHead` on public pages |
-| **Breadcrumbs** | Route `handle` + `useMatches` to avoid prop drilling for section titles |
-| **Client middleware** | Optional `clientMiddleware` for client-only analytics or timing on every client navigation |
+| **SEO consistency**      | Document or unify the split: inline `<title>`/`<meta>` on host/auth vs `SeoHead` on public pages                                                                                                                               |
+| **Breadcrumbs**          | Route `handle` + `useMatches` to avoid prop drilling for section titles                                                                                                                                                        |
+| **Client middleware**    | Optional `clientMiddleware` for client-only analytics or timing on every client navigation                                                                                                                                     |
 
 ## Reference Docs
 

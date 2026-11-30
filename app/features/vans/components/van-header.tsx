@@ -1,4 +1,5 @@
-import { type ComponentPropsWithoutRef, ViewTransition } from "react";
+import type { ComponentPropsWithoutRef } from "react";
+import { ViewTransition } from "react";
 import { css } from "styled-system/css/css";
 import { chromeViewTransitionName } from "~/components/view-transition-names";
 import { viewTransitionShare } from "~/components/view-transition-share";

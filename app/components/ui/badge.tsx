@@ -1,6 +1,7 @@
 import type { ComponentProps } from "react";
 import { cx } from "styled-system/css/cx";
-import { type BadgeVariantProps, badgeVariants } from "./badge-variants";
+import type { BadgeVariantProps } from "./badge-variants";
+import { badgeVariants } from "./badge-variants";
 
 function Badge({
   className,

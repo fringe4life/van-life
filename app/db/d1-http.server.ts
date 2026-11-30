@@ -1,5 +1,6 @@
 /** biome-ignore-all lint/suspicious/noExplicitAny: Drizzle rc.5 `SqliteProxyExecutors` overloads use `any` in driver.d.ts */
-import { drizzle, type SqliteProxyExecutors } from "drizzle-orm/sqlite-proxy";
+import type { SqliteProxyExecutors } from "drizzle-orm/sqlite-proxy";
+import { drizzle } from "drizzle-orm/sqlite-proxy";
 import { tryCatch } from "~/utils/errors/try-catch.server";
 import { relations } from "./relations";
 

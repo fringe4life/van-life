@@ -10,15 +10,15 @@
 
 ## This repo today
 
-| Piece | Fact |
-| --- | --- |
-| `van.state` | Stored TEXT enum `IN_REPAIR` \| `ON_SALE` \| `AVAILABLE`, default `AVAILABLE`. Drizzle `text({ enum })` infers TS unions; it does **not** emit a SQL `CHECK`. [`app/db/schema/van.ts`](../app/db/schema/van.ts), [Drizzle SQLite text](https://orm.drizzle.team/docs/column-types/sqlite) |
-| `van.isRented` | Stored boolean (INTEGER 0/1). Default `false` on insert. [`app/db/schema/van.ts`](../app/db/schema/van.ts), [`app/features/vans/dal/van.server.ts`](../app/features/vans/dal/van.server.ts) |
-| `rent` | `rentedAt` required; `rentedTo` optional. Null `rentedTo` = ongoing. Index `Rent_vanId_idx` is ordinary, not unique, not partial. [`app/db/schema/van.ts`](../app/db/schema/van.ts) |
+| Piece          | Fact                                                                                                                                                                                                                                                                                                                                                                     |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `van.state`    | Stored TEXT enum `IN_REPAIR` \| `ON_SALE` \| `AVAILABLE`, default `AVAILABLE`. Drizzle `text({ enum })` infers TS unions; it does **not** emit a SQL `CHECK`. [`app/db/schema/van.ts`](../app/db/schema/van.ts), [Drizzle SQLite text](https://orm.drizzle.team/docs/column-types/sqlite)                                                                                |
+| `van.isRented` | Stored boolean (INTEGER 0/1). Default `false` on insert. [`app/db/schema/van.ts`](../app/db/schema/van.ts), [`app/features/vans/dal/van.server.ts`](../app/features/vans/dal/van.server.ts)                                                                                                                                                                              |
+| `rent`         | `rentedAt` required; `rentedTo` optional. Null `rentedTo` = ongoing. Index `Rent_vanId_idx` is ordinary, not unique, not partial. [`app/db/schema/van.ts`](../app/db/schema/van.ts)                                                                                                                                                                                      |
 | Claim protocol | `UPDATE van SET isRented=true WHERE isRented=false AND state <> IN_REPAIR`, then `INSERT rent`. D1 has no interactive transactions; rollback of the flag is guarded by `NOT EXISTS` open rent. Return sets `rentedTo` and `isRented=false` in one `batch`. [`app/features/host/dal/rental-transaction.server.ts`](../app/features/host/dal/rental-transaction.server.ts) |
-| Display | `lowercaseVanState`: if created within 6 months → `"new"` **wins**, else map stored enum. `AVAILABLE` badge is hidden. [`app/features/vans/utils/van-state-helpers.ts`](../app/features/vans/utils/van-state-helpers.ts), [`app/features/vans/components/van-badge.tsx`](../app/features/vans/components/van-badge.tsx) |
-| Rentability | `isVanAvailable` = `!isRented && state !== IN_REPAIR`. Sale listings can still be rented. [`van-state-helpers.ts`](../app/features/vans/utils/van-state-helpers.ts) |
-| Engine | SQLite (D1). No Postgres features below unless marked. |
+| Display        | `lowercaseVanState`: if created within 6 months → `"new"` **wins**, else map stored enum. `AVAILABLE` badge is hidden. [`app/features/vans/utils/van-state-helpers.ts`](../app/features/vans/utils/van-state-helpers.ts), [`app/features/vans/components/van-badge.tsx`](../app/features/vans/components/van-badge.tsx)                                                  |
+| Rentability    | `isVanAvailable` = `!isRented && state !== IN_REPAIR`. Sale listings can still be rented. [`van-state-helpers.ts`](../app/features/vans/utils/van-state-helpers.ts)                                                                                                                                                                                                      |
+| Engine         | SQLite (D1). No Postgres features below unless marked.                                                                                                                                                                                                                                                                                                                   |
 
 `AVAILABLE` is **not** “no open rent”. It is a listing-lifecycle value the host stores. Occupancy is a **separate** flag plus open rent rows. Those two can disagree.
 
@@ -42,14 +42,14 @@ CHECK constraints: SQLite documents that non-deterministic functions **ought** t
 
 ## 2. Cost / shape of each derivation style
 
-| Mechanism | What it can see | When it runs | Indexability | Fit here |
-| --- | --- | --- | --- | --- |
-| **Stored column** (`state`, `isRented`) | Only what writers put there | Write | Ordinary B-tree. Cheap `WHERE isRented=0` | Host intent; claim lock |
-| **SELECT `CASE`** | Same row **or** joined rows; **may** call `unixepoch('now')` | Read | Planner uses indexes on **referenced** columns if the `WHERE` matches them, not the CASE result, unless you add an [expression index](https://sqlite.org/expridx.html) (deterministic only — **no `'now'`**) | `new`; display CASE; occupancy `CASE WHEN rent.id IS NULL` |
-| **JOIN `rent` `rentedTo IS NULL`** | Open rents (other table) | Read | Current `Rent_vanId_idx` helps `vanId`. A **partial** index `ON rent(vanId) WHERE rentedTo IS NULL` is the documented pattern for sparse NULL-ish subsets. [partialindex.html](https://sqlite.org/partialindex.html) | Occupancy source of truth |
-| **Generated VIRTUAL** | Same row, deterministic | Read | Expression index | Concat / tax / FTS helpers — **not** `new`, **not** occupancy |
-| **Generated STORED** | Same row, deterministic | Write | Ordinary index. `ALTER TABLE ADD` STORED is **forbidden**; Kit recreates the table. [gencol.html](https://sqlite.org/gencol.html), [Drizzle Kit notes](https://orm.drizzle.team/docs/sqlite/generated-columns) | Same limits as VIRTUAL, plus disk |
-| **VIEW** | Any SELECT: JOIN, CASE, `'now'` | Read (named query). SQLite views are **read-only**. [CREATE VIEW](https://sqlite.org/lang_createview.html) | No storage. Indexes are on **base tables**. Planner inlines the SELECT | Convenience for a display SELECT. Not a cache |
+| Mechanism                               | What it can see                                              | When it runs                                                                                               | Indexability                                                                                                                                                                                                         | Fit here                                                      |
+| --------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| **Stored column** (`state`, `isRented`) | Only what writers put there                                  | Write                                                                                                      | Ordinary B-tree. Cheap `WHERE isRented=0`                                                                                                                                                                            | Host intent; claim lock                                       |
+| **SELECT `CASE`**                       | Same row **or** joined rows; **may** call `unixepoch('now')` | Read                                                                                                       | Planner uses indexes on **referenced** columns if the `WHERE` matches them, not the CASE result, unless you add an [expression index](https://sqlite.org/expridx.html) (deterministic only — **no `'now'`**)         | `new`; display CASE; occupancy `CASE WHEN rent.id IS NULL`    |
+| **JOIN `rent` `rentedTo IS NULL`**      | Open rents (other table)                                     | Read                                                                                                       | Current `Rent_vanId_idx` helps `vanId`. A **partial** index `ON rent(vanId) WHERE rentedTo IS NULL` is the documented pattern for sparse NULL-ish subsets. [partialindex.html](https://sqlite.org/partialindex.html) | Occupancy source of truth                                     |
+| **Generated VIRTUAL**                   | Same row, deterministic                                      | Read                                                                                                       | Expression index                                                                                                                                                                                                     | Concat / tax / FTS helpers — **not** `new`, **not** occupancy |
+| **Generated STORED**                    | Same row, deterministic                                      | Write                                                                                                      | Ordinary index. `ALTER TABLE ADD` STORED is **forbidden**; Kit recreates the table. [gencol.html](https://sqlite.org/gencol.html), [Drizzle Kit notes](https://orm.drizzle.team/docs/sqlite/generated-columns)       | Same limits as VIRTUAL, plus disk                             |
+| **VIEW**                                | Any SELECT: JOIN, CASE, `'now'`                              | Read (named query). SQLite views are **read-only**. [CREATE VIEW](https://sqlite.org/lang_createview.html) | No storage. Indexes are on **base tables**. Planner inlines the SELECT                                                                                                                                               | Convenience for a display SELECT. Not a cache                 |
 
 **Postgres-only (not available here):** `CREATE MATERIALIZED VIEW` — persisted query result. Drizzle documents materialized views for PostgreSQL / Cockroach, not SQLite. [Drizzle views](https://orm.drizzle.team/docs/views), [Drizzle SQLite views](https://orm.drizzle.team/docs/sqlite/views) (`sqliteView` → ordinary `CREATE VIEW`).
 
@@ -90,11 +90,11 @@ The stored enum is mutually exclusive: a van is repair **or** sale **or** availa
 
 That split is the right one:
 
-| Concept | Who decides | Orthogonal to |
-| --- | --- | --- |
-| Listing lifecycle (`state`) | Host | Whether a renter currently holds the van |
-| Occupancy | Rent rows / lock | Whether the host marked it on sale |
-| Age (`new`) | Clock vs `createdAt` | Both of the above |
+| Concept                     | Who decides          | Orthogonal to                            |
+| --------------------------- | -------------------- | ---------------------------------------- |
+| Listing lifecycle (`state`) | Host                 | Whether a renter currently holds the van |
+| Occupancy                   | Rent rows / lock     | Whether the host marked it on sale       |
+| Age (`new`)                 | Clock vs `createdAt` | Both of the above                        |
 
 Do not collapse occupancy into `state` (`RENTED` as a fourth enum). That fights sale+rented and repair+not-rented, and makes `new` a fifth fake state — which is what `lowercaseVanState` does today.
 
@@ -148,12 +148,12 @@ Icon-only: WCAG **1.1.1** text alternative. NN/G still wants the icon **plus** c
 
 ## 7. Recommendation
 
-| Facet | Store vs derive | Why |
-| --- | --- | --- |
-| **`VanState` enum** | **Store** | Host intent. Exclusive. Filterable. Optional SQL `CHECK (state IN (…))` — SQLite supports it; Drizzle enum does not emit it. |
-| **`isRented` / occupancy** | **Derive** from `rent.rentedTo IS NULL` for reads. **Store** the boolean only while the D1 claim mutex needs it. Add unique partial index on open rents either way. | Two sources drift. Generated column cannot see `rent`. |
-| **`new` / age** | **Derive** at read (`createdAt` vs cutoff in JS or `CASE` / `WHERE createdAt > :cutoff`). | `'now'` illegal in generated columns, indexes, partial `WHERE`. `$defaultFn` will not age. |
-| **Display facet** | **Derive in UI** (or a read-only VIEW/SELECT of booleans). Do not persist `"new"` as a state. | Independent flags cannot share one enum. `CASE` yields one label; stacked tags need multiple booleans. |
+| Facet                      | Store vs derive                                                                                                                                                     | Why                                                                                                                          |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| **`VanState` enum**        | **Store**                                                                                                                                                           | Host intent. Exclusive. Filterable. Optional SQL `CHECK (state IN (…))` — SQLite supports it; Drizzle enum does not emit it. |
+| **`isRented` / occupancy** | **Derive** from `rent.rentedTo IS NULL` for reads. **Store** the boolean only while the D1 claim mutex needs it. Add unique partial index on open rents either way. | Two sources drift. Generated column cannot see `rent`.                                                                       |
+| **`new` / age**            | **Derive** at read (`createdAt` vs cutoff in JS or `CASE` / `WHERE createdAt > :cutoff`).                                                                           | `'now'` illegal in generated columns, indexes, partial `WHERE`. `$defaultFn` will not age.                                   |
+| **Display facet**          | **Derive in UI** (or a read-only VIEW/SELECT of booleans). Do not persist `"new"` as a state.                                                                       | Independent flags cannot share one enum. `CASE` yields one label; stacked tags need multiple booleans.                       |
 
 **Display default if changing the helper:** keep one lifecycle badge from `state` (`repair` > `sale` > omit available). Add `new` as a second, quieter tag. Add rented only if the audience needs occupancy on the public card. If forced back to one badge: `repair` > `sale` > rented > `new`.
 

@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { css } from "styled-system/css/css";
 import { cx } from "styled-system/css/cx";
-import { Image, type ImgProps } from "~/components/image/image";
+import type { ImgProps } from "~/components/image/image";
+import { Image } from "~/components/image/image";
 
 /**
  * Blur/pulse placeholder until `onLoad`. `loaded` is instance state, seeded

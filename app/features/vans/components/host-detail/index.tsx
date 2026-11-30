@@ -1,4 +1,5 @@
-import { type ComponentPropsWithoutRef, ViewTransition } from "react";
+import type { ComponentPropsWithoutRef } from "react";
+import { ViewTransition } from "react";
 import { css } from "styled-system/css/css";
 import { cx } from "styled-system/css/cx";
 import { viewTransition } from "styled-system/css/view-transition";

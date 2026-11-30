@@ -4,13 +4,13 @@ Guide for the current Vite 8 + `@acusti/vite-plugin-react-compiler` configuratio
 
 ## Current Stack
 
-| Package | Version / role |
-|---------|----------------|
-| Vite | 8.x (rolldown) |
-| React Router | 8.x framework mode (`reactRouter()` plugin) |
-| Compiler plugin | `@acusti/vite-plugin-react-compiler` |
+| Package          | Version / role                               |
+| ---------------- | -------------------------------------------- |
+| Vite             | 8.x (rolldown)                               |
+| React Router     | 8.x framework mode (`reactRouter()` plugin)  |
+| Compiler plugin  | `@acusti/vite-plugin-react-compiler`         |
 | Compiler runtime | `oxc-transform-react` (pinned by the plugin) |
-| Config | [`vite.config.ts`](../vite.config.ts) |
+| Config           | [`vite.config.ts`](../vite.config.ts)        |
 
 React Router owns JSX transform and Fast Refresh. Do **not** add `@vitejs/plugin-react`'s `react()` plugin alongside `reactRouter()` — that causes double HMR and `RefreshRuntime already declared` errors.
 

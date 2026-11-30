@@ -1,6 +1,6 @@
 # Financial display routing: earnings vs wallet vs activity
 
-**Question:** Does splitting Van Life host money screens along *economic event* — rental pay/receive vs deposit/withdraw — match how consumer/host marketplaces and wallets actually route navigation?
+**Question:** Does splitting Van Life host money screens along _economic event_ — rental pay/receive vs deposit/withdraw — match how consumer/host marketplaces and wallets actually route navigation?
 
 **Method:** First-party product help, dashboard docs, and official API/help centers only. No blogs, Medium, or SEO roundups. If a vendor does not publish dashboard information architecture (IA), that gap is stated rather than inferred.
 
@@ -18,18 +18,18 @@
 
 ## Summary verdict
 
-**Yes — the proposed split matches the common first-party pattern.** Host marketplaces and processors consistently separate *money from activity* (sales, trips, reservations, charges — including refunds/adjustments on the same surface) from *cash moving into or out of a balance/bank*. P2P wallets use one signed activity feed for send *and* receive, and a separate Wallet/Money surface for add/withdraw.
+**Yes — the proposed split matches the common first-party pattern.** Host marketplaces and processors consistently separate _money from activity_ (sales, trips, reservations, charges — including refunds/adjustments on the same surface) from _cash moving into or out of a balance/bank_. P2P wallets use one signed activity feed for send _and_ receive, and a separate Wallet/Money surface for add/withdraw.
 
 Van Life **query logic** now matches that pattern: Income loaders are rental pay/receive; Transfers loaders are deposit/withdraw. Nav copy (Income / Transfers) is still the weak first-party pair — see naming below. The split is closer to Airbnb Earnings (incl. adjustments), Uber Earnings vs Wallet, Square Transactions vs Transfers, Stripe Payments vs Balances/Payouts, and PayPal Activity vs Wallet.
 
 **Naming:** **Income** vs **Transfers** is the weakest pair among first-party labels. Better fits:
 
-| Pair | Closest analog | Fit for Van Life |
-|------|----------------|------------------|
-| **Earnings** + **Wallet** | Airbnb Earnings; Uber Earnings vs Wallet | Strong if the first list is “how hosting/renting moved money,” including returns |
-| **Activity** + **Wallet** | PayPal Activity vs Wallet; Cash App Activity vs Money | Strong if the first list is two-sided (host *and* renter in one account) |
-| **Transactions** + **Balance** | Stripe Transactions/Payments vs Balances; Square Transactions vs Banking/Balance | Accurate, more processor-flavored |
-| **Income** + **Transfers** | Square uses “Transfers” for *bank* payouts | Weak: “Income” hides outflows; “Transfers” implies bank rails Van Life does not have |
+| Pair                           | Closest analog                                                                   | Fit for Van Life                                                                     |
+| ------------------------------ | -------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| **Earnings** + **Wallet**      | Airbnb Earnings; Uber Earnings vs Wallet                                         | Strong if the first list is “how hosting/renting moved money,” including returns     |
+| **Activity** + **Wallet**      | PayPal Activity vs Wallet; Cash App Activity vs Money                            | Strong if the first list is two-sided (host _and_ renter in one account)             |
+| **Transactions** + **Balance** | Stripe Transactions/Payments vs Balances; Square Transactions vs Banking/Balance | Accurate, more processor-flavored                                                    |
+| **Income** + **Transfers**     | Square uses “Transfers” for _bank_ payouts                                       | Weak: “Income” hides outflows; “Transfers” implies bank rails Van Life does not have |
 
 See [Caveats](#caveats-van-life-is-not-a-psp) — Van Life has no payment service provider (PSP) and no bank rails.
 
@@ -37,15 +37,15 @@ See [Caveats](#caveats-van-life-is-not-a-psp) — Van Life has no payment servic
 
 ## Cross-product pattern
 
-Three layers show up repeatedly. Vendors do **not** put all four of Van Life’s types on one undifferentiated list *and* also claim the list is “transfers.”
+Three layers show up repeatedly. Vendors do **not** put all four of Van Life’s types on one undifferentiated list _and_ also claim the list is “transfers.”
 
-| Layer | What it answers | Typical labels |
-|-------|-----------------|----------------|
-| **Earnings / sales / payments** | “How much did activity generate?” Includes refunds, adjustments, cancellations on the **same** screen | Earnings, Sales, Payments, Transactions, Activity |
-| **Balance / wallet** | “What can I spend or cash out *now*?” | Wallet, Balance, Money, PayPal Balance |
-| **Payouts / transfers to bank** | “When did cash leave the platform for my bank?” | Payouts, Transfers, Withdraw, Cash out, Instant Pay |
+| Layer                           | What it answers                                                                                       | Typical labels                                      |
+| ------------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------------------------------------- |
+| **Earnings / sales / payments** | “How much did activity generate?” Includes refunds, adjustments, cancellations on the **same** screen | Earnings, Sales, Payments, Transactions, Activity   |
+| **Balance / wallet**            | “What can I spend or cash out _now_?”                                                                 | Wallet, Balance, Money, PayPal Balance              |
+| **Payouts / transfers to bank** | “When did cash leave the platform for my bank?”                                                       | Payouts, Transfers, Withdraw, Cash out, Instant Pay |
 
-**Pay and receive for the same activity type almost always share one screen.** Refunds, adjustments, and sent/received P2P payments are filters or signed rows, not a second top-level route. Separate routes are for *different economic events* (activity vs funding), not for the sign of the same event.
+**Pay and receive for the same activity type almost always share one screen.** Refunds, adjustments, and sent/received P2P payments are filters or signed rows, not a second top-level route. Separate routes are for _different economic events_ (activity vs funding), not for the sign of the same event.
 
 ---
 
@@ -58,18 +58,18 @@ Three layers show up repeatedly. Vendors do **not** put all four of Van Life’s
 Help does **not** publish a canonical web URL such as `airbnb.com/earnings`. Documented paths:
 
 - Earnings dashboard: **Today → Menu → Earnings**. The dashboard shows “current month’s earnings, paid and upcoming payouts, and reports.” Desktop tabs named **Upcoming**, **Paid**, **Reports**, **Performance** ([article 304](https://www.airbnb.com/help/article/304)).
-- Payout *methods* (not the earnings list): **Menu → Account settings → Payments → Payouts → Add payout method** ([article 54](https://www.airbnb.com/help/article/54), [article 1315](https://www.airbnb.com/help/article/1315)).
+- Payout _methods_ (not the earnings list): **Menu → Account settings → Payments → Payouts → Add payout method** ([article 54](https://www.airbnb.com/help/article/54), [article 1315](https://www.airbnb.com/help/article/1315)).
 - Article 510 lists three account surfaces: **Taxes**, **Payments and payouts** (“Manage your payments, payout methods, and taxpayer assignments”), and **Earnings dashboard** (“Find your paid payouts, upcoming payouts, and gross earnings”) ([article 510](https://www.airbnb.com/help/article/510)).
 
 ### Earnings vs cash-out
 
-Airbnb treats **earnings** and **payout** as related but distinct numbers: “Your nightly rate plus your optional extra charges … minus the Host service fee and any Co-Host payouts you share = your payout” ([article 459](https://www.airbnb.com/help/article/459)). Status of money *sent to the payout method* is checked **in the Earnings dashboard**, not on a separate “transfers” transaction list ([article 425](https://www.airbnb.com/help/article/425): “You can always check the status of your payout by going to the Earnings dashboard in your account”).
+Airbnb treats **earnings** and **payout** as related but distinct numbers: “Your nightly rate plus your optional extra charges … minus the Host service fee and any Co-Host payouts you share = your payout” ([article 459](https://www.airbnb.com/help/article/459)). Status of money _sent to the payout method_ is checked **in the Earnings dashboard**, not on a separate “transfers” transaction list ([article 425](https://www.airbnb.com/help/article/425): “You can always check the status of your payout by going to the Earnings dashboard in your account”).
 
-Payout *instrument* setup is a settings page, not a second activity feed.
+Payout _instrument_ setup is a settings page, not a second activity feed.
 
 ### Pay and receive on one screen?
 
-**One screen.** Adjustments (money the host *owes* after cancellation, reservation change, or policy violation) live on Earnings: “Go to Paid or Upcoming to find your adjustment” ([article 366](https://www.airbnb.com/help/article/366)). Article 304: “If you owe a guest money for a cancellation or reservation change, you can track it in your Earnings dashboard.” Paid rows include “reservation information, adjustments, and cancellation details.”
+**One screen.** Adjustments (money the host _owes_ after cancellation, reservation change, or policy violation) live on Earnings: “Go to Paid or Upcoming to find your adjustment” ([article 366](https://www.airbnb.com/help/article/366)). Article 304: “If you owe a guest money for a cancellation or reservation change, you can track it in your Earnings dashboard.” Paid rows include “reservation information, adjustments, and cancellation details.”
 
 That is the Airbnb analog of keeping `RENTAL_PAYMENT` and `RENTAL_RETURN` together.
 
@@ -97,7 +97,7 @@ Uber **explicitly splits** trip earnings from wallet balance. Wallet is “every
 
 The earnings-vs-balance article states that weekly earnings and current balance differ because of payouts already withdrawn, tips/adjustments timing, cash trips, and amounts owed to Uber. Wallet balance can include trip earnings, non-trip earnings, refunds, cash collected, outstanding balance, and expenses to Uber.
 
-That is the closest consumer analog to Van Life’s proposed **Earnings/Income vs Wallet** split — with the caveat that Uber Wallet *also* shows earnings-related line items, not only cash-out.
+That is the closest consumer analog to Van Life’s proposed **Earnings/Income vs Wallet** split — with the caveat that Uber Wallet _also_ shows earnings-related line items, not only cash-out.
 
 ### Pay and receive on one screen?
 
@@ -120,11 +120,11 @@ No public web dashboard URLs. Driver-app paths:
 
 Default is weekly **transfer of the previous week’s earnings to your bank account**. Faster cash-out is **Express Pay** (debit card, fee) or **Lyft Direct** (instant payouts to a Lyft-branded account). Earnings cashed out early “won’t be included in [the weekly] deposit” ([Weekly deposits](https://help.lyft.com/hc/en-us/all/articles/211744752991-weekly-deposits)).
 
-So Lyft nests **payout history under earnings**, rather than giving payouts a sibling nav item equal to Earnings. The *economic* split (ride earnings vs bank/debit movement) still exists.
+So Lyft nests **payout history under earnings**, rather than giving payouts a sibling nav item equal to Earnings. The _economic_ split (ride earnings vs bank/debit movement) still exists.
 
 ### Pay and receive
 
-Help does not describe a separate screen for driver payments *to* Lyft vs ride earnings. Rental/Express Drive fees are described as something earnings must cover before Express Pay unlocks ([Getting paid](https://help.lyft.com/hc/en-us/all/articles/9328619602-Getting-paid)).
+Help does not describe a separate screen for driver payments _to_ Lyft vs ride earnings. Rental/Express Drive fees are described as something earnings must cover before Express Pay unlocks ([Getting paid](https://help.lyft.com/hc/en-us/all/articles/9328619602-Getting-paid)).
 
 ---
 
@@ -144,14 +144,14 @@ Primary sidebar ([Dashboard basics](https://docs.stripe.com/dashboard/basics)):
 
 Documented Dashboard URLs ([viewports](https://docs.stripe.com/stripe-apps/reference/viewports), [payouts](https://docs.stripe.com/payouts)):
 
-| Label | URL |
-|-------|-----|
-| Payments list | `https://dashboard.stripe.com/payments` |
-| Payment detail | `https://dashboard.stripe.com/payments/:id` |
-| Balance | `https://dashboard.stripe.com/balance/overview` |
-| Payouts list (test mode example in docs) | `https://dashboard.stripe.com/test/payouts` |
-| Payout settings | `https://dashboard.stripe.com/account/payouts`, `https://dashboard.stripe.com/settings/payouts` |
-| Payout reconciliation report | `https://dashboard.stripe.com/reports/reconciliation` ([payout reconciliation report](https://docs.stripe.com/reports/payout-reconciliation)) |
+| Label                                    | URL                                                                                                                                           |
+| ---------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Payments list                            | `https://dashboard.stripe.com/payments`                                                                                                       |
+| Payment detail                           | `https://dashboard.stripe.com/payments/:id`                                                                                                   |
+| Balance                                  | `https://dashboard.stripe.com/balance/overview`                                                                                               |
+| Payouts list (test mode example in docs) | `https://dashboard.stripe.com/test/payouts`                                                                                                   |
+| Payout settings                          | `https://dashboard.stripe.com/account/payouts`, `https://dashboard.stripe.com/settings/payouts`                                               |
+| Payout reconciliation report             | `https://dashboard.stripe.com/reports/reconciliation` ([payout reconciliation report](https://docs.stripe.com/reports/payout-reconciliation)) |
 
 The viewports table documents **Payments** and **Balance** pages; it does **not** list a dedicated “Payouts” viewport. Payouts URLs still appear in [payouts docs](https://docs.stripe.com/payouts).
 
@@ -167,13 +167,13 @@ Stripe’s data model matches the proposal:
 - **Payout** = “the transfer of funds to an external account, usually a bank account, in the form of a deposit” (Express Dashboard definition). “Stripe sends funds from your available balance to your bank account as payouts” ([Receive payouts](https://docs.stripe.com/payouts)).
 - **Top-up** funds a Stripe balance from an external bank (refunds docs: topping up is “adding funds to a Stripe account, typically through a transfer from a bank external to Stripe”). That is the closest Stripe analog of Van Life `DEPOSIT`.
 
-Payout reconciliation exists *because* a bank deposit is a **batch of many** charges/refunds/fees, not one sale ([payout reconciliation](https://docs.stripe.com/payouts/reconciliation): `charge`, `refund`, `stripe_fee`, and `payout` are distinct balance-transaction types).
+Payout reconciliation exists _because_ a bank deposit is a **batch of many** charges/refunds/fees, not one sale ([payout reconciliation](https://docs.stripe.com/payouts/reconciliation): `charge`, `refund`, `stripe_fee`, and `payout` are distinct balance-transaction types).
 
 ### Pay and receive on one screen?
 
 **Refunds are issued from the same Payments list**, not a second “money you paid” route: “Find the payment you want to refund in the Payments page” ([Refunds](https://docs.stripe.com/refunds?dashboard-or-api=dashboard)). Balance transactions for a payout include both `charge` and `refund`.
 
-Express puts charges, transfers, *and* payouts in one Transactions list **and** still offers separate Payments and Balance sections. Hybrid: unified ledger plus purpose-built views.
+Express puts charges, transfers, _and_ payouts in one Transactions list **and** still offers separate Payments and Balance sections. Hybrid: unified ledger plus purpose-built views.
 
 ---
 
@@ -188,7 +188,7 @@ Help uses **Activity** and **Wallet** as primary destinations. It does **not** d
 - **Activity**: payment status, filters by status or transaction type ([help142](https://www.paypal.com/us/cshelp/article/how-do-i-check-the-status-of-my-payment-help142)); debit-card history; Statements in the top right ([help139](https://www.paypal.com/us/cshelp/article/how-do-i-find-my-paypal-debit-card-transaction-history-help139)); reports via Activity → All Reports ([ts2087](https://www.paypal.com/us/cshelp/article/why-are-my-paypal-reports-missing-transactions-or-why-dont-they-reconcile-ts2087)).
 - **Wallet**: link banks/cards; **Transfer Money** → **Transfer to your bank** or **Add money from your bank or debit card** ([help394](https://www.paypal.com/us/cshelp/article/how-do-i-get-money-out-of-my-paypal-account-help394), [help114](https://www.paypal.com/us/cshelp/article/how-do-i-add-money-to-my-paypal-balance-from-my-bank-help114)).
 
-Add-money status is then viewed **on Activity** (“Go to your Activity. Click the transfer in question.”) ([help128](https://www.paypal.com/us/cshelp/article/how-long-does-it-take-to-add-money-from-my-bank-help128)). Wallet is the *action* surface; Activity is the *ledger*.
+Add-money status is then viewed **on Activity** (“Go to your Activity. Click the transfer in question.”) ([help128](https://www.paypal.com/us/cshelp/article/how-long-does-it-take-to-add-money-from-my-bank-help128)). Wallet is the _action_ surface; Activity is the _ledger_.
 
 ### Earnings vs cash-out
 
@@ -208,17 +208,17 @@ PayPal is a **wallet + activity feed**, not a host-earnings dashboard. Seller PO
 
 No public `squareup.com/dashboard/...` URL catalog in these articles. Documented **Dashboard labels**:
 
-| Surface | Path in help |
-|---------|----------------|
-| Individual payments | **Orders & payments** (or **Invoices & payments** / **Payments**) **→ Transactions** ([5145](https://squareup.com/help/us/en/article/5145-transaction-search)) |
-| Bank movement | **Banking** → **View all transfers**; also **Banking → Transfers**; **Banking → Balance** → Transfer Now ([3813](https://squareup.com/help/us/en/article/3813-match-deposits-to-sales), [3807](https://squareup.com/help/us/en/article/3807-deposit-options-with-square), [8328](https://squareup.com/help/us/en/article/8328-troubleshoot-missing-transfers)) |
-| Transfer settings | **Settings → Banking → Transfers** ([3807](https://squareup.com/help/us/en/article/3807-deposit-options-with-square)) |
-| Sales performance | **Reports → Sales summary**, **Reports → Sales → Sales trends**, **Reports → Payments → Payment methods** ([5381](https://squareup.com/help/us/en/article/5381-in-app-summaries-and-reports)) |
-| Bank vs sales math | **Reports → Accounting → Reconciliation** — “how the amount paid to your bank account is calculated” ([5381](https://squareup.com/help/us/en/article/5381-in-app-summaries-and-reports)) |
+| Surface             | Path in help                                                                                                                                                                                                                                                                                                                                                   |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Individual payments | **Orders & payments** (or **Invoices & payments** / **Payments**) **→ Transactions** ([5145](https://squareup.com/help/us/en/article/5145-transaction-search))                                                                                                                                                                                                 |
+| Bank movement       | **Banking** → **View all transfers**; also **Banking → Transfers**; **Banking → Balance** → Transfer Now ([3813](https://squareup.com/help/us/en/article/3813-match-deposits-to-sales), [3807](https://squareup.com/help/us/en/article/3807-deposit-options-with-square), [8328](https://squareup.com/help/us/en/article/8328-troubleshoot-missing-transfers)) |
+| Transfer settings   | **Settings → Banking → Transfers** ([3807](https://squareup.com/help/us/en/article/3807-deposit-options-with-square))                                                                                                                                                                                                                                          |
+| Sales performance   | **Reports → Sales summary**, **Reports → Sales → Sales trends**, **Reports → Payments → Payment methods** ([5381](https://squareup.com/help/us/en/article/5381-in-app-summaries-and-reports))                                                                                                                                                                  |
+| Bank vs sales math  | **Reports → Accounting → Reconciliation** — “how the amount paid to your bank account is calculated” ([5381](https://squareup.com/help/us/en/article/5381-in-app-summaries-and-reports))                                                                                                                                                                       |
 
 POS: **Transactions**; **Banking → View all activity** with transfer reports under **History**.
 
-Some Square help copies say **Money → Balance** (Canada [3813](https://my.squareup.com/help/ca/en/article/3813-match-deposits-to-sales)); US articles currently say **Banking**. Label drift is documented; the *split* (payments vs bank transfers) is stable.
+Some Square help copies say **Money → Balance** (Canada [3813](https://my.squareup.com/help/ca/en/article/3813-match-deposits-to-sales)); US articles currently say **Banking**. Label drift is documented; the _split_ (payments vs bank transfers) is stable.
 
 ### Earnings vs cash-out
 
@@ -240,7 +240,7 @@ This is the same economic split as Van Life’s **query logic**: activity (trans
 
 - **Finance → Payouts** in Shopify admin; app: **Finance → View payouts** ([finances overview](https://help.shopify.com/en/manual/finances/overview), [view details](https://help.shopify.com/en/manual/payments/shopify-payments/payouts/view-details)).
 - Alternate: **Settings → Payments → View payouts** ([view details](https://help.shopify.com/en/manual/payments/shopify-payments/payouts/view-details)).
-- Sales vs payment *reports*: **Analytics → Reports**, category **Finances** ([finance reports](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/finances-report)).
+- Sales vs payment _reports_: **Analytics → Reports**, category **Finances** ([finance reports](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/finances-report)).
 - Payout reconciliation: **Finance → Documents** ([finance reports](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/finances-report)).
 
 Help does not publish a full public URL map of admin routes beyond these breadcrumbs.
@@ -282,11 +282,11 @@ Payout **transactions** table includes multiple **Type** values (help lists `cha
 Venmo is P2P, not a host marketplace. Split is still **peer payments vs bank funding**:
 
 - “Money you receive from other people or merchants on Venmo will remain in your Venmo account until you transfer or spend it” ([vhel293](https://help.venmo.com/cs/articles/how-to-transfer-money-to-a-bank-account-vhel293)).
-- Add-from-bank vs Instant/standard **out** to bank are Wallet actions. Transfer status is checked “in your personal transactions feed under the Me tab” ([vhel169](https://help.venmo.com/cs/articles/adding-money-to-your-venmo-balance-vhel169)) — again, Wallet *does* the move; the feed *records* it.
+- Add-from-bank vs Instant/standard **out** to bank are Wallet actions. Transfer status is checked “in your personal transactions feed under the Me tab” ([vhel169](https://help.venmo.com/cs/articles/adding-money-to-your-venmo-balance-vhel169)) — again, Wallet _does_ the move; the feed _records_ it.
 
 ### Pay and receive on one screen?
 
-**One personal transactions feed.** Help does not document separate Sent vs Received top-level tabs. Privacy: adding money “does not appear in your public or friends' activity feeds” but *does* appear in the personal feed ([vhel169](https://help.venmo.com/cs/articles/adding-money-to-your-venmo-balance-vhel169) — keep-in-mind list).
+**One personal transactions feed.** Help does not document separate Sent vs Received top-level tabs. Privacy: adding money “does not appear in your public or friends' activity feeds” but _does_ appear in the personal feed ([vhel169](https://help.venmo.com/cs/articles/adding-money-to-your-venmo-balance-vhel169) — keep-in-mind list).
 
 ---
 
@@ -296,37 +296,37 @@ Venmo is P2P, not a host marketplace. Split is still **peer payments vs bank fun
 
 ### Navigation (as documented)
 
-| Label | Where |
-|-------|--------|
+| Label        | Where                                                                                                                              |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------- |
 | **Activity** | Clock icon, bottom right; web [cash.app/account](https://cash.app/help/us/en-us/6540-view-cash-app-account-activity) Activity page |
-| **Money** | Bottom left in-app; web [cash.app/account/money](https://cash.app/help/us/en-US/3071-withdrawal-instructions) |
-| **Withdraw** | Under Money / Cash Balance ([3071](https://cash.app/help/us/en-US/3071-withdrawal-instructions)) |
+| **Money**    | Bottom left in-app; web [cash.app/account/money](https://cash.app/help/us/en-US/3071-withdrawal-instructions)                      |
+| **Withdraw** | Under Money / Cash Balance ([3071](https://cash.app/help/us/en-US/3071-withdrawal-instructions))                                   |
 
 ### Earnings vs cash-out
 
 **Activity is the unified ledger.** “Any funds you’ve received to or sent from your account – peer-to-peer, Cash App Card, savings, bitcoin, **transfers** – will appear in your activity” ([6540](https://cash.app/help/us/en-us/6540-view-cash-app-account-activity)). **Money** holds available balance and **Withdraw**. Withdrawal details also appear “in your Activity feed, including a transaction number” ([3071](https://cash.app/help/us/en-US/3071-withdrawal-instructions)).
 
-Pattern: one feed for *all* signed events (including bank transfers); a separate **Money** tab for balance and withdraw *actions*. Closest to PayPal Activity vs Wallet.
+Pattern: one feed for _all_ signed events (including bank transfers); a separate **Money** tab for balance and withdraw _actions_. Closest to PayPal Activity vs Wallet.
 
 ### Pay and receive on one screen?
 
-**Explicitly one screen:** received *and* sent on Activity, with search/filter by recipient or payment type ([6540](https://cash.app/help/us/en-us/6540-view-cash-app-account-activity)).
+**Explicitly one screen:** received _and_ sent on Activity, with search/filter by recipient or payment type ([6540](https://cash.app/help/us/en-us/6540-view-cash-app-account-activity)).
 
 ---
 
 ## Comparison table
 
-| Product | Activity / earnings surface | Cash-in/out surface | Same-type pay+receive together? | Documented URLs |
-|---------|----------------------------|---------------------|---------------------------------|-----------------|
-| **Airbnb** | Earnings (Upcoming / Paid / Reports) | Account settings → Payments → Payouts (methods); payout *status* still on Earnings | Yes — adjustments on Earnings | Paths in help only, no public `airbnb.com/earnings` |
-| **Uber** | Earnings | Wallet; Instant Pay; wallet.uber.com | One Earnings + one Wallet (Wallet mixes more than cash-out) | `wallet.uber.com`; app labels only |
-| **Lyft** | Home $ → weekly breakdown | Pay and Tax Info; Payout history nested under earnings | Not documented as two routes | App labels only |
-| **Stripe** | Payments, Transactions | Balances, Payouts, top-ups | Yes — refund from Payments; charge+refund in payout batch | `dashboard.stripe.com/payments`, `/balance/overview`, `/test/payouts`, Express `connect.stripe.com/express_login` |
-| **PayPal** | Activity (filter by type) | Wallet → Transfer Money (add *and* withdraw) | Yes — one Activity feed | Labels only |
-| **Square** | Transactions; Reports → Sales | Banking → Transfers / Balance | Yes — refund from Transactions | Labels only |
-| **Shopify** | Analytics → Reports (Sales vs Payments) | Finance → Payouts | Yes — charge and refund types on payout transactions | Admin breadcrumbs |
-| **Venmo** | Me → Transactions | Me → Wallet Add or Transfer | Yes — one feed | `venmo.com` |
-| **Cash App** | Activity | Money → Withdraw | Yes — sent and received on Activity | `cash.app/account`, `cash.app/account/money` |
+| Product      | Activity / earnings surface             | Cash-in/out surface                                                                | Same-type pay+receive together?                             | Documented URLs                                                                                                   |
+| ------------ | --------------------------------------- | ---------------------------------------------------------------------------------- | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| **Airbnb**   | Earnings (Upcoming / Paid / Reports)    | Account settings → Payments → Payouts (methods); payout _status_ still on Earnings | Yes — adjustments on Earnings                               | Paths in help only, no public `airbnb.com/earnings`                                                               |
+| **Uber**     | Earnings                                | Wallet; Instant Pay; wallet.uber.com                                               | One Earnings + one Wallet (Wallet mixes more than cash-out) | `wallet.uber.com`; app labels only                                                                                |
+| **Lyft**     | Home $ → weekly breakdown               | Pay and Tax Info; Payout history nested under earnings                             | Not documented as two routes                                | App labels only                                                                                                   |
+| **Stripe**   | Payments, Transactions                  | Balances, Payouts, top-ups                                                         | Yes — refund from Payments; charge+refund in payout batch   | `dashboard.stripe.com/payments`, `/balance/overview`, `/test/payouts`, Express `connect.stripe.com/express_login` |
+| **PayPal**   | Activity (filter by type)               | Wallet → Transfer Money (add _and_ withdraw)                                       | Yes — one Activity feed                                     | Labels only                                                                                                       |
+| **Square**   | Transactions; Reports → Sales           | Banking → Transfers / Balance                                                      | Yes — refund from Transactions                              | Labels only                                                                                                       |
+| **Shopify**  | Analytics → Reports (Sales vs Payments) | Finance → Payouts                                                                  | Yes — charge and refund types on payout transactions        | Admin breadcrumbs                                                                                                 |
+| **Venmo**    | Me → Transactions                       | Me → Wallet Add or Transfer                                                        | Yes — one feed                                              | `venmo.com`                                                                                                       |
+| **Cash App** | Activity                                | Money → Withdraw                                                                   | Yes — sent and received on Activity                         | `cash.app/account`, `cash.app/account/money`                                                                      |
 
 **None of these first-party products** document a primary nav split of “receive-only activity” vs “every ledger row including that activity.” Van Life **used** to do that in SQL; loaders no longer do. Nav labels have not been renamed yet.
 
@@ -337,7 +337,7 @@ Pattern: one feed for *all* signed events (including bank transfers); a separate
 ### What the query split gets right
 
 1. **Rental pay and receive on one list** matches Airbnb adjustments-on-Earnings, Stripe refunds-on-Payments, Square refunds-on-Transactions, Shopify charge+refund on payout transactions, and PayPal/Venmo/Cash App signed Activity. Implemented in `rental-activity.server.ts`.
-2. **Deposit/withdraw on a different list** matches Stripe Balances/top-ups/payouts, Square Transfers, PayPal/Venmo Wallet add/withdraw, Cash App Money, Uber Wallet cash-out — *funding the balance*, not the rental event. Implemented in `wallet-movement.server.ts`.
+2. **Deposit/withdraw on a different list** matches Stripe Balances/top-ups/payouts, Square Transfers, PayPal/Venmo Wallet add/withdraw, Cash App Money, Uber Wallet cash-out — _funding the balance_, not the rental event. Implemented in `wallet-movement.server.ts`.
 3. The TypeScript split `RentalTransactionType` vs `WalletTransactionType` matches the DAL filters.
 
 ### UI still to follow
@@ -352,7 +352,7 @@ Pattern: one feed for *all* signed events (including bank transfers); a separate
 - Prefer **Earnings** (Airbnb, Uber, Lyft) over **Income**. Airbnb’s Earnings dashboard already includes money the host owes. “Income” reads as inflow-only.
 - Second route: **Wallet** (Uber, PayPal, Venmo) or **Balance** (Stripe, Square Banking → Balance). Avoid **Payouts** and **Transfers** unless real bank rails exist.
 
-**If `RENTAL_RETURN` is the user *paying* to rent someone else’s van (two-sided marketplace, one wallet):**
+**If `RENTAL_RETURN` is the user _paying_ to rent someone else’s van (two-sided marketplace, one wallet):**
 
 - Prefer **Activity** (PayPal, Cash App) over Earnings/Income. Earnings is host-centric; this list is both sides of rental commerce.
 - Second route still **Wallet**.
@@ -367,19 +367,19 @@ A third **single activity feed** (Cash App / Express Transactions) is also a doc
 
 Van Life `DEPOSIT` / `WITHDRAW` are **in-app wallet mutations**, not ACH/card rails.
 
-| First-party concept | Van Life analog | Do not pretend |
-|---------------------|-----------------|----------------|
-| Stripe/Shopify/Square **payout** to bank | None | Calling the second route Payouts/Transfers implies settlement batches, arrival dates, and reconciliation reports those products document |
-| PayPal/Venmo **add money from bank** | `DEPOSIT` (simulated) | No 3–5 day ACH, no Instant Transfer fee, no bank return |
-| Airbnb **payout method** (bank, PayPal, Fast Pay) | None | Airbnb payouts are instrument + schedule; Van Life has no “when you’ll get paid by a processor” |
-| Uber/Lyft **Instant Pay / Express Pay** | `WITHDRAW` (simulated) | Those products document debit-card push, fees, and weekly leftover deposits |
-| Stripe **top-up** of platform balance | `DEPOSIT` | Closest *conceptual* match (fund the balance from outside), still not a bank |
+| First-party concept                               | Van Life analog        | Do not pretend                                                                                                                           |
+| ------------------------------------------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Stripe/Shopify/Square **payout** to bank          | None                   | Calling the second route Payouts/Transfers implies settlement batches, arrival dates, and reconciliation reports those products document |
+| PayPal/Venmo **add money from bank**              | `DEPOSIT` (simulated)  | No 3–5 day ACH, no Instant Transfer fee, no bank return                                                                                  |
+| Airbnb **payout method** (bank, PayPal, Fast Pay) | None                   | Airbnb payouts are instrument + schedule; Van Life has no “when you’ll get paid by a processor”                                          |
+| Uber/Lyft **Instant Pay / Express Pay**           | `WITHDRAW` (simulated) | Those products document debit-card push, fees, and weekly leftover deposits                                                              |
+| Stripe **top-up** of platform balance             | `DEPOSIT`              | Closest _conceptual_ match (fund the balance from outside), still not a bank                                                             |
 
 **Implications for IA:**
 
 - The **economic** split (rental events vs wallet funding) still holds — wallets do this without being banks.
 - The **words** Transfers and Payouts over-promise. Wallet / Balance / Funding match the actual product.
-- There is no Van Life need for Square/Shopify-style “match this bank deposit to N sales.” One `WITHDRAW` row *is* the event.
+- There is no Van Life need for Square/Shopify-style “match this bank deposit to N sales.” One `WITHDRAW` row _is_ the event.
 - Hosts who also rent vans are closer to **PayPal Activity** (two-sided) than to **Airbnb Earnings** (host-only). If that is the product, say Activity, not Income.
 
 **What public docs do not specify:** exact pixel-level nav for logged-in Airbnb/Uber/Lyft/Square/Shopify dashboards beyond the help breadcrumbs above. This note does not invent extra tabs.
