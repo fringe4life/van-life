@@ -6,7 +6,7 @@ workflows:
     '.github/workflows/ci.yml':
         - 'actions/checkout@v7.0.1'
         - 'dmno-dev/varlock-action@v1.0.5'
-        - 'fallow-rs/fallow@v3.50.0'
+        - 'fallow-rs/fallow@v3.51.0'
         - 'millionco/react-doctor@v2.4.0'
         - 'oven-sh/setup-bun@v2.2.0'
     '.github/workflows/codeql.yml':
@@ -41,9 +41,9 @@ dependencies:
         commit: 'sha1-7141115d0060616e398c5fa9035e67d7820ab2b6'
         owner_id: 148160567
         repo_id: 1049902141
-    'fallow-rs/fallow@v3.50.0':
-        ref: 'v3.50.0'
-        commit: 'sha1-57325d871dfae9cf383db5b27a0dec166b885135'
+    'fallow-rs/fallow@v3.51.0':
+        ref: 'v3.51.0'
+        commit: 'sha1-5b990f232d59e88033221c8e50e077970d9f03fd'
         owner_id: 269229952
         repo_id: 1184090452
         uses:
