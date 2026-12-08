@@ -45,7 +45,7 @@
         "@varlock/cloudflare-integration": "1.6.4",
         "@vitejs/devtools": "0.9.1",
         "@vitejs/devtools-rolldown": "0.9.1",
-        "@vitejs/devtools-vite": "0.8.3",
+        "@vitejs/devtools-vite": "0.9.1",
         "drizzle-kit": "1.0.0-rc.6",
         "fallow": "3.51.0",
         "husky": "9.1.7",
@@ -806,7 +806,7 @@
 
     "@vitejs/devtools-rolldown": ["@vitejs/devtools-rolldown@0.9.1", "", { "dependencies": { "@rolldown/debug": "^1.3.4", "@vitejs/devtools-kit": "0.9.1", "diff": "^9.0.0", "nostics": "^1.4.0", "pathe": "^2.0.3" } }, "sha512-KsEQbJcsgI5GnNDZend+ouSi47MiBC2OWx1ZwJyP0f6lAXGV30Q3JZ6izoJ/vpyn5exARUG5mkK+VrZHbVAmFg=="],
 
-    "@vitejs/devtools-vite": ["@vitejs/devtools-vite@0.8.3", "", { "dependencies": { "@vitejs/devtools-kit": "0.8.3", "envinfo": "^7.21.0", "nostics": "^1.3.0", "pathe": "^2.0.3", "perfect-debounce": "^2.1.0" }, "peerDependencies": { "vite": "*" } }, "sha512-BejGAQHLHi1he6tuuZkIECrjCV+D9/xGYGXPK62A2WnBm2k/MFM+3R4KBjX33Y+Pi7AZWwYZnZa1NjV2ShQZQQ=="],
+    "@vitejs/devtools-vite": ["@vitejs/devtools-vite@0.9.1", "", { "dependencies": { "@vitejs/devtools-kit": "0.9.1", "envinfo": "^7.21.0", "nostics": "^1.4.0", "pathe": "^2.0.3", "perfect-debounce": "^2.1.0" }, "peerDependencies": { "vite": "*" } }, "sha512-95ETIDGoS8agjHQmU+m5XAcBKXobcE1OSeEjCqQpcv42pTRjN3p0t3G9Bh2M83pUOowinPgtpvkaUdW+Mb8Hzw=="],
 
     "@web3-storage/multipart-parser": ["@web3-storage/multipart-parser@1.0.0", "", {}, "sha512-BEO6al7BYqcnfX15W2cnGR+Q566ACXAT9UQykORCWW80lmkpWsnEob6zJS1ZVBKsSJC8+7vJkHwlp+lXG1UCdw=="],
 
@@ -1610,8 +1610,6 @@
 
     "@testing-library/jest-dom/dom-accessibility-api": ["dom-accessibility-api@0.6.3", "", {}, "sha512-7ZgogeTnjuHbo+ct10G9Ffp0mif17idi0IyWNVA/wcwcm7NPOD/WEHVP3n7n3MhXqxoIYm8d6MuZohYWIZ4T3w=="],
 
-    "@vitejs/devtools-vite/@vitejs/devtools-kit": ["@vitejs/devtools-kit@0.8.3", "", { "dependencies": { "@devframes/hub": "^1.3.5", "devframe": "^1.3.5", "local-pkg": "^2.0.0", "nostics": "^1.3.0", "package-manager-detector": "^1.9.0" }, "peerDependencies": { "vite": "*" } }, "sha512-CDmcjJg3vPnXCka0s7KC9EYRD3/pFu011Bi1tGv0YRPAXHnjyfabukumZFVUcIs+U/ei9O5EpqDvxr6Jatybzg=="],
-
     "agent-install/commander": ["commander@14.0.3", "", {}, "sha512-H+y0Jo/T1RZ9qPP4Eh1pkcQcLRglraJaSLoyOtHxu6AapkjWVCy2Sit1QQ4x3Dng8qDlSsZEet7g5Pq06MvTgw=="],
 
     "better-call/rou3": ["rou3@0.9.2", "", {}, "sha512-3SOzvaAg8rkHrXtRjpCvCvbyO5to9oOO27Z/XqHEYXfMRVSw/qMIVdmaOk9W2lcRLtR6dlqTjo9hDeJk70QBYQ=="],
@@ -1705,8 +1703,6 @@
     "@pandacss/config/rolldown/@rolldown/binding-win32-arm64-msvc": ["@rolldown/binding-win32-arm64-msvc@1.2.7", "", { "os": "win32", "cpu": "arm64" }, "sha512-e3Gu3WxbNk/UqQhxqU7YIYO+9ZBvWNz3U+h/qRFosscMFzdRPbXYSaSWgSnklv2fz1TgzBTcti2z35c/7irsHw=="],
 
     "@pandacss/config/rolldown/@rolldown/binding-win32-x64-msvc": ["@rolldown/binding-win32-x64-msvc@1.2.7", "", { "os": "win32", "cpu": "x64" }, "sha512-W/jg5qoRSqjsEv0+dZi4e687mcHqmVuU0P4fK6qS/xjetW2Gmc1W8j//z5nAeNcC8Ttm0hV46IjcYeuVwYhuiw=="],
-
-    "@vitejs/devtools-vite/@vitejs/devtools-kit/package-manager-detector": ["package-manager-detector@1.9.0", "", {}, "sha512-zAMfbta9nPA8AKkA4WdmNAT8R8s6Dk0/xwPsqNnRidMFcLo1YkLuPDTgs2f64XdzS8vbLNnoJ+uUIkgbz7oRHA=="],
 
     "cloudflare/@types/node/undici-types": ["undici-types@5.26.5", "", {}, "sha512-JlCMO+ehdEIKqlFxk6IfVoAUVmgz7cU7zD/h9XZ0qzeosSHmUJVOzSQvvYSYWXkFXC+IfLKSIffhv0sVZup6pA=="],
 
