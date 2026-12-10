@@ -98,7 +98,7 @@
     "@vitejs/devtools-rolldown": "0.9.1",
     "@vitejs/devtools-vite": "0.9.1",
     "drizzle-kit": "1.0.0-rc.6",
-    "fallow": "3.53.0",
+    "fallow": "3.54.0",
     "husky": "9.1.7",
     "lint-staged": "17.6.3",
     "react-doctor": "0.9.23",
