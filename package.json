@@ -93,7 +93,7 @@
     "@types/node": "26.6.11",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
-    "@varlock/cloudflare-integration": "1.6.4",
+    "@varlock/cloudflare-integration": "1.6.5",
     "@vitejs/devtools": "0.9.1",
     "@vitejs/devtools-rolldown": "0.9.1",
     "@vitejs/devtools-vite": "0.9.1",
