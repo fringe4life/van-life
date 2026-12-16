@@ -45,7 +45,7 @@
         "@varlock/cloudflare-integration": "1.6.4",
         "@vitejs/devtools": "0.9.1",
         "@vitejs/devtools-rolldown": "0.9.1",
-        "@vitejs/devtools-vite": "0.9.1",
+        "@vitejs/devtools-vite": "0.9.2",
         "drizzle-kit": "1.0.0-rc.6",
         "fallow": "3.56.0",
         "husky": "9.1.7",
@@ -812,7 +812,7 @@
 
     "@vitejs/devtools-rolldown": ["@vitejs/devtools-rolldown@0.9.1", "", { "dependencies": { "@rolldown/debug": "^1.3.4", "@vitejs/devtools-kit": "0.9.1", "diff": "^9.0.0", "nostics": "^1.4.0", "pathe": "^2.0.3" } }, "sha512-KsEQbJcsgI5GnNDZend+ouSi47MiBC2OWx1ZwJyP0f6lAXGV30Q3JZ6izoJ/vpyn5exARUG5mkK+VrZHbVAmFg=="],
 
-    "@vitejs/devtools-vite": ["@vitejs/devtools-vite@0.9.1", "", { "dependencies": { "@vitejs/devtools-kit": "0.9.1", "envinfo": "^7.21.0", "nostics": "^1.4.0", "pathe": "^2.0.3", "perfect-debounce": "^2.1.0" }, "peerDependencies": { "vite": "*" } }, "sha512-95ETIDGoS8agjHQmU+m5XAcBKXobcE1OSeEjCqQpcv42pTRjN3p0t3G9Bh2M83pUOowinPgtpvkaUdW+Mb8Hzw=="],
+    "@vitejs/devtools-vite": ["@vitejs/devtools-vite@0.9.2", "", { "dependencies": { "@vitejs/devtools-kit": "0.9.2", "envinfo": "^7.21.0", "nostics": "^1.4.0", "pathe": "^2.0.3", "perfect-debounce": "^2.1.0" }, "peerDependencies": { "vite": "*" } }, "sha512-/QnYyIrtdim1dlKHHuWlqVpcvmuoL8HC9WpDakNQmJkFPq7xp+LwoHorUOgXTtk4jdOpSb4xVUclGmnIfNAvUw=="],
 
     "@web3-storage/multipart-parser": ["@web3-storage/multipart-parser@1.0.0", "", {}, "sha512-BEO6al7BYqcnfX15W2cnGR+Q566ACXAT9UQykORCWW80lmkpWsnEob6zJS1ZVBKsSJC8+7vJkHwlp+lXG1UCdw=="],
 
@@ -1619,6 +1619,8 @@
     "@rolldown/binding-wasm32-wasi/@oxc-project/types": ["@oxc-project/types@0.160.0", "", {}, "sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA=="],
 
     "@testing-library/jest-dom/dom-accessibility-api": ["dom-accessibility-api@0.6.3", "", {}, "sha512-7ZgogeTnjuHbo+ct10G9Ffp0mif17idi0IyWNVA/wcwcm7NPOD/WEHVP3n7n3MhXqxoIYm8d6MuZohYWIZ4T3w=="],
+
+    "@vitejs/devtools-vite/@vitejs/devtools-kit": ["@vitejs/devtools-kit@0.9.2", "", { "dependencies": { "@devframes/hub": "^1.4.0", "devframe": "^1.4.0", "local-pkg": "^2.0.0", "nostics": "^1.4.0", "package-manager-detector": "^1.10.0" }, "peerDependencies": { "vite": "*" } }, "sha512-eDB6fCmQDdqaZ2LKMSskATFD48J3qcw651E7Meq/3VNSMhUM0QFd0btbqsFSjKA6ENgFEFSva85CD6QU6n0SLg=="],
 
     "agent-install/commander": ["commander@14.0.3", "", {}, "sha512-H+y0Jo/T1RZ9qPP4Eh1pkcQcLRglraJaSLoyOtHxu6AapkjWVCy2Sit1QQ4x3Dng8qDlSsZEet7g5Pq06MvTgw=="],
 
