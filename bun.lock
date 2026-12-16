@@ -9,7 +9,7 @@
         "@chartlite/core": "1.1.0",
         "@chartlite/react": "1.1.0",
         "@forge42/seo-tools": "1.4.5",
-        "@varlock/bitwarden-plugin": "2.0.3",
+        "@varlock/bitwarden-plugin": "2.0.4",
         "better-auth": "1.7.30",
         "drizzle-orm": "1.0.0-rc.6",
         "invokers-polyfill": "1.0.5",
@@ -794,7 +794,7 @@
 
     "@typescript/typescript-win32-x64": ["@typescript/typescript-win32-x64@7.1.0-dev.20261116.1", "", { "os": "win32", "cpu": "x64" }, "sha512-0/TtuBxGGyxaAsXkeqEm1erzDFL6OvARCkcADC9lt2P2FMvHdRgcmXIFRfFTRgjH+siK24b14atst4M6SC6PgQ=="],
 
-    "@varlock/bitwarden-plugin": ["@varlock/bitwarden-plugin@2.0.3", "", { "peerDependencies": { "varlock": "^1.25.0" } }, "sha512-FcR6diZJcYxGp6oHAf1xzvxODHBMKbvlkyZvY77/dHIIvf/eCfEtS0tv8L6xKdguprf1WEtcVOIIHDzM7Q8tTA=="],
+    "@varlock/bitwarden-plugin": ["@varlock/bitwarden-plugin@2.0.4", "", { "peerDependencies": { "varlock": "^1.26.0" } }, "sha512-+AqL0oZRjMCwzWX/dosqaiZ8jRns5t5Qzzc+enoesvXZ9ajHVdk5aU98dGZSIXYlGfoqTNILG+DRNgdWczhc4w=="],
 
     "@varlock/cloudflare-integration": ["@varlock/cloudflare-integration@1.6.5", "", { "peerDependencies": { "@cloudflare/vite-plugin": ">=1", "varlock": "^1.26.0", "vite": ">=5", "wrangler": ">=3" }, "optionalPeers": ["@cloudflare/vite-plugin", "vite", "wrangler"], "bin": { "varlock-wrangler": "bin/varlock-wrangler.js" } }, "sha512-4XBgFJLRiWRnXrjzjLD3j1lRHCxedmxPUPuqeb17C6ZmMnHXFbS/oRwxh9Gmxh9393KC8vzWuzipNWmJWVyEpw=="],
 
