@@ -3,12 +3,7 @@ import { cx } from "styled-system/css/cx";
 
 type ButtonSize = "default" | "icon" | "lg" | "sm";
 type ButtonVariant =
-  | "default"
-  | "destructive"
-  | "ghost"
-  | "link"
-  | "outline"
-  | "secondary";
+  "default" | "destructive" | "ghost" | "link" | "outline" | "secondary";
 
 interface ButtonVariantProps {
   size?: ButtonSize;

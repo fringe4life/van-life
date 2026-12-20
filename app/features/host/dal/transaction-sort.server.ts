@@ -2,9 +2,10 @@ import { asc, desc, eq } from "drizzle-orm";
 import type { AppDb } from "~/db/client.server";
 import { transaction } from "~/db/schema/van";
 import type { OrderByClause } from "~/lib/generic-sorting.server";
+import type { QueryOrder } from "~/pagination/types";
 import { createKeysetCursorPredicate } from "~/pagination/utils/create-keyset-cursor.server";
 import type { Maybe } from "~/types";
-import type { UUIDv7 } from "~/types/ids.server";
+import type { TransactionId } from "~/types/ids";
 
 export function mapTransactionOrderBy(orderByClause: OrderByClause) {
   return Object.entries(orderByClause).map(([field, dir]) => {
@@ -25,9 +26,9 @@ function primaryTransactionSort(orderByClause: OrderByClause) {
 /** Load cursor row sort value, then exclusive (sort, id) keyset predicate. */
 export async function transactionKeysetPredicate(
   db: AppDb,
-  cursorId: Maybe<UUIDv7>,
+  cursorId: Maybe<TransactionId>,
   orderByClause: OrderByClause,
-  idDirection: "asc" | "desc"
+  idDirection: QueryOrder
 ) {
   if (!cursorId) {
     return;

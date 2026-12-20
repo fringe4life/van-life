@@ -4,8 +4,10 @@ import { VanPrice } from "~/features/vans/components/van-price";
 import { vanViewTransitionName } from "~/features/vans/components/van-view-transitions";
 import type { VanCardProps, VanWithChrome } from "~/features/vans/types";
 import { buildVanUrl } from "~/pagination/utils/build-search-params";
+import type { VanId } from "~/types/ids";
+
 export interface VansListQueryState {
-  cursor: string;
+  cursor: VanId | null;
   excludeInRepair: boolean;
   limit: number;
   onlyOnSale: boolean;

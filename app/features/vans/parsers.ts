@@ -1,10 +1,11 @@
 import { parseAsArrayOf, parseAsBoolean, parseAsStringLiteral } from "nuqs";
-import { vanType } from "~/features/vans/schema";
+import { vanType } from "~/db/van-catalog";
 import { NUQS_DEFAULT_OPTIONS } from "~/lib/nuqs-options";
 import {
   cursorPaginationParsers,
   limitParsers,
   searchParser,
+  vanIdCursorParser,
 } from "~/pagination/parsers";
 
 const vanFiltersParser = {
@@ -26,6 +27,7 @@ export const vansFilterUrlParsers = {
 
 export const vansParsers = {
   ...cursorPaginationParsers,
+  cursor: vanIdCursorParser,
   ...limitParsers,
   ...searchParser,
   ...vanFiltersParser,

@@ -15,11 +15,12 @@ import {
 import type { AppDb, VanModel } from "~/db/client.server";
 import { VanState } from "~/db/enums";
 import { van } from "~/db/schema/van";
+import { vanType } from "~/db/van-catalog";
 import { vanSelectWithChrome } from "~/features/vans/dal/listing-chrome.server";
-import { vanType } from "~/features/vans/schema";
 import type { BasePaginationParams } from "~/pagination/types";
 import { getCursorMetadata } from "~/pagination/utils/get-cursor-metadata.server";
 import type { List, Prettify, Search } from "~/types";
+import type { VanId, VanSlug } from "~/types/ids";
 import type { VanFilters } from "../types";
 
 const WHITESPACE_REGEX = /\s+/u;
@@ -48,7 +49,7 @@ function buildSearchConditions(search: string): SQL[] {
   });
 }
 
-type GetVansProps = Prettify<BasePaginationParams & Search & VanFilters>;
+type GetVansProps = Prettify<BasePaginationParams<VanId> & Search & VanFilters>;
 
 export function getVans(
   db: AppDb,
@@ -104,7 +105,7 @@ export function getVans(
     .limit(take);
 }
 
-export async function getVanBySlug(db: AppDb, slug: string) {
+export async function getVanBySlug(db: AppDb, slug: VanSlug) {
   const [result] = await db
     .select(vanSelectWithChrome())
     .from(van)

@@ -1,20 +1,12 @@
-import { maxLength, object, pipe, regex, string } from "valibot";
-import { uuidv7Schema } from "~/dal/schema.server";
-
-/**
- * URL slug: lowercase alphanumeric words joined by single hyphens, max 70 chars.
- */
-const slugSchema = pipe(
-  string(),
-  regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/u, "Lowercase letters, numbers, hyphens"),
-  maxLength(70)
-);
+import { object } from "valibot";
+import { userIdSchema } from "~/dal/brand-schemas/user-id";
+import { vanSlugSchema } from "~/dal/brand-schemas/van-slug";
 
 /**
  * Schema for renting a van (vanSlug, renterId).
  * hostId is derived server-side from the van record.
  */
 export const rentVanSchema = object({
-  renterId: uuidv7Schema,
-  vanSlug: slugSchema,
+  renterId: userIdSchema,
+  vanSlug: vanSlugSchema,
 });

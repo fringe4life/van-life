@@ -62,21 +62,18 @@ export const loader = async ({ request, context }: Route.LoaderArgs) => {
    * @see https://github.com/remix-run/react-router/issues/14997 — open
    * @see https://github.com/fringe4life/van-life/issues/402 — tracking
    */
-  const [
-    { loadHostSearchParams, parsePaginationCursor },
-    { listActiveRentals },
-  ] = await Promise.all([
-    import("~/pagination/loaders.server"),
-    import("~/features/host/services/rental.server"),
-  ]);
+  const [{ loadHostRentSearchParams }, { listActiveRentals }] =
+    await Promise.all([
+      import("~/pagination/loaders.server"),
+      import("~/features/host/services/rental.server"),
+    ]);
 
   const user = context.get(authContext);
   const db = context.get(dbContext);
 
-  // Parse search parameters using nuqs loadHostSearchParams
-  const { cursor, limit, direction } = loadHostSearchParams(request);
+  const { cursor, limit, direction } = loadHostRentSearchParams(request);
   const pagination = await listActiveRentals(db, user.id, {
-    cursor: parsePaginationCursor(cursor),
+    cursor: cursor ?? undefined,
     direction,
     limit,
   });

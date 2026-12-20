@@ -1,13 +1,13 @@
 import type { AppDb } from "~/db/client.server";
 import type { TransactionType } from "~/db/enums";
 import { addMoney } from "~/features/host/dal/payment.server";
-import type { UUIDv7 } from "~/types/ids.server";
+import type { UserId } from "~/types/ids";
 import { tryCatch } from "~/utils/errors/try-catch.server";
 import { err, ok } from "~/utils/result";
 
 export async function depositOrWithdraw(
   db: AppDb,
-  userId: UUIDv7,
+  userId: UserId,
   amount: number,
   transactionType: TransactionType
 ) {

@@ -1,8 +1,11 @@
 import { describe, expect, it } from "bun:test";
+import { testVanId } from "~/test/branded-ids";
 import { buildVanQueryString, buildVanUrl } from "./build-search-params";
 
+const CURSOR = testVanId("01900000-0000-7000-8000-000000000010");
+
 const baseParams = {
-  cursor: "abc123",
+  cursor: CURSOR,
   limit: 20,
 } as const;
 
@@ -55,13 +58,13 @@ describe("buildVanUrl", () => {
       baseUrl: "/vans",
     });
 
-    expect(url).toBe("/vans?cursor=abc123&limit=20");
+    expect(url).toBe(`/vans?cursor=${CURSOR}&limit=20`);
   });
 
   it("returns baseUrl alone when query serializes empty", () => {
     const url = buildVanUrl({
       baseUrl: "/vans",
-      cursor: "",
+      cursor: null,
       limit: 10,
     });
 

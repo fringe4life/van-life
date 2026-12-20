@@ -8,12 +8,12 @@ import { getAccountSummary } from "~/features/host/dal/wallet-movement.server";
 import { roundReviewAverage } from "~/features/host/utils/rating-mix";
 import { toTransactionAggStats } from "~/features/host/utils/resolve-chart-context.server";
 import { getHostVans } from "~/features/vans/dal/host-van.server";
-import type { UUIDv7 } from "~/types/ids.server";
+import type { UserId } from "~/types/ids";
 import { tryCatch } from "~/utils/errors/try-catch.server";
 
 const HOST_VANS_LIMIT = 2;
 
-export async function loadHostDashboard(db: AppDb, userId: UUIDv7) {
+export async function loadHostDashboard(db: AppDb, userId: UserId) {
   const vansPromise = Promise.resolve(
     getHostVans(db, userId, {
       cursor: undefined,

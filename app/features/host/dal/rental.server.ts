@@ -5,10 +5,10 @@ import { rent, van } from "~/db/schema/van";
 import { vanSelectWithChrome } from "~/features/vans/dal/listing-chrome.server";
 import type { BasePaginationParams } from "~/pagination/types";
 import { getCursorMetadata } from "~/pagination/utils/get-cursor-metadata.server";
-import type { UUIDv7 } from "~/types/ids.server";
+import type { RentId, UserId, VanSlug } from "~/types/ids";
 
 /** Lean van lookup for rent creation — ownership + availability fields. */
-export async function getVanForRentBySlug(db: AppDb, slug: string) {
+export async function getVanForRentBySlug(db: AppDb, slug: VanSlug) {
   const [result] = await db
     .select({
       hostId: van.hostId,
@@ -24,8 +24,8 @@ export async function getVanForRentBySlug(db: AppDb, slug: string) {
 
 export async function getHostRentedVan(
   db: AppDb,
-  rentId: UUIDv7,
-  renterId: UUIDv7
+  rentId: RentId,
+  renterId: UserId
 ) {
   const rows = await db
     .select({
@@ -52,8 +52,8 @@ export async function getHostRentedVan(
 
 export async function getHostRentedVans(
   db: AppDb,
-  renterId: UUIDv7,
-  { cursor, limit, direction }: BasePaginationParams
+  renterId: UserId,
+  { cursor, limit, direction }: BasePaginationParams<RentId>
 ) {
   const { cursorId, orderBy, take } = getCursorMetadata({
     cursor,

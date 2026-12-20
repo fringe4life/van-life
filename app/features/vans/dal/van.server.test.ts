@@ -6,16 +6,16 @@ import type { AppDb } from "~/db/client.server";
 import { VanState, VanType } from "~/db/enums";
 import { user } from "~/db/schema/auth";
 import { van } from "~/db/schema/van";
-import type { UUIDv7 } from "~/types/ids.server";
+import { testUserId, testVanId, testVanSlug } from "~/test/branded-ids";
 import { createVan, getVanBySlug, getVans } from "./van.server";
 
-const HOST_ID = "01900000-0000-7000-8000-000000000001" as UUIDv7;
+const HOST_ID = testUserId("01900000-0000-7000-8000-000000000001");
 
 const IDS = {
-  availableLuxury: "01900000-0000-7000-8000-000000000030" as UUIDv7,
-  availableSimple: "01900000-0000-7000-8000-000000000010" as UUIDv7,
-  onSaleRugged: "01900000-0000-7000-8000-000000000020" as UUIDv7,
-  repairSimple: "01900000-0000-7000-8000-000000000040" as UUIDv7,
+  availableLuxury: testVanId("01900000-0000-7000-8000-000000000030"),
+  availableSimple: testVanId("01900000-0000-7000-8000-000000000010"),
+  onSaleRugged: testVanId("01900000-0000-7000-8000-000000000020"),
+  repairSimple: testVanId("01900000-0000-7000-8000-000000000040"),
 } as const;
 
 function createTestDb() {
@@ -69,7 +69,7 @@ async function seedVans(db: AppDb) {
       isRented: false,
       name: "Modest Explorer",
       price: 60,
-      slug: "modest-explorer",
+      slug: testVanSlug("modest-explorer"),
       state: VanState.AVAILABLE,
       type: VanType.SIMPLE,
     },
@@ -81,7 +81,7 @@ async function seedVans(db: AppDb) {
       isRented: false,
       name: "Beach Bum",
       price: 80,
-      slug: "beach-bum",
+      slug: testVanSlug("beach-bum"),
       state: VanState.ON_SALE,
       type: VanType.RUGGED,
     },
@@ -93,7 +93,7 @@ async function seedVans(db: AppDb) {
       isRented: false,
       name: "The Cruiser",
       price: 120,
-      slug: "the-cruiser",
+      slug: testVanSlug("the-cruiser"),
       state: VanState.AVAILABLE,
       type: VanType.LUXURY,
     },
@@ -105,7 +105,7 @@ async function seedVans(db: AppDb) {
       isRented: false,
       name: "Shop Bound",
       price: 50,
-      slug: "shop-bound",
+      slug: testVanSlug("shop-bound"),
       state: VanState.IN_REPAIR,
       type: VanType.SIMPLE,
     },
@@ -147,7 +147,7 @@ describe("getVans", () => {
     });
 
     expect(rows).toHaveLength(1);
-    expect(rows[0]?.slug).toBe("the-cruiser");
+    expect(rows[0]?.slug).toBe(testVanSlug("the-cruiser"));
   });
 
   it("does not coerce lowercase type filters", async () => {
@@ -173,13 +173,15 @@ describe("getVans", () => {
       ...baseQuery,
       search: "  cruiser  ",
     });
-    expect(byName.map((row) => row.slug)).toEqual(["the-cruiser"]);
+    expect(byName.map((row) => row.slug)).toEqual([testVanSlug("the-cruiser")]);
 
     const byDescription = await getVans(db, {
       ...baseQuery,
       search: "solar",
     });
-    expect(byDescription.map((row) => row.slug)).toEqual(["modest-explorer"]);
+    expect(byDescription.map((row) => row.slug)).toEqual([
+      testVanSlug("modest-explorer"),
+    ]);
   });
 
   it("requires every search word to match", async () => {
@@ -198,9 +200,9 @@ describe("getVans", () => {
     });
 
     expect(rows.map((row) => row.slug).sort()).toEqual([
-      "beach-bum",
-      "modest-explorer",
-      "the-cruiser",
+      testVanSlug("beach-bum"),
+      testVanSlug("modest-explorer"),
+      testVanSlug("the-cruiser"),
     ]);
   });
 
@@ -211,7 +213,7 @@ describe("getVans", () => {
     });
 
     expect(rows).toHaveLength(1);
-    expect(rows[0]?.slug).toBe("beach-bum");
+    expect(rows[0]?.slug).toBe(testVanSlug("beach-bum"));
   });
 
   it("applies forward cursor with descending id order", async () => {
@@ -249,7 +251,7 @@ describe("getVans", () => {
     });
 
     expect(rows).toHaveLength(1);
-    expect(rows[0]?.slug).toBe("modest-explorer");
+    expect(rows[0]?.slug).toBe(testVanSlug("modest-explorer"));
   });
 
   it("derives listingChrome: repair and sale beat newness", async () => {
@@ -301,14 +303,14 @@ describe("getVanBySlug", () => {
   });
 
   it("returns the van for a known slug", async () => {
-    const result = await getVanBySlug(db, "beach-bum");
+    const result = await getVanBySlug(db, testVanSlug("beach-bum"));
 
     expect(result?.name).toBe("Beach Bum");
     expect(result?.type).toBe(VanType.RUGGED);
   });
 
   it("returns null when slug is missing", async () => {
-    expect(await getVanBySlug(db, "missing-van")).toBeNull();
+    expect(await getVanBySlug(db, testVanSlug("missing-van"))).toBeNull();
   });
 });
 
@@ -335,13 +337,13 @@ describe("createVan", () => {
       imageUrl: "https://example.com/new.jpg",
       name: "Fresh Wheels",
       price: 90,
-      slug: "fresh-wheels",
+      slug: testVanSlug("fresh-wheels"),
       state: VanState.AVAILABLE,
       type: VanType.RUGGED,
     });
 
     expect(created.isRented).toBe(false);
-    expect(created.slug).toBe("fresh-wheels");
-    expect(await getVanBySlug(db, "fresh-wheels")).not.toBeNull();
+    expect(created.slug).toBe(testVanSlug("fresh-wheels"));
+    expect(await getVanBySlug(db, testVanSlug("fresh-wheels"))).not.toBeNull();
   });
 });

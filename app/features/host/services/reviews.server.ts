@@ -6,13 +6,13 @@ import {
 import type { HostPaginatedPageParams } from "~/features/host/services/income.server";
 import { toRatingMix } from "~/features/host/utils/rating-mix";
 import { toPagination } from "~/pagination/utils/to-pagination.server";
-import type { UUIDv7 } from "~/types/ids.server";
+import type { ReviewId, UserId } from "~/types/ids";
 import { tryCatch } from "~/utils/errors/try-catch.server";
 
 export async function loadReviewsPage(
   db: AppDb,
-  userId: UUIDv7,
-  { cursor, limit, direction, sort }: HostPaginatedPageParams
+  userId: UserId,
+  { cursor, limit, direction, sort }: HostPaginatedPageParams<ReviewId>
 ) {
   // Start list immediately; do not await — streamed via DeferredPaginated
   const pagePromise = getHostReviewsPaginated(db, {

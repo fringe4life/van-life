@@ -1,9 +1,9 @@
 import { describe, expect, it } from "bun:test";
 import { COMMON_SORT_CONFIGS } from "~/lib/generic-sorting.server";
-import type { UUIDv7 } from "~/types/ids.server";
+import { testVanId } from "~/test/branded-ids";
 import { resolveSortedCursor } from "./resolve-sorted-cursor.server";
 
-const CURSOR = "01900000-0000-7000-8000-000000000099" as UUIDv7;
+const CURSOR = testVanId("01900000-0000-7000-8000-000000000099");
 
 describe("resolveSortedCursor", () => {
   it("aligns id direction with the primary sort for newest", () => {

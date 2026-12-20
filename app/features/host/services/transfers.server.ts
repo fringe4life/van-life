@@ -14,13 +14,13 @@ import {
   toTransactionAggStats,
 } from "~/features/host/utils/resolve-chart-context.server";
 import { toPagination } from "~/pagination/utils/to-pagination.server";
-import type { UUIDv7 } from "~/types/ids.server";
+import type { TransactionId, UserId } from "~/types/ids";
 import { tryCatch } from "~/utils/errors/try-catch.server";
 
 export async function loadTransfersPage(
   db: AppDb,
-  userId: UUIDv7,
-  { cursor, limit, direction, sort }: HostPaginatedPageParams
+  userId: UserId,
+  { cursor, limit, direction, sort }: HostPaginatedPageParams<TransactionId>
 ) {
   // Start list immediately; do not await — streamed via DeferredPaginated
   const pagePromise = getUserTransactionsPaginated(db, {

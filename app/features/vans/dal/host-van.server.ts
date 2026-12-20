@@ -5,12 +5,12 @@ import { van } from "~/db/schema/van";
 import { vanSelectWithChrome } from "~/features/vans/dal/listing-chrome.server";
 import type { BasePaginationParams } from "~/pagination/types";
 import { getCursorMetadata } from "~/pagination/utils/get-cursor-metadata.server";
-import type { UUIDv7 } from "~/types/ids.server";
+import type { UserId, VanId, VanSlug } from "~/types/ids";
 
 export async function getHostVanBySlug(
   db: AppDb,
-  userId: UUIDv7,
-  vanSlug: string
+  userId: UserId,
+  vanSlug: VanSlug
 ) {
   const [result] = await db
     .select(vanSelectWithChrome())
@@ -22,8 +22,8 @@ export async function getHostVanBySlug(
 
 export function getHostVans(
   db: AppDb,
-  hostId: UUIDv7,
-  { cursor, limit, direction }: BasePaginationParams
+  hostId: UserId,
+  { cursor, limit, direction }: BasePaginationParams<VanId>
 ) {
   const { cursorId, orderBy, take } = getCursorMetadata({
     cursor,

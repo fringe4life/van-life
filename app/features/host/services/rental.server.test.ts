@@ -11,17 +11,17 @@ import {
   getVanForRentBySlug,
 } from "~/features/host/dal/rental.server";
 import { rentVan } from "~/features/host/services/rental.server";
-import type { UUIDv7 } from "~/types/ids.server";
+import { testUserId, testVanId, testVanSlug } from "~/test/branded-ids";
 
-const HOST_ID = "01900000-0000-7000-8000-000000000001" as UUIDv7;
-const RENTER_ID = "01900000-0000-7000-8000-000000000002" as UUIDv7;
+const HOST_ID = testUserId("01900000-0000-7000-8000-000000000001");
+const RENTER_ID = testUserId("01900000-0000-7000-8000-000000000002");
 
 const IDS = {
-  alreadyRented: "01900000-0000-7000-8000-000000000013" as UUIDv7,
-  beachBum: "01900000-0000-7000-8000-000000000010" as UUIDv7,
-  inRepair: "01900000-0000-7000-8000-000000000012" as UUIDv7,
-  onSale: "01900000-0000-7000-8000-000000000014" as UUIDv7,
-  renterOwned: "01900000-0000-7000-8000-000000000011" as UUIDv7,
+  alreadyRented: testVanId("01900000-0000-7000-8000-000000000013"),
+  beachBum: testVanId("01900000-0000-7000-8000-000000000010"),
+  inRepair: testVanId("01900000-0000-7000-8000-000000000012"),
+  onSale: testVanId("01900000-0000-7000-8000-000000000014"),
+  renterOwned: testVanId("01900000-0000-7000-8000-000000000011"),
 } as const;
 
 function createTestDb() {
@@ -94,7 +94,7 @@ async function seedRentVans(db: AppDb) {
       isRented: false,
       name: "Beach Bum",
       price: 80,
-      slug: "beach-bum",
+      slug: testVanSlug("beach-bum"),
       state: VanState.AVAILABLE,
       type: VanType.RUGGED,
     },
@@ -106,7 +106,7 @@ async function seedRentVans(db: AppDb) {
       isRented: false,
       name: "Renter Wheels",
       price: 70,
-      slug: "renter-wheels",
+      slug: testVanSlug("renter-wheels"),
       state: VanState.AVAILABLE,
       type: VanType.SIMPLE,
     },
@@ -118,7 +118,7 @@ async function seedRentVans(db: AppDb) {
       isRented: false,
       name: "Shop Bound",
       price: 50,
-      slug: "shop-bound",
+      slug: testVanSlug("shop-bound"),
       state: VanState.IN_REPAIR,
       type: VanType.SIMPLE,
     },
@@ -130,7 +130,7 @@ async function seedRentVans(db: AppDb) {
       isRented: true,
       name: "Taken Van",
       price: 90,
-      slug: "taken-van",
+      slug: testVanSlug("taken-van"),
       state: VanState.AVAILABLE,
       type: VanType.LUXURY,
     },
@@ -142,7 +142,7 @@ async function seedRentVans(db: AppDb) {
       isRented: false,
       name: "Sale Wheels",
       price: 60,
-      slug: "sale-wheels",
+      slug: testVanSlug("sale-wheels"),
       state: VanState.ON_SALE,
       type: VanType.SIMPLE,
     },
@@ -158,7 +158,7 @@ describe("rentVan", () => {
   });
 
   it("returns not_found for an unknown slug", async () => {
-    const result = await rentVan(db, "missing-van", RENTER_ID);
+    const result = await rentVan(db, testVanSlug("missing-van"), RENTER_ID);
 
     expect(result).toEqual({
       kind: "not_found",
@@ -168,7 +168,7 @@ describe("rentVan", () => {
   });
 
   it("returns forbidden when the renter owns the van", async () => {
-    const result = await rentVan(db, "renter-wheels", RENTER_ID);
+    const result = await rentVan(db, testVanSlug("renter-wheels"), RENTER_ID);
 
     expect(result).toEqual({
       kind: "forbidden",
@@ -178,7 +178,7 @@ describe("rentVan", () => {
   });
 
   it("returns unavailable when the van is in repair", async () => {
-    const result = await rentVan(db, "shop-bound", RENTER_ID);
+    const result = await rentVan(db, testVanSlug("shop-bound"), RENTER_ID);
 
     expect(result).toEqual({
       kind: "unavailable",
@@ -188,7 +188,7 @@ describe("rentVan", () => {
   });
 
   it("returns unavailable when the van is already rented", async () => {
-    const result = await rentVan(db, "taken-van", RENTER_ID);
+    const result = await rentVan(db, testVanSlug("taken-van"), RENTER_ID);
 
     expect(result).toEqual({
       kind: "unavailable",
@@ -198,7 +198,7 @@ describe("rentVan", () => {
   });
 
   it("creates a rent row and marks the van rented", async () => {
-    const result = await rentVan(db, "beach-bum", RENTER_ID);
+    const result = await rentVan(db, testVanSlug("beach-bum"), RENTER_ID);
 
     expect(result.ok).toBe(true);
     if (!result.ok) {
@@ -209,12 +209,12 @@ describe("rentVan", () => {
     expect(result.data.renterId).toBe(RENTER_ID);
     expect(result.data.vanId).toBe(IDS.beachBum);
 
-    const claimed = await getVanForRentBySlug(db, "beach-bum");
+    const claimed = await getVanForRentBySlug(db, testVanSlug("beach-bum"));
     expect(claimed?.isRented).toBe(true);
   });
 
   it("rents an on-sale van that is not already rented", async () => {
-    const result = await rentVan(db, "sale-wheels", RENTER_ID);
+    const result = await rentVan(db, testVanSlug("sale-wheels"), RENTER_ID);
 
     expect(result.ok).toBe(true);
     if (!result.ok) {
@@ -225,12 +225,12 @@ describe("rentVan", () => {
     expect(result.data.renterId).toBe(RENTER_ID);
     expect(result.data.vanId).toBe(IDS.onSale);
 
-    const claimed = await getVanForRentBySlug(db, "sale-wheels");
+    const claimed = await getVanForRentBySlug(db, testVanSlug("sale-wheels"));
     expect(claimed?.isRented).toBe(true);
   });
 
   it("includes listingChrome on nested rented van joins", async () => {
-    const result = await rentVan(db, "sale-wheels", RENTER_ID);
+    const result = await rentVan(db, testVanSlug("sale-wheels"), RENTER_ID);
 
     expect(result.ok).toBe(true);
     if (!result.ok) {

@@ -1,17 +1,21 @@
 import type { OrderByClause, SortConfig } from "~/lib/generic-sorting.server";
 import { createGenericOrderBy } from "~/lib/generic-sorting.server";
-import type { BasePaginationParams, SortObject } from "~/pagination/types";
+import type {
+  BasePaginationParams,
+  CursorMetadata,
+  SortObject,
+} from "~/pagination/types";
 import type { Prettify } from "~/types";
 import { getCursorMetadata } from "./get-cursor-metadata.server";
 import { reverseSortOption } from "./reverse-sort-order";
 
-type ResolveSortedCursorParams = Prettify<
-  BasePaginationParams & Partial<SortObject>
+type ResolveSortedCursorParams<Id extends string = string> = Prettify<
+  BasePaginationParams<Id> & Partial<SortObject>
 >;
 
-interface ResolvedSortedCursor {
-  cursorId: ReturnType<typeof getCursorMetadata>["cursorId"];
-  orderBy: ReturnType<typeof getCursorMetadata>["orderBy"];
+interface ResolvedSortedCursor<Id extends string = string> {
+  cursorId: CursorMetadata<Id>["cursorId"];
+  orderBy: CursorMetadata<Id>["orderBy"];
   orderByClause: OrderByClause;
   take: number;
 }
@@ -19,15 +23,15 @@ interface ResolvedSortedCursor {
 /**
  * Cursor metadata + direction-aware sort clause for sorted paginated queries.
  */
-export function resolveSortedCursor(
+export function resolveSortedCursor<Id extends string = string>(
   {
     cursor,
     limit,
     direction = "forward",
     sort = "newest",
-  }: ResolveSortedCursorParams,
+  }: ResolveSortedCursorParams<Id>,
   sortConfig: SortConfig
-): ResolvedSortedCursor {
+): ResolvedSortedCursor<Id> {
   const { cursorId, take } = getCursorMetadata({
     cursor,
     direction,

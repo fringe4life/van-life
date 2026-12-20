@@ -1,4 +1,3 @@
-import { parseUuidV7 } from "~/dal/parse-uuidv7.server";
 import type { AppDb } from "~/db/client.server";
 import {
   getHostRentedVan,
@@ -14,7 +13,7 @@ import { getCost } from "~/features/vans/utils/get-cost";
 import { isVanRentable } from "~/features/vans/utils/van-state-helpers";
 import type { BasePaginationParams } from "~/pagination/types";
 import { toPagination } from "~/pagination/utils/to-pagination.server";
-import type { UUIDv7 } from "~/types/ids.server";
+import type { RentId, UserId, VanSlug } from "~/types/ids";
 import { caughtErrorToServiceResult } from "~/utils/errors/domain-error.server";
 import { tryCatch } from "~/utils/errors/try-catch.server";
 import { err, ok } from "~/utils/result";
@@ -25,8 +24,8 @@ export type HostRentedVan = NonNullable<
 
 export async function listActiveRentals(
   db: AppDb,
-  renterId: UUIDv7,
-  { cursor, limit, direction }: BasePaginationParams
+  renterId: UserId,
+  { cursor, limit, direction }: BasePaginationParams<RentId>
 ) {
   const { data: vans } = await tryCatch(() =>
     getHostRentedVans(db, renterId, { cursor, direction, limit })
@@ -40,7 +39,7 @@ export async function listActiveRentals(
   });
 }
 
-export async function rentVan(db: AppDb, vanSlug: string, renterId: UUIDv7) {
+export async function rentVan(db: AppDb, vanSlug: VanSlug, renterId: UserId) {
   const { data: van, error: lookupError } = await tryCatch(() =>
     getVanForRentBySlug(db, vanSlug)
   );
@@ -90,8 +89,8 @@ export async function rentVan(db: AppDb, vanSlug: string, renterId: UUIDv7) {
 
 export async function loadReturnRentalContext(
   db: AppDb,
-  rentId: UUIDv7,
-  userId: UUIDv7
+  rentId: RentId,
+  userId: UserId
 ) {
   const [{ data: rent }, { data: money }] = await Promise.all([
     tryCatch(() => getHostRentedVan(db, rentId, userId)),
@@ -104,8 +103,8 @@ export async function loadReturnRentalContext(
 interface CompleteReturnRentalParams {
   money: number;
   rent: HostRentedVan;
-  rentId: UUIDv7;
-  userId: UUIDv7;
+  rentId: RentId;
+  userId: UserId;
 }
 export async function completeReturnRental(
   db: AppDb,
@@ -121,13 +120,7 @@ export async function completeReturnRental(
   }
 
   const { data, error } = await tryCatch(() =>
-    executeReturnVanTransaction(
-      db,
-      rentId,
-      userId,
-      amountToPay,
-      parseUuidV7(rent.van.id)
-    )
+    executeReturnVanTransaction(db, rentId, userId, amountToPay, rent.van.id)
   );
 
   if (error || !data) {

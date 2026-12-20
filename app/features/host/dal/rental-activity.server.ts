@@ -30,7 +30,7 @@ import { COMMON_SORT_CONFIGS } from "~/lib/generic-sorting.server";
 import type { PaginationParams } from "~/pagination/types";
 import { resolveSortedCursor } from "~/pagination/utils/resolve-sorted-cursor.server";
 import type { Maybe } from "~/types";
-import type { UUIDv7 } from "~/types/ids.server";
+import type { TransactionId, UserId } from "~/types/ids";
 
 const renter = alias(user, "renter");
 const hostUser = alias(user, "host_user");
@@ -39,7 +39,7 @@ const rentCounterpartyNameSql = sql<
   string | null
 >`case when ${transaction.userId} = ${rent.hostId} then ${renter.name} else ${hostUser.name} end`;
 
-function rentalActivityWhere(userId: UUIDv7) {
+function rentalActivityWhere(userId: UserId) {
   return and(
     eq(transaction.userId, userId),
     inArray(transaction.type, RENTAL_ACTIVITY_TYPES)
@@ -56,7 +56,7 @@ const earnedAsHostSql = sql<number>`sum(case when ${rent.hostId} = ${transaction
 const paidAsRenterSql = sql<number>`sum(case when ${rent.hostId} <> ${transaction.userId} then ${transaction.amount} else 0 end)`;
 
 /** Rental pay + receive aggregates (`RENTAL_RETURN` amounts already negative). */
-export async function getRentalActivityStats(db: AppDb, userId: UUIDv7) {
+export async function getRentalActivityStats(db: AppDb, userId: UserId) {
   const [result] = await db
     .select({
       count: count(),
@@ -97,7 +97,7 @@ export function toRentalActivitySplit(row: Maybe<RentalActivitySideRow>) {
  */
 export async function getRentalActivityTimeline(
   db: AppDb,
-  userId: UUIDv7,
+  userId: UserId,
   granularity: TimelineGranularity
 ): Promise<MoneyTimelineRow[]> {
   const period = periodSqlFor(granularity);
@@ -117,7 +117,7 @@ export async function getRentalActivityTimeline(
 
 export async function getHostTransactionsPaginated(
   db: AppDb,
-  { userId, ...pagination }: PaginationParams
+  { userId, ...pagination }: PaginationParams<TransactionId>
 ) {
   const { cursorId, orderBy, take, orderByClause } = resolveSortedCursor(
     pagination,

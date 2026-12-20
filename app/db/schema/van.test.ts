@@ -1,6 +1,5 @@
 import { describe, expect, it } from "bun:test";
-// fallow-ignore-next-line -- assert drizzle allowlists match van catalogs
-import { vanState, vanType } from "~/features/vans/schema";
+import { vanState, vanType } from "~/db/van-catalog";
 import { van } from "./van";
 
 describe("van persistence column allowlists", () => {

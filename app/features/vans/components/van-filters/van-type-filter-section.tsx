@@ -3,7 +3,7 @@ import { css } from "styled-system/css/css";
 import { cx } from "styled-system/css/cx";
 import { grid } from "styled-system/patterns";
 import { VanType } from "~/db/enums";
-import { VAN_TYPE_VALUES } from "~/features/vans/schema";
+import { VAN_TYPE_VALUES } from "~/db/van-catalog";
 import type { Prettify } from "~/types";
 import type { FilterTone } from "./filter-option";
 import { FilterOption } from "./filter-option";

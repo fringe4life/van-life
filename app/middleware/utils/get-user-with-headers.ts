@@ -1,4 +1,4 @@
-import { parseUuidV7 } from "~/dal/parse-uuidv7.server";
+import { parseUserIdOrThrow } from "~/dal/guards/user-id";
 import { getAuth } from "~/lib/auth.server";
 import type { UserAndHeaders } from "~/middleware/types";
 import type { AuthenticatedUser } from "~/types/auth.server";
@@ -7,7 +7,7 @@ import { tryCatch } from "~/utils/errors/try-catch.server";
 
 const toAuthenticatedUser = (user: User): AuthenticatedUser => ({
   ...user,
-  id: parseUuidV7(user.id),
+  id: parseUserIdOrThrow(user.id),
 });
 
 const getUserWithHeaders = async (

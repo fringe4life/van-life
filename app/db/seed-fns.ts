@@ -3,7 +3,7 @@ import type { D1HttpDb } from "~/db/d1-http.server";
 import { VanState } from "~/db/enums";
 import { rent, review, transaction, van } from "~/db/schema/van";
 import type { Maybe } from "~/types";
-import type { UUIDv7 } from "~/types/ids.server";
+import type { VanId } from "~/types/ids";
 
 type SeedDb = AppDb | D1HttpDb;
 
@@ -74,7 +74,7 @@ function getCost(rentedAt: Date, rentedTo: Date, price: number) {
   return price * daysDifferent;
 }
 
-function getRandomId<T extends { id: UUIDv7 }>(ids: T[]): UUIDv7 {
+function getRandomId<Id extends string>(ids: { id: Id }[]): Id {
   if (ids.length === 0) {
     throw new Error("No ids to get");
   }
@@ -84,11 +84,11 @@ function getRandomId<T extends { id: UUIDv7 }>(ids: T[]): UUIDv7 {
 
 function findRentableVan(
   vans: VanModel[],
-  vanById: ReadonlyMap<UUIDv7, VanModel>,
-  excludedIds: ReadonlySet<UUIDv7>
-): UUIDv7 {
+  vanById: ReadonlyMap<VanId, VanModel>,
+  excludedIds: ReadonlySet<VanId>
+): VanId {
   const MaxAttempts = 100;
-  const isUnavailable = (id: UUIDv7) =>
+  const isUnavailable = (id: VanId) =>
     !isVanRentable(vanById.get(id)?.state) || excludedIds.has(id);
 
   let candidateId = getRandomId(vans);

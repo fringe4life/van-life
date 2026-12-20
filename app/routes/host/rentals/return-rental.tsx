@@ -19,6 +19,7 @@ import {
   forwardDataHeaders,
   PRIVATE_NO_STORE_HEADERS,
 } from "~/constants/cache-headers";
+import { parseRentId } from "~/dal/guards/rent-id";
 import type { HostRentedVan } from "~/features/host/services/rental.server";
 import { VanCard } from "~/features/vans/components/van-card";
 import { getCost } from "~/features/vans/utils/get-cost";
@@ -52,23 +53,16 @@ const fetchSharedDataMiddleware: Route.MiddlewareFunction = async (
    * @see https://github.com/remix-run/react-router/issues/14997 — open
    * @see https://github.com/fringe4life/van-life/issues/402 — tracking
    */
-  const [{ parseUuidV7 }, { loadReturnRentalContext }, { throwDomainHttp }] =
-    await Promise.all([
-      import("~/dal/parse-uuidv7.server"),
-      import("~/features/host/services/rental.server"),
-      import("~/utils/errors/domain-error.server"),
-    ]);
+  const { loadReturnRentalContext } = await import(
+    "~/features/host/services/rental.server"
+  );
 
   const user = context.get(authContext);
   const db = context.get(dbContext);
 
-  // Asserted because `throwDomainHttp` above a destructured binding is not seen
-  // as a `never` return for definite-assignment analysis; the catch always throws.
-  let rentId!: ReturnType<typeof parseUuidV7>;
-  try {
-    rentId = parseUuidV7(params.rentId, "Invalid rental id");
-  } catch (error) {
-    throwDomainHttp(error);
+  const rentId = parseRentId(params.rentId ?? "");
+  if (!rentId) {
+    notFound("Rented van not found");
   }
 
   const { rent, money } = await loadReturnRentalContext(db, rentId, user.id);
@@ -105,35 +99,19 @@ export const loader = ({ context }: Route.LoaderArgs) => {
 
 export const action = async ({ params, context }: Route.ActionArgs) => {
   // Workaround: same `.server` import reason as the middleware above (#402).
-  const [
-    { parseUuidV7 },
-    { completeReturnRental },
-    { domainErrorToServiceResult, isDomainError },
-    { toActionResultOrThrow },
-  ] = await Promise.all([
-    import("~/dal/parse-uuidv7.server"),
-    import("~/features/host/services/rental.server"),
-    import("~/utils/errors/domain-error.server"),
-    import("~/utils/errors/to-action-result.server"),
-  ]);
+  const [{ completeReturnRental }, { toActionResultOrThrow }] =
+    await Promise.all([
+      import("~/features/host/services/rental.server"),
+      import("~/utils/errors/to-action-result.server"),
+    ]);
 
   const user = context.get(authContext);
   const db = context.get(dbContext);
   const { rent, money } = context.get(sharedRentalDataContext);
 
-  let rentId: ReturnType<typeof parseUuidV7>;
-  try {
-    rentId = parseUuidV7(params.rentId, "Invalid rental id");
-  } catch (error) {
-    if (isDomainError(error)) {
-      const actionFailure = toActionResultOrThrow(
-        domainErrorToServiceResult(error)
-      );
-      if (actionFailure) {
-        return actionFailure;
-      }
-    }
-    throw error;
+  const rentId = parseRentId(params.rentId ?? "");
+  if (!rentId) {
+    notFound("Rented van not found");
   }
 
   const result = await completeReturnRental(db, {

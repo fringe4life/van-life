@@ -1,6 +1,6 @@
 import { describe, expect, it } from "bun:test";
 import { render } from "@testing-library/react";
-import type { UUIDv7 } from "~/types/ids.server";
+import { testReviewId } from "~/test/branded-ids";
 import { Review } from "./review";
 
 describe("Review rating rail", () => {
@@ -8,7 +8,7 @@ describe("Review rating rail", () => {
     const { container } = render(
       <Review
         date={new Date("2024-01-01T00:00:00.000Z")}
-        id={"01900000-0000-7000-8000-000000000020" as UUIDv7}
+        id={testReviewId("01900000-0000-7000-8000-000000000020")}
         name="Alice"
         rating={2}
         text="Smooth trip."

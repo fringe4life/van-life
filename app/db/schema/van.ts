@@ -7,8 +7,14 @@ import {
   text,
 } from "drizzle-orm/sqlite-core";
 import { uuidv7Column, uuidv7PrimaryKey } from "~/db/columns";
-// fallow-ignore-next-line -- drizzle allowlists follow vanType/vanState catalogs
-import { vanState, vanType } from "~/features/vans/schema";
+import { vanState, vanType } from "~/db/van-catalog";
+import {
+  createRentId,
+  createReviewId,
+  createTransactionId,
+  createVanId,
+} from "~/lib/id.server";
+import type { RentId, UserId, VanId, VanSlug } from "~/types/ids";
 import { user } from "./auth";
 
 function sqliteTextEnum<T extends string>(
@@ -25,15 +31,15 @@ export const van = sqliteTable(
       .notNull(),
     description: text("description").notNull(),
     discount: integer("discount").default(0),
-    hostId: uuidv7Column("hostId")
+    hostId: uuidv7Column<UserId>("hostId")
       .notNull()
       .references(() => user.id),
-    id: uuidv7PrimaryKey(),
+    id: uuidv7PrimaryKey("id", createVanId),
     imageUrl: text("imageUrl").notNull(),
     isRented: integer("isRented", { mode: "boolean" }).default(false).notNull(),
     name: text("name").notNull().unique(),
     price: integer("price").notNull(),
-    slug: text("slug").notNull().unique(),
+    slug: text("slug").notNull().unique().$type<VanSlug>(),
     state: text("state", {
       enum: sqliteTextEnum(vanState.values),
     }).default("AVAILABLE"),
@@ -48,18 +54,18 @@ export const van = sqliteTable(
 export const rent = sqliteTable(
   "rent",
   {
-    hostId: uuidv7Column("hostId")
+    hostId: uuidv7Column<UserId>("hostId")
       .notNull()
       .references(() => user.id),
-    id: uuidv7PrimaryKey(),
+    id: uuidv7PrimaryKey("id", createRentId),
     rentedAt: integer("rentedAt", { mode: "timestamp_ms" })
       .default(sql`(cast(unixepoch('subsecond') * 1000 as integer))`)
       .notNull(),
     rentedTo: integer("rentedTo", { mode: "timestamp_ms" }),
-    renterId: uuidv7Column("renterId")
+    renterId: uuidv7Column<UserId>("renterId")
       .notNull()
       .references(() => user.id),
-    vanId: uuidv7Column("vanId")
+    vanId: uuidv7Column<VanId>("vanId")
       .notNull()
       .references(() => van.id),
   },
@@ -80,9 +86,9 @@ export const review = sqliteTable(
     createdAt: integer("createdAt", { mode: "timestamp_ms" })
       .default(sql`(cast(unixepoch('subsecond') * 1000 as integer))`)
       .notNull(),
-    id: uuidv7PrimaryKey(),
+    id: uuidv7PrimaryKey("id", createReviewId),
     rating: integer("rating").notNull(),
-    rentId: uuidv7Column("rentId")
+    rentId: uuidv7Column<RentId>("rentId")
       .notNull()
       .references(() => rent.id),
     text: text("text").notNull(),
@@ -90,7 +96,7 @@ export const review = sqliteTable(
       .default(sql`(cast(unixepoch('subsecond') * 1000 as integer))`)
       .$onUpdate(() => /* @__PURE__ */ new Date())
       .notNull(),
-    userId: uuidv7Column("userId")
+    userId: uuidv7Column<UserId>("userId")
       .notNull()
       .references(() => user.id),
   },
@@ -108,12 +114,12 @@ export const transaction = sqliteTable(
       .default(sql`(cast(unixepoch('subsecond') * 1000 as integer))`)
       .notNull(),
     description: text("description"),
-    id: uuidv7PrimaryKey(),
-    rentId: uuidv7Column("rentId").references(() => rent.id),
+    id: uuidv7PrimaryKey("id", createTransactionId),
+    rentId: uuidv7Column<RentId>("rentId").references(() => rent.id),
     type: text("type", {
       enum: ["DEPOSIT", "WITHDRAW", "RENTAL_PAYMENT", "RENTAL_RETURN"],
     }).notNull(),
-    userId: uuidv7Column("userId")
+    userId: uuidv7Column<UserId>("userId")
       .notNull()
       .references(() => user.id),
   },

@@ -1,4 +1,4 @@
-import type { SortOption } from "~/pagination/types";
+import type { QueryOrder, SortOption } from "~/pagination/types";
 
 /**
  * Generic sorting configuration for Drizzle orderBy clauses.
@@ -9,7 +9,7 @@ export interface SortConfig {
   valueField: string;
 }
 
-export type OrderByClause = Record<string, "asc" | "desc">;
+export type OrderByClause = Record<string, QueryOrder>;
 
 /**
  * Creates an orderBy clause based on sort option.

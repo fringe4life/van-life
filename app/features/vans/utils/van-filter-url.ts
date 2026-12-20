@@ -1,5 +1,5 @@
 import type { VanType } from "~/db/enums";
-import { vanType } from "~/features/vans/schema";
+import { vanType } from "~/db/van-catalog";
 import type { List, Maybe } from "~/types";
 
 export interface VanFilterUrlState {

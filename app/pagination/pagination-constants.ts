@@ -1,7 +1,8 @@
 import type { Direction, PaginationMetadata } from "~/pagination/types";
 
 export const DEFAULT_LIMIT = 10;
-export const DEFAULT_CURSOR = "";
+/** Absent cursor (nuqs `null`). */
+export const DEFAULT_CURSOR: null = null;
 export const DEFAULT_DIRECTION = "forward";
 export const DEFAULT_SORT = "newest";
 

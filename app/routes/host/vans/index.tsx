@@ -8,6 +8,7 @@ import {
   forwardDataHeaders,
   PRIVATE_NO_STORE_HEADERS,
 } from "~/constants/cache-headers";
+import { parseVanSlug } from "~/dal/guards/van-slug";
 import { VanDetailCard } from "~/features/vans/components/host-detail";
 import { getHostVanDetailNavItems } from "~/features/vans/components/host-detail/get-host-van-detail-nav-items";
 import { authContext } from "~/middleware/contexts/auth";
@@ -39,9 +40,13 @@ export const loader = async ({ params, context }: Route.LoaderArgs) => {
 
   const user = context.get(authContext);
   const db = context.get(dbContext);
+  const vanSlug = parseVanSlug(params.vanSlug ?? "");
+  if (!vanSlug) {
+    notFound("Van not found");
+  }
 
   const { data: van } = await tryCatch(() =>
-    getHostVanBySlug(db, user.id, params.vanSlug)
+    getHostVanBySlug(db, user.id, vanSlug)
   );
 
   if (!van) {

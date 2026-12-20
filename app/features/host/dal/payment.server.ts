@@ -1,11 +1,11 @@
 import type { AppDb } from "~/db/client.server";
 import type { TransactionType } from "~/db/enums";
 import { transaction } from "~/db/schema/van";
-import type { UUIDv7 } from "~/types/ids.server";
+import type { UserId } from "~/types/ids";
 
 export async function addMoney(
   db: AppDb,
-  userId: UUIDv7,
+  userId: UserId,
   amount: number,
   transactionType: TransactionType
 ) {

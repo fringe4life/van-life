@@ -32,7 +32,6 @@ import type {
 } from "~/features/vans/types";
 import { isPendingVan, VAN_FORM_FIELDS } from "~/features/vans/types";
 import { pendingVanFromFormData } from "~/features/vans/utils/pending-van-from-form-data";
-import { toVanCardModel } from "~/features/vans/utils/to-van-card-model";
 import { toVanFormValues } from "~/features/vans/utils/to-van-form-values";
 import { authContext } from "~/middleware/contexts/auth";
 import { dbContext } from "~/middleware/contexts/db";
@@ -165,7 +164,6 @@ export function shouldRevalidate({
 
 const createHostVanCardProps =
   (search: string) => (item: HostVanListItem, index: number) => {
-    const van = toVanCardModel(item);
     const pending = isPendingVan(item);
 
     return {
@@ -186,11 +184,11 @@ const createHostVanCardProps =
       link: pending
         ? "#"
         : withSearch(
-            href("/host/vans/:vanSlug", { vanSlug: van.slug }),
+            href("/host/vans/:vanSlug", { vanSlug: item.slug }),
             search
           ),
       linkCoversCard: !pending,
-      van,
+      van: item,
     };
   };
 

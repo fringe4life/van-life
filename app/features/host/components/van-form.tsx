@@ -13,7 +13,7 @@ import { StatusButton } from "~/components/status-button";
 import { Card, CardContent, CardHeader } from "~/components/ui/card";
 import { Input } from "~/components/ui/input";
 import { Textarea } from "~/components/ui/textarea";
-import { VAN_TYPE_VALUES } from "~/features/vans/schema";
+import { VAN_TYPE_VALUES } from "~/db/van-catalog";
 import type { VanFormFieldErrors, VanFormValues } from "~/features/vans/types";
 import type { Ok, Prettify } from "~/types";
 

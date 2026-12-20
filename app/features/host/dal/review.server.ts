@@ -8,7 +8,7 @@ import { COMMON_SORT_CONFIGS } from "~/lib/generic-sorting.server";
 import type { PaginationParams } from "~/pagination/types";
 import { createKeysetCursorPredicate } from "~/pagination/utils/create-keyset-cursor.server";
 import { resolveSortedCursor } from "~/pagination/utils/resolve-sorted-cursor.server";
-import type { UUIDv7 } from "~/types/ids.server";
+import type { ReviewId, UserId } from "~/types/ids";
 
 export interface HostReviewRatingCount {
   count: number;
@@ -22,13 +22,13 @@ function mapReviewOrderBy(orderByClause: OrderByClause) {
   });
 }
 
-function hostReviewsWhere(userId: UUIDv7) {
+function hostReviewsWhere(userId: UserId) {
   return eq(rent.hostId, userId);
 }
 
 export async function getHostReviewsPaginated(
   db: AppDb,
-  { userId, ...pagination }: PaginationParams
+  { userId, ...pagination }: PaginationParams<ReviewId>
 ) {
   const { cursorId, orderBy, take, orderByClause } = resolveSortedCursor(
     pagination,
@@ -98,7 +98,7 @@ export async function getHostReviewsPaginated(
  */
 export async function getHostReviewRatingCounts(
   db: AppDb,
-  userId: UUIDv7
+  userId: UserId
 ): Promise<HostReviewRatingCount[]> {
   return await db
     .select({

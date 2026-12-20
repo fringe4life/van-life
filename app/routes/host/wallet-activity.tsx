@@ -41,20 +41,19 @@ export const loader = async ({ request, context }: Route.LoaderArgs) => {
    * @see https://github.com/remix-run/react-router/issues/14997 — open
    * @see https://github.com/fringe4life/van-life/issues/402 — tracking
    */
-  const [
-    { loadHostSearchParams, parsePaginationCursor },
-    { loadTransfersPage },
-  ] = await Promise.all([
-    import("~/pagination/loaders.server"),
-    import("~/features/host/services/transfers.server"),
-  ]);
+  const [{ loadHostTransactionSearchParams }, { loadTransfersPage }] =
+    await Promise.all([
+      import("~/pagination/loaders.server"),
+      import("~/features/host/services/transfers.server"),
+    ]);
 
   const user = context.get(authContext);
   const db = context.get(dbContext);
 
-  const { cursor, limit, direction, sort } = loadHostSearchParams(request);
+  const { cursor, limit, direction, sort } =
+    loadHostTransactionSearchParams(request);
   const page = await loadTransfersPage(db, user.id, {
-    cursor: parsePaginationCursor(cursor),
+    cursor: cursor ?? undefined,
     direction,
     limit,
     sort,

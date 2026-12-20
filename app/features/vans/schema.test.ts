@@ -1,7 +1,8 @@
 import { describe, expect, it } from "bun:test";
 import { VanState, VanType } from "~/db/enums";
+import { vanState, vanType } from "~/db/van-catalog";
 import { validateSchema } from "~/utils/errors/parse-schema";
-import { addVanSchema, vanState, vanType } from "./schema";
+import { addVanSchema } from "./schema";
 
 const validAddVanForm = {
   description: "A rugged camper",
