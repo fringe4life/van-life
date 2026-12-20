@@ -15,11 +15,7 @@
     }
   },
   "hooks": {
-    "afterFileEdit": [
-      {
-        "command": "bun fix"
-      }
-    ],
+    "afterFileEdit": [],
     "postToolUse": [],
     "beforeShellExecution": [
       {
@@ -29,6 +25,10 @@
       }
     ],
     "stop": [
+      {
+        "command": "bun fix",
+        "timeout": 120
+      },
       {
         "command": "node .cursor/hooks/react-doctor.mjs",
         "timeout": 120

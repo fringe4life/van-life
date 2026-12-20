@@ -3,10 +3,28 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawnSync } from "node:child_process";
 
+/**
+ * Workaround: Cursor commit/push gate via beforeShellExecution.
+ *
+ * `fallow agent install` skips Cursor hooks (`unsupported_harness`): Claude/Codex
+ * use PreToolUse + fallow-gate.sh; Cursor’s permission JSON contract differs.
+ * This script mirrors the official gate: `fallow audit --format json --quiet
+ * --explain --gate-marker agent`, deny only on verdict `fail`, fail-open on
+ * exit 2 / missing binary / unreadable error envelopes.
+ *
+ * @remarks
+ * Still required on `fallow@3.57.0`. Drop when fallow ships a Cursor
+ * beforeShellExecution installer; re-verify before deleting.
+ *
+ * @see https://fallow.tools/docs/cli/agent/ — hooks step: skipped for Cursor
+ * @see https://github.com/fringe4life/van-life/issues/680 — tracking
+ */
+
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = join(__dirname, "../..");
 const SPAWN_MAX_BUFFER_BYTES = 16 * 1024 * 1024;
 const MAX_AGENT_MESSAGE_CHARS = 16_384;
+// Same argv as crates/cli fallow-gate.sh (agent target).
 const AUDIT_ARGS = [
   "audit",
   "--format",
