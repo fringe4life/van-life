@@ -1,5 +1,14 @@
 # GitHub Actions workflows
 
+## Workflows in this folder
+
+| Workflow     | Job           | Notes                                           |
+| ------------ | ------------- | ----------------------------------------------- |
+| `ci.yml`     | Quality, …    | install, audit, check, typecheck, test, build   |
+| `readme.yml` | README checks | `bun run readme:check` only — no install (#675) |
+| `codeql.yml` | CodeQL        | security analysis                               |
+| `zizmor.yml` | zizmor        | workflow audit                                  |
+
 ## Workflow lockfile (required)
 
 This repo uses [workflow dependency lockfiles](https://docs.github.com/en/actions/concepts/security/workflow-dependency-lockfiles).

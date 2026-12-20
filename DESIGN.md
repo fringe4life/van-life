@@ -6,7 +6,8 @@ state. Surfaces layer; cards read; accents mark.
 **Decisions only.** Panda's API — `css`, `cva`, `sva`, `cx`, patterns, conditions,
 token paths, responsive objects, `keyframes()` — comes from the Panda MCP
 (`@pandacss/mcp`). Token values and role names live in `theme/`. Variant lists
-and a11y contracts live in the owning module. Long evidence lives in `docs/`.
+and a11y contracts live in the owning module. Durable stack choices live in
+[`docs/adr/`](./docs/adr).
 
 ## Sources
 
@@ -14,11 +15,11 @@ and a11y contracts live in the owning module. Long evidence lives in `docs/`.
 | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Panda API                                                                      | Panda MCP                                                                                                                                                                                                                                                                                                                                                                                |
 | Primitives, semantics, conditions, keyframes, view-transition bags, global CSS | `theme/` (wired by `panda.config.ts`)                                                                                                                                                                                                                                                                                                                                                    |
-| Light/dark preference cookie and `data-theme`                                  | `app/theme/` — not the design vocabulary                                                                                                                                                                                                                                                                                                                                                 |
+| Light/dark preference cookie and `data-theme`                                  | `app/theme/` — decision: [`docs/adr/0002-theme-cookie-and-light-dark.md`](./docs/adr/0002-theme-cookie-and-light-dark.md)                                                                                                                                                                                                                                                                |
 | Layout helpers, skeleton                                                       | `app/styles.ts`                                                                                                                                                                                                                                                                                                                                                                          |
 | Shared primitives                                                              | `app/components/ui`                                                                                                                                                                                                                                                                                                                                                                      |
-| Glyphs                                                                         | `app/components/icons` → [`docs/icon-packs.md`](./docs/icon-packs.md)                                                                                                                                                                                                                                                                                                                    |
-| Type evidence (stacks, weights, money)                                         | [`docs/typography.md`](./docs/typography.md)                                                                                                                                                                                                                                                                                                                                             |
+| Glyphs                                                                         | `app/components/icons` → [`docs/adr/0001-custom-icons-over-packs.md`](./docs/adr/0001-custom-icons-over-packs.md)                                                                                                                                                                                                                                                                        |
+| Type (stacks, weights, money)                                                  | [`docs/adr/0003-system-font-stacks.md`](./docs/adr/0003-system-font-stacks.md); lab: [`docs/lab/type-lab.html`](./docs/lab/type-lab.html)                                                                                                                                                                                                                                                |
 | Hand CSS outside Panda's object model                                          | `app/app.css` — not a second token file                                                                                                                                                                                                                                                                                                                                                  |
 | Generated helpers                                                              | `styled-system/*` — import, never edit. CSS helpers: leaf paths (`styled-system/css/css`, `…/cx`, …), not the `css/index` barrel — barrel `export *` of `cva`/`sva` trips `panda_call_unextractable` under `@pandacss/vite` `transform: true` ([#496](https://github.com/fringe4life/van-life/issues/496), [dollar-holler#283](https://github.com/fringe4life/dollar-holler/issues/283)) |
 
@@ -44,7 +45,7 @@ or a CSS function.
 ## Type
 
 Faces and weights are defined in `theme/tokens.ts`; the short roles below are
-the only ones. Evidence and per-face rounding: [`docs/typography.md`](./docs/typography.md).
+the only ones. Decision: [`docs/adr/0003-system-font-stacks.md`](./docs/adr/0003-system-font-stacks.md).
 
 | Role                                          | Treatment                                                         |
 | --------------------------------------------- | ----------------------------------------------------------------- |
@@ -127,4 +128,4 @@ Done when every item below holds:
    `bun run typecheck`, `bun run build`.
 
 When a paragraph here starts explaining how Panda works rather than what we
-chose, move it to the MCP's answer or to `docs/`.
+chose, move it to the MCP's answer or to an ADR under `docs/adr/`.

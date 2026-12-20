@@ -107,9 +107,8 @@ export const tokens = defineTokens({
      *
      * Verbatim is the point. Each stack is the output of that project's
      * per-OS coverage maths, and inserting a name or appending a safety generic
-     * re-opens the question the stack was assembled to close. Where the pair
-     * lands on macOS, Windows, Linux and Android, and the weights each face
-     * actually ships, is tabulated in `docs/typography.md`.
+     * re-opens the question the stack was assembled to close. Decision:
+     * `docs/adr/0003-system-font-stacks.md`; visual check: `docs/lab/type-lab.html`.
      *
      * @see https://github.com/system-fonts/modern-font-stacks#geometric-humanist
      * @see https://github.com/system-fonts/modern-font-stacks#monospace-code

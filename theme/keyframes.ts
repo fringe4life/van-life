@@ -167,7 +167,7 @@ export const keyframes = defineKeyframes({
   },
   /*
    * Icon motion. One keyframe per mechanic: a glyph composes several of these
-   * so each part can carry its own easing (see docs/icon-packs.md).
+   * so each part can carry its own easing (see docs/adr/0001-custom-icons-over-packs.md).
    */
   "icon-spin": {
     from: { rotate: "0deg" },
