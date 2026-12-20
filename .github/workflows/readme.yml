@@ -1,0 +1,40 @@
+# `README checks`: README.md stays a front door with a hard line cap (#675).
+#
+# The gate is `scripts/docs/check-readme.mjs`: line caps and relative links in
+# README.md / CONTRIBUTING.md. Locally: `bun scripts/docs/check-readme.mjs`, wired into
+# lint-staged when either file changes.
+#
+# No `paths` filter: a path-skipped run reports nothing, so a required check
+# would block instead of pass. The job installs no dependencies.
+#
+# Readable tags + actions.lock pin commits. See README.md in this folder.
+name: README checks
+
+on:
+  pull_request:
+    types: [ opened, synchronize, reopened, ready_for_review ]
+    branches: [ master ]
+  push:
+    branches: [ master ]
+
+permissions: {}
+
+concurrency:
+  group: readme-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04-firewall
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: oven-sh/setup-bun@v2.2.0
+
+      - name: README shape and links
+        run: bun scripts/docs/check-readme.mjs

@@ -79,8 +79,8 @@ export const globalCss = defineGlobalStyles({
      * resolve to the nearest real cut instead of a smeared fake one, so a
      * heading reads the same weight on Corbel as on Montserrat. `medium` is the
      * heaviest accent the stack all honours — no call site asks for 600. The cost is
-     * stated in `docs/typography.md`: on URW Gothic a 400 request has nowhere
-     * to go but 300, and on Avenir 600 and 700 both land on 800.
+     * stated in `docs/adr/0003-system-font-stacks.md`: on URW Gothic a 400
+     * request has nowhere to go but 300, and on Avenir 600 and 700 both land on 800.
      */
     fontSynthesis: "none",
     scrollbarGutter: "stable",

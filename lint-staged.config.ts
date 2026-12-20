@@ -31,6 +31,9 @@ const runFallowDeadCode = (files: readonly string[]): void => {
   }
 };
 
+/** Front doors stay front doors: line caps and links (#675). */
+const readmeChecks = () => ["bun scripts/docs/check-readme.mjs"];
+
 export default {
   // `dedupe` rewrites bun.lock when ranges already allow collapsing versions.
   // lint-staged only re-stages files that were already in the index, so when
@@ -43,6 +46,8 @@ export default {
     runCommand("bun", ["run", "audit"]);
     return [];
   },
+  // One brace glob so staging both files still runs the gate once.
+  "{README.md,CONTRIBUTING.md}": readmeChecks,
   "*.{js,jsx,ts,tsx,json,jsonc,css,scss,md,mdx}": () => "bun fix",
   "**/*.{js,jsx,ts,tsx}": () =>
     "bunx react-doctor --staged --blocking warning --no-score -y",
