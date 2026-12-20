@@ -7,6 +7,7 @@ import {
   unique,
 } from "drizzle-orm/sqlite-core";
 import { uuidv7Column } from "~/db/columns";
+import type { UserId, UUIDv7 } from "~/types/ids";
 
 export const user = sqliteTable("user", {
   createdAt: integer("created_at", { mode: "timestamp_ms" })
@@ -16,7 +17,7 @@ export const user = sqliteTable("user", {
   emailVerified: integer("email_verified", { mode: "boolean" })
     .default(false)
     .notNull(),
-  id: uuidv7Column("id").primaryKey(),
+  id: uuidv7Column<UserId>("id").primaryKey(),
   image: text("image"),
   name: text("name").notNull(),
   updatedAt: integer("updated_at", { mode: "timestamp_ms" })
@@ -32,14 +33,14 @@ export const session = sqliteTable(
       .default(sql`(cast(unixepoch('subsecond') * 1000 as integer))`)
       .notNull(),
     expiresAt: integer("expires_at", { mode: "timestamp_ms" }).notNull(),
-    id: uuidv7Column("id").primaryKey(),
+    id: uuidv7Column<UUIDv7>("id").primaryKey(),
     ipAddress: text("ip_address"),
     token: text("token").notNull().unique(),
     updatedAt: integer("updated_at", { mode: "timestamp_ms" })
       .$onUpdate(() => /* @__PURE__ */ new Date())
       .notNull(),
     userAgent: text("user_agent"),
-    userId: uuidv7Column("user_id")
+    userId: uuidv7Column<UserId>("user_id")
       .notNull()
       .references(() => user.id, { onDelete: "cascade" }),
   },
@@ -58,7 +59,7 @@ export const account = sqliteTable(
     createdAt: integer("created_at", { mode: "timestamp_ms" })
       .default(sql`(cast(unixepoch('subsecond') * 1000 as integer))`)
       .notNull(),
-    id: uuidv7Column("id").primaryKey(),
+    id: uuidv7Column<UUIDv7>("id").primaryKey(),
     idToken: text("id_token"),
     password: text("password"),
     providerId: text("provider_id").notNull(),
@@ -70,7 +71,7 @@ export const account = sqliteTable(
     updatedAt: integer("updated_at", { mode: "timestamp_ms" })
       .$onUpdate(() => /* @__PURE__ */ new Date())
       .notNull(),
-    userId: uuidv7Column("user_id")
+    userId: uuidv7Column<UserId>("user_id")
       .notNull()
       .references(() => user.id, { onDelete: "cascade" }),
   },
@@ -90,7 +91,7 @@ export const verification = sqliteTable(
       .default(sql`(cast(unixepoch('subsecond') * 1000 as integer))`)
       .notNull(),
     expiresAt: integer("expires_at", { mode: "timestamp_ms" }).notNull(),
-    id: uuidv7Column("id").primaryKey(),
+    id: uuidv7Column<UUIDv7>("id").primaryKey(),
     identifier: text("identifier").notNull(),
     updatedAt: integer("updated_at", { mode: "timestamp_ms" })
       .default(sql`(cast(unixepoch('subsecond') * 1000 as integer))`)

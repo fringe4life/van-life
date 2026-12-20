@@ -14,12 +14,12 @@ import { NO_PAGINATION, PAGINATION_METADATA } from "../pagination-constants";
  * @param direction - The pagination direction ('forward' or 'backward')
  * @returns Object with items, hasNextPage, and hasPreviousPage
  */
-export function toPagination<T extends Id>({
+export function toPagination<T extends Id, IdBrand extends string = string>({
   items,
   limit,
   cursor,
   direction = "forward",
-}: ToPaginationParams<T>): InitialPaginationProps<T> {
+}: ToPaginationParams<T, IdBrand>): InitialPaginationProps<T> {
   // If items is null, return as-is with no pagination
   if (!items) {
     return NO_PAGINATION;

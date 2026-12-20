@@ -18,7 +18,7 @@ import { IconShell } from "./icon";
  *
  * Direction is a literal class per value, never a computed inline transform:
  * Panda extracts styles statically, so a transform built from a prop would emit
- * a class with no rule behind it (see `docs/icon-packs.md`).
+ * a class with no rule behind it (see `docs/adr/0001-custom-icons-over-packs.md`).
  *
  * Two tip positions, both centred in their own optical box: the plain chevron
  * sits on the grid centre, the shafted one shifts down so that the shaft's
@@ -301,5 +301,4 @@ const ChevronIcon = ({
   );
 };
 
-export type { ChevronDirection, ChevronIconProps, ChevronMorph };
 export { BARB_LENGTH, ChevronIcon };

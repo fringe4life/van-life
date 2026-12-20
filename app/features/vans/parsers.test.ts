@@ -5,7 +5,7 @@ import { vansParsers } from "./parsers";
 describe("nuqs van parsers", () => {
   it("composes pagination slices", () => {
     expect(vansParsers.limit.parse("20")).toBe(20);
-    expect(vansParsers.cursor.parse("abc123")).toBe("abc123");
+    expect(vansParsers.cursor.parse("abc123")).toBeNull();
     expect(vansParsers.search.parse("camper")).toBe("camper");
   });
 

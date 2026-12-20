@@ -1,12 +1,12 @@
 import { describe, expect, it } from "bun:test";
-import type { UUIDv7 } from "~/types/ids.server";
+import { testVanId } from "~/test/branded-ids";
 import { NO_PAGINATION, PAGINATION_METADATA } from "../pagination-constants";
 import { toPagination } from "./to-pagination.server";
 
 const a = { id: "a" };
 const b = { id: "b" };
 const c = { id: "c" };
-const cursor = "01900000-0000-7000-8000-000000000001" as UUIDv7;
+const cursor = testVanId("01900000-0000-7000-8000-000000000001");
 
 describe("toPagination", () => {
   it("returns NO_PAGINATION when items is null", () => {

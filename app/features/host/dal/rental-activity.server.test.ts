@@ -5,20 +5,26 @@ import type { AppDb } from "~/db/client.server";
 import { TransactionType, VanType } from "~/db/enums";
 import { user } from "~/db/schema/auth";
 import { rent, transaction, van } from "~/db/schema/van";
-import type { UUIDv7 } from "~/types/ids.server";
+import {
+  testRentId,
+  testTransactionId,
+  testUserId,
+  testVanId,
+  testVanSlug,
+} from "~/test/branded-ids";
 import { getHostTransactionsPaginated } from "./rental-activity.server";
 
-const HOST_ID = "01900000-0000-7000-8000-000000000001" as UUIDv7;
-const RENTER_ID = "01900000-0000-7000-8000-000000000002" as UUIDv7;
-const VAN_ID = "01900000-0000-7000-8000-000000000010" as UUIDv7;
-const RENT_ID = "01900000-0000-7000-8000-000000000020" as UUIDv7;
+const HOST_ID = testUserId("01900000-0000-7000-8000-000000000001");
+const RENTER_ID = testUserId("01900000-0000-7000-8000-000000000002");
+const VAN_ID = testVanId("01900000-0000-7000-8000-000000000010");
+const RENT_ID = testRentId("01900000-0000-7000-8000-000000000020");
 
 const TXN = {
-  id1: "01900000-0000-7000-8000-000000000031" as UUIDv7,
-  id2: "01900000-0000-7000-8000-000000000032" as UUIDv7,
-  id3: "01900000-0000-7000-8000-000000000033" as UUIDv7,
-  id4: "01900000-0000-7000-8000-000000000034" as UUIDv7,
-  id5: "01900000-0000-7000-8000-000000000035" as UUIDv7,
+  id1: testTransactionId("01900000-0000-7000-8000-000000000031"),
+  id2: testTransactionId("01900000-0000-7000-8000-000000000032"),
+  id3: testTransactionId("01900000-0000-7000-8000-000000000033"),
+  id4: testTransactionId("01900000-0000-7000-8000-000000000034"),
+  id5: testTransactionId("01900000-0000-7000-8000-000000000035"),
 } as const;
 
 function createTestDb() {
@@ -99,7 +105,7 @@ async function seedRentalActivity(db: AppDb) {
     isRented: false,
     name: "Test Van",
     price: 80,
-    slug: "test-van",
+    slug: testVanSlug("test-van"),
     type: VanType.SIMPLE,
   });
 

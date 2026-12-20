@@ -5,17 +5,17 @@ import type {
   PendingVan,
   VanWithChrome,
 } from "~/features/vans/types";
-import type { UUIDv7 } from "~/types/ids.server";
+import { testUserId, testVanId, testVanSlug } from "~/test/branded-ids";
 import { useDisplayHostVans } from "./use-display-host-vans";
 
-const HOST_ID = "01900000-0000-7000-8000-000000000001" as UUIDv7;
+const HOST_ID = testUserId("01900000-0000-7000-8000-000000000001");
 
 const IDS = {
-  created: "01900000-0000-7000-8000-000000000010" as UUIDv7,
-  other: "01900000-0000-7000-8000-000000000020" as UUIDv7,
-  v1: "01900000-0000-7000-8000-000000000030" as UUIDv7,
-  v2: "01900000-0000-7000-8000-000000000040" as UUIDv7,
-  v3: "01900000-0000-7000-8000-000000000050" as UUIDv7,
+  created: testVanId("01900000-0000-7000-8000-000000000010"),
+  other: testVanId("01900000-0000-7000-8000-000000000020"),
+  v1: testVanId("01900000-0000-7000-8000-000000000030"),
+  v2: testVanId("01900000-0000-7000-8000-000000000040"),
+  v3: testVanId("01900000-0000-7000-8000-000000000050"),
 } as const;
 
 function makeVan(
@@ -53,13 +53,17 @@ function makePending(
   };
 }
 
-const created = makeVan({ id: IDS.created, slug: "desert-dream" });
-const other = makeVan({ id: IDS.other, name: "Other", slug: "other-van" });
+const created = makeVan({ id: IDS.created, slug: testVanSlug("desert-dream") });
+const other = makeVan({
+  id: IDS.other,
+  name: "Other",
+  slug: testVanSlug("other-van"),
+});
 
 describe("useDisplayHostVans", () => {
   it("returns optimistic items when fetcher has not created a van yet", () => {
     const optimisticItems: HostVanListItem[] = [
-      makePending({ clientKey: "ck_1", slug: "desert-dream" }),
+      makePending({ clientKey: "ck_1", slug: testVanSlug("desert-dream") }),
       other,
     ];
 
@@ -94,7 +98,7 @@ describe("useDisplayHostVans", () => {
   it("swaps pending matched by clientKey for the created van", () => {
     const pending = makePending({
       clientKey: "ck_match",
-      slug: "temp-slug",
+      slug: testVanSlug("temp-slug"),
     });
 
     const result = useDisplayHostVans({
@@ -114,7 +118,7 @@ describe("useDisplayHostVans", () => {
   it("swaps pending matched by slug when clientKey differs", () => {
     const pending = makePending({
       clientKey: "ck_other",
-      slug: "desert-dream",
+      slug: testVanSlug("desert-dream"),
     });
 
     const result = useDisplayHostVans({
@@ -149,7 +153,7 @@ describe("useDisplayHostVans", () => {
   it("strips unmatched pending vans once a create succeeds", () => {
     const strayPending = makePending({
       clientKey: "ck_stray",
-      slug: "unrelated",
+      slug: testVanSlug("unrelated"),
     });
 
     const result = useDisplayHostVans({
@@ -168,9 +172,9 @@ describe("useDisplayHostVans", () => {
 
   it("respects limit when prepending created van", () => {
     const vans = [
-      makeVan({ id: IDS.v1, slug: "a" }),
-      makeVan({ id: IDS.v2, slug: "b" }),
-      makeVan({ id: IDS.v3, slug: "c" }),
+      makeVan({ id: IDS.v1, slug: testVanSlug("a") }),
+      makeVan({ id: IDS.v2, slug: testVanSlug("b") }),
+      makeVan({ id: IDS.v3, slug: testVanSlug("c") }),
     ];
 
     const result = useDisplayHostVans({
@@ -187,8 +191,8 @@ describe("useDisplayHostVans", () => {
   it("respects limit when created already present", () => {
     const vans = [
       created,
-      makeVan({ id: IDS.v1, slug: "a" }),
-      makeVan({ id: IDS.v2, slug: "b" }),
+      makeVan({ id: IDS.v1, slug: testVanSlug("a") }),
+      makeVan({ id: IDS.v2, slug: testVanSlug("b") }),
     ];
 
     const result = useDisplayHostVans({

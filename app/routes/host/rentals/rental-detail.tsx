@@ -15,6 +15,7 @@ import {
   forwardDataHeaders,
   PRIVATE_NO_STORE_HEADERS,
 } from "~/constants/cache-headers";
+import { parseVanSlug } from "~/dal/guards/van-slug";
 import { VanCard } from "~/features/vans/components/van-card";
 import { authContext } from "~/middleware/contexts/auth";
 import { dbContext } from "~/middleware/contexts/db";
@@ -47,7 +48,11 @@ export const loader = async ({ params, context }: Route.LoaderArgs) => {
   );
 
   const db = context.get(dbContext);
-  const result = await loadVanBySlug(db, params.vanSlug);
+  const vanSlug = parseVanSlug(params.vanSlug ?? "");
+  if (!vanSlug) {
+    notFound("Van not found");
+  }
+  const result = await loadVanBySlug(db, vanSlug);
 
   if (result.error) {
     serverError("Failed to load rental details. Please try again later.");

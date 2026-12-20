@@ -17,9 +17,9 @@ import { toWalletTransactionListItem } from "~/features/host/utils/to-transactio
 import { COMMON_SORT_CONFIGS } from "~/lib/generic-sorting.server";
 import type { PaginationParams } from "~/pagination/types";
 import { resolveSortedCursor } from "~/pagination/utils/resolve-sorted-cursor.server";
-import type { UUIDv7 } from "~/types/ids.server";
+import type { TransactionId, UserId } from "~/types/ids";
 
-function walletMovementWhere(userId: UUIDv7) {
+function walletMovementWhere(userId: UserId) {
   return and(
     eq(transaction.userId, userId),
     inArray(transaction.type, WALLET_MOVEMENT_TYPES)
@@ -35,7 +35,7 @@ function walletMovementWhere(userId: UUIDv7) {
 const signedTransferAmountSql = sql<number>`sum(case when ${transaction.type} = ${TransactionType.WITHDRAW} then -${transaction.amount} else ${transaction.amount} end)`;
 
 /** Signed wallet balance — all types, same WITHDRAW rule as transfer stats. */
-export async function getAccountSummary(db: AppDb, userId: UUIDv7) {
+export async function getAccountSummary(db: AppDb, userId: UserId) {
   const [result] = await db
     .select({ total: signedTransferAmountSql.mapWith(Number) })
     .from(transaction)
@@ -44,7 +44,7 @@ export async function getAccountSummary(db: AppDb, userId: UUIDv7) {
 }
 
 /** Wallet funding aggregates. Signed total: negate WITHDRAW only. */
-export async function getUserTransferStats(db: AppDb, userId: UUIDv7) {
+export async function getUserTransferStats(db: AppDb, userId: UserId) {
   const [result] = await db
     .select({
       count: count(),
@@ -67,7 +67,7 @@ export async function getUserTransferStats(db: AppDb, userId: UUIDv7) {
  */
 export async function getUserTransferTimeline(
   db: AppDb,
-  userId: UUIDv7,
+  userId: UserId,
   granularity: TimelineGranularity
 ): Promise<MoneyTimelineRow[]> {
   const period = periodSqlFor(granularity);
@@ -87,7 +87,7 @@ export async function getUserTransferTimeline(
 
 export async function getUserTransactionsPaginated(
   db: AppDb,
-  { userId, ...pagination }: PaginationParams
+  { userId, ...pagination }: PaginationParams<TransactionId>
 ) {
   const { cursorId, orderBy, take, orderByClause } = resolveSortedCursor(
     pagination,

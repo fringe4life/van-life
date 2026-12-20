@@ -1,7 +1,6 @@
 import type { SQL, SQLWrapper } from "drizzle-orm";
 import { and, eq, gt, lt, or } from "drizzle-orm";
-
-export type SortDirection = "asc" | "desc";
+import type { QueryOrder } from "~/pagination/types";
 
 /**
  * Exclusive keyset (tuple) seek: compare the primary sort value, then id.
@@ -15,11 +14,11 @@ export function createKeysetCursorPredicate({
   sortDirection,
   sortValue,
 }: {
-  cursorId: string;
+  cursorId: string; // branded ids are strings at runtime
   idColumn: SQLWrapper;
-  idDirection: SortDirection;
+  idDirection: QueryOrder;
   sortColumn: SQLWrapper;
-  sortDirection: SortDirection;
+  sortDirection: QueryOrder;
   sortValue: unknown;
 }): SQL {
   const pastSortValue =

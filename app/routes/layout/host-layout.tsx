@@ -12,7 +12,7 @@ export const middleware: Route.MiddlewareFunction[] = [authMiddleware];
 // Intentionally empty: forces a `.data` request on client navigations under `/host`
 // so `authMiddleware` runs before child routes render. Without this loader, RR may
 // skip server middleware when a target route has no loader of its own.
-// See docs/react-router-audit.md and node_modules/react-router/docs/how-to/middleware.md
+// See node_modules/react-router/docs/how-to/middleware.md
 export const loader = () => null;
 
 const HostLayout = () => (

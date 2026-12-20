@@ -1,15 +1,16 @@
 import { createSerializer } from "nuqs/server";
-// fallow-ignore-next-line
+// fallow-ignore-next-line -- shared pager serializes van list filters; vansParsers lives in features/vans
 import { vansParsers } from "~/features/vans/parsers";
 import { parseLimit } from "~/pagination/schema";
 import type { List, Maybe, Prettify } from "~/types";
+import type { VanId } from "~/types/ids";
 import type { Limit } from "../types";
 
 const serializeVanParams = createSerializer(vansParsers);
 
 type VanSearchParams = Prettify<
   Limit & {
-    cursor: string;
+    cursor: VanId | null;
     excludeInRepair?: Maybe<boolean>;
     onlyOnSale?: Maybe<boolean>;
     search?: Maybe<string>;
@@ -38,7 +39,7 @@ function getOptionalVanFilterParams({
 
 function buildVanQueryParams(params: VanSearchParams): VanQueryParams {
   return {
-    cursor: params.cursor,
+    ...(params.cursor ? { cursor: params.cursor } : {}),
     limit: parseLimit(params.limit),
     ...getOptionalVanFilterParams(params),
   };
@@ -61,7 +62,7 @@ function joinBaseUrl(baseUrl: string, query: string): string {
 /**
  * Builds query string for van routes (no leading `?`).
  */
-export function buildVanQueryString(params: VanSearchParams): string {
+function buildVanQueryString(params: VanSearchParams): string {
   const queryString = serializeVanParams(buildVanQueryParams(params));
   return normalizeQueryString(queryString);
 }

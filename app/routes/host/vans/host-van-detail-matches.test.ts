@@ -1,21 +1,21 @@
 import { describe, expect, it } from "bun:test";
 import { VanState, VanType } from "~/db/enums";
 import type { VanWithChrome } from "~/features/vans/types";
-import type { UUIDv7 } from "~/types/ids.server";
+import { testUserId, testVanId, testVanSlug } from "~/test/branded-ids";
 import { getHostVanDetailLoaderData } from "./host-van-detail-matches";
 
 const van = {
   createdAt: new Date("2024-01-01T00:00:00Z"),
   description: "A fine van",
   discount: 0,
-  hostId: "01900000-0000-7000-8000-000000000001" as UUIDv7,
-  id: "01900000-0000-7000-8000-000000000010" as UUIDv7,
+  hostId: testUserId("01900000-0000-7000-8000-000000000001"),
+  id: testVanId("01900000-0000-7000-8000-000000000010"),
   imageUrl: "https://example.com/van.jpg",
   isRented: false,
   listingChrome: VanState.AVAILABLE,
   name: "Test Van",
   price: 80,
-  slug: "test-van",
+  slug: testVanSlug("test-van"),
   state: VanState.AVAILABLE,
   type: VanType.SIMPLE,
 } satisfies VanWithChrome;

@@ -2,7 +2,7 @@ import { and, eq, isNull, ne, notExists } from "drizzle-orm";
 import type { AppDb } from "~/db/client.server";
 import { TransactionType, VanState } from "~/db/enums";
 import { rent, transaction, van } from "~/db/schema/van";
-import type { UUIDv7 } from "~/types/ids.server";
+import type { RentId, UserId, VanId } from "~/types/ids";
 import { DomainError } from "~/utils/errors/domain-error.server";
 
 /**
@@ -17,9 +17,9 @@ import { DomainError } from "~/utils/errors/domain-error.server";
 export async function executeRentVanTransaction(
   db: AppDb,
   data: {
-    vanId: UUIDv7;
-    renterId: UUIDv7;
-    hostId: UUIDv7;
+    vanId: VanId;
+    renterId: UserId;
+    hostId: UserId;
   }
 ) {
   const [claimed] = await db
@@ -83,10 +83,10 @@ export async function executeRentVanTransaction(
 
 export async function executeReturnVanTransaction(
   db: AppDb,
-  rentId: UUIDv7,
-  userId: UUIDv7,
+  rentId: RentId,
+  userId: UserId,
   amount: number,
-  vanId: UUIDv7
+  vanId: VanId
 ) {
   const [currentRent] = await db
     .select()

@@ -12,6 +12,7 @@ import { Badge } from "~/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
 import { viewTransitionShare } from "~/components/view-transition-share";
 import type { VanCardProps } from "~/features/vans/types";
+import { isPendingVan } from "~/features/vans/types";
 import { usePaginationSliceLock } from "~/pagination/components/pagination-page-epoch";
 import { VanBadge } from "./van-badge";
 import { vanCard } from "./van-card-recipe";
@@ -42,6 +43,9 @@ const VanCard = ({
   priceTransitionName,
 }: VanCardProps) => {
   const { type, name, imageUrl } = van;
+  const pending = isPendingVan(van);
+  const transitionId = pending ? van.clientKey : van.id;
+  const listingChrome = pending ? undefined : van.listingChrome;
   const mutePagerEnterExit = usePaginationSliceLock();
 
   const srcSet = createWebPSrcSet(imageUrl, {
@@ -62,7 +66,7 @@ const VanCard = ({
         default: mutePagerEnterExit ? "none" : exit,
         forward: "none",
       }}
-      name={`card-${van.id}`}
+      name={`card-${transitionId}`}
     >
       <div
         className={cx(
@@ -79,7 +83,7 @@ const VanCard = ({
         <Card
           className={cx(
             vanCard({
-              state: van.listingChrome,
+              state: listingChrome,
             }),
             css({
               position: "relative",
@@ -103,10 +107,10 @@ const VanCard = ({
               position: "relative",
             })}
           >
-            <VanBadge van={van} />
+            {pending ? null : <VanBadge van={van} />}
             <ViewTransition
               {...viewTransitionShare}
-              name={vanViewTransitionName.image(van.id)}
+              name={vanViewTransitionName.image(transitionId)}
             >
               <ProgressiveImage
                 alt={name}
@@ -144,7 +148,7 @@ const VanCard = ({
               <CustomLink title={name} to={link}>
                 <ViewTransition
                   {...viewTransitionShare}
-                  name={vanViewTransitionName.title(van.id)}
+                  name={vanViewTransitionName.title(transitionId)}
                 >
                   <span>{name}</span>
                 </ViewTransition>
@@ -188,7 +192,7 @@ const VanCard = ({
             </div>
             <ViewTransition
               {...viewTransitionShare}
-              name={vanViewTransitionName.type(van.id)}
+              name={vanViewTransitionName.type(transitionId)}
             >
               <Badge
                 className={css({

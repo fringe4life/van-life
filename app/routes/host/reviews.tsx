@@ -36,7 +36,7 @@ export const loader = async ({ request, context }: Route.LoaderArgs) => {
    * @see https://github.com/remix-run/react-router/issues/14997 — open
    * @see https://github.com/fringe4life/van-life/issues/402 — tracking
    */
-  const [{ loadHostSearchParams, parsePaginationCursor }, { loadReviewsPage }] =
+  const [{ loadHostReviewSearchParams }, { loadReviewsPage }] =
     await Promise.all([
       import("~/pagination/loaders.server"),
       import("~/features/host/services/reviews.server"),
@@ -45,9 +45,10 @@ export const loader = async ({ request, context }: Route.LoaderArgs) => {
   const user = context.get(authContext);
   const db = context.get(dbContext);
 
-  const { cursor, limit, direction, sort } = loadHostSearchParams(request);
+  const { cursor, limit, direction, sort } =
+    loadHostReviewSearchParams(request);
   const page = await loadReviewsPage(db, user.id, {
-    cursor: parsePaginationCursor(cursor),
+    cursor: cursor ?? undefined,
     direction,
     limit,
     sort,

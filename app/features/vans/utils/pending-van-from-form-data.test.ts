@@ -1,6 +1,7 @@
 import { describe, expect, it } from "bun:test";
 import { VanType } from "~/db/enums";
 import { addVanSchema } from "~/features/vans/schema";
+import { testVanSlug } from "~/test/branded-ids";
 import { validateSchema } from "~/utils/errors/parse-schema";
 import { pendingVanFromFormData } from "./pending-van-from-form-data";
 
@@ -46,7 +47,7 @@ describe("pendingVanFromFormData", () => {
       imageUrl: "https://images.unsplash.com/photo-x?w=300",
       name: "Beach Bum",
       price: 80,
-      slug: "beach-bum",
+      slug: testVanSlug("beach-bum"),
       status: "pending",
       type: VanType.RUGGED,
     });
@@ -68,7 +69,7 @@ describe("pendingVanFromFormData", () => {
 
   it("slugs a padded name without leading hyphen", () => {
     expect(pendingFromForm({ name: " Modest Explorer " }, "k").slug).toBe(
-      "modest-explorer"
+      testVanSlug("modest-explorer")
     );
   });
 });

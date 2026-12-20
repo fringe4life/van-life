@@ -5,7 +5,7 @@ import type { VanInsert } from "~/db/client.server";
 import { createDb } from "~/db/client.server";
 import { createD1HttpDb } from "~/db/d1-http.server";
 import { TransactionType, VanState } from "~/db/enums";
-import type { UUIDv7 } from "~/types/ids.server";
+import type { VanId } from "~/types/ids";
 import { getSlug } from "~/utils/get-slug";
 import { user } from "./schema/auth";
 import { rent, review, transaction, van } from "./schema/van";
@@ -37,12 +37,13 @@ const TX_COLS = 7;
 const main = async () => {
   const remote = process.argv.includes("--remote");
 
-  // Local: Miniflare via getPlatformProxy.
+  // Local: Miniflare via getPlatformProxy (no `cf` equivalent yet — #673).
+  // Persist path matches Vite plugin v2 / `cf` default (`.cloudflare/state`).
   // Remote: D1 HTTP API — getPlatformProxy remote sessions hang / need tunnel.
   const proxy = remote
     ? null
     : await getPlatformProxy({
-        persist: true,
+        persist: { path: ".cloudflare/state/v3" },
       });
 
   const db = remote
@@ -89,8 +90,8 @@ const main = async () => {
     const vanRecords = await db.select().from(van);
     const vanById = new Map(vanRecords.map((v) => [v.id, v]));
 
-    const vansRented = new Set<UUIDv7>();
-    const vansReturned: UUIDv7[] = [];
+    const vansRented = new Set<VanId>();
+    const vansReturned: VanId[] = [];
 
     const rentsWithIds = rents.map((seedRent) => {
       let vanId = getRandomId(vanRecords);

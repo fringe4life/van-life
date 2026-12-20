@@ -1,20 +1,31 @@
 import { describe, expect, it } from "bun:test";
-import { buildVanQueryString, buildVanUrl } from "./build-search-params";
+import { testVanId } from "~/test/branded-ids";
+import { buildVanUrl } from "./build-search-params";
+
+const CURSOR = testVanId("01900000-0000-7000-8000-000000000010");
 
 const baseParams = {
-  cursor: "abc123",
+  cursor: CURSOR,
   limit: 20,
 } as const;
 
-describe("buildVanQueryString", () => {
+const vanQuery = (
+  params: Omit<Parameters<typeof buildVanUrl>[0], "baseUrl">
+): string => {
+  const url = buildVanUrl({ ...params, baseUrl: "/vans" });
+  const queryIndex = url.indexOf("?");
+  return queryIndex === -1 ? "" : url.slice(queryIndex + 1);
+};
+
+describe("buildVanUrl query", () => {
   it("serializes required pagination params", () => {
-    const query = buildVanQueryString(baseParams);
+    const query = vanQuery(baseParams);
 
     expect(query).toContain("limit=20");
   });
 
   it("omits inactive optional filters", () => {
-    const query = buildVanQueryString({
+    const query = vanQuery({
       ...baseParams,
       excludeInRepair: false,
       onlyOnSale: false,
@@ -29,7 +40,7 @@ describe("buildVanQueryString", () => {
   });
 
   it("includes active optional filters", () => {
-    const query = buildVanQueryString({
+    const query = vanQuery({
       ...baseParams,
       excludeInRepair: true,
       onlyOnSale: true,
@@ -43,8 +54,8 @@ describe("buildVanQueryString", () => {
     expect(query).toContain("search=camper");
   });
 
-  it("does not include a leading question mark", () => {
-    expect(buildVanQueryString(baseParams).startsWith("?")).toBe(false);
+  it("does not include a leading question mark in the query", () => {
+    expect(vanQuery(baseParams).startsWith("?")).toBe(false);
   });
 });
 
@@ -55,13 +66,13 @@ describe("buildVanUrl", () => {
       baseUrl: "/vans",
     });
 
-    expect(url).toBe("/vans?cursor=abc123&limit=20");
+    expect(url).toBe(`/vans?cursor=${CURSOR}&limit=20`);
   });
 
   it("returns baseUrl alone when query serializes empty", () => {
     const url = buildVanUrl({
       baseUrl: "/vans",
-      cursor: "",
+      cursor: null,
       limit: 10,
     });
 

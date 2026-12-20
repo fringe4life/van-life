@@ -1,12 +1,13 @@
 import type { List, Maybe, Prettify } from "~/types";
-import type { UUIDv7 } from "~/types/ids.server";
+import type { UserId } from "~/types/ids";
 import type { LIMITS } from "./pagination-constants";
 
 export type Direction = "forward" | "backward";
 
 export type SortOption = "newest" | "oldest" | "highest" | "lowest";
 
-type SortOrder = "asc" | "desc";
+/** Drizzle order direction (`RelationsOrderDirection`). */
+export type QueryOrder = "asc" | "desc";
 
 export interface PaginationMetadata {
   hasNextPage: boolean;
@@ -30,9 +31,9 @@ export type PaginationProps<T> = Prettify<{
   paginationMetadata: PaginationMetadata;
 }>;
 
-export interface CursorMetadata {
-  cursorId: Maybe<UUIDv7>;
-  orderBy: { id: SortOrder };
+export interface CursorMetadata<Id extends string = string> {
+  cursorId: Maybe<Id>;
+  orderBy: { id: QueryOrder };
   take: number;
 }
 
@@ -42,19 +43,21 @@ export interface Limit {
 
 export type Limits = (typeof LIMITS)[number];
 
-export type BasePaginationParams = Prettify<
+export type BasePaginationParams<Id extends string = string> = Prettify<
   Limit & {
-    cursor: UUIDv7 | undefined;
+    cursor: Id | undefined;
     direction?: Direction;
   }
 >;
 
-export type ToPaginationParams<T> = Prettify<Items<T> & BasePaginationParams>;
+export type ToPaginationParams<T, Id extends string = string> = Prettify<
+  Items<T> & BasePaginationParams<Id>
+>;
 
-export type PaginationParams = Prettify<
-  BasePaginationParams &
+export type PaginationParams<Id extends string = string> = Prettify<
+  BasePaginationParams<Id> &
     Partial<SortObject> & {
-      userId: UUIDv7;
+      userId: UserId;
     }
 >;
 

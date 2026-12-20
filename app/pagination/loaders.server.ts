@@ -1,11 +1,17 @@
 import { createLoader } from "nuqs/server";
-import { parseOptionalUuidV7 } from "~/dal/parse-uuidv7.server";
-import { hostPaginationParsers } from "~/pagination/parsers";
-import type { UUIDv7 } from "~/types/ids.server";
+import {
+  hostRentPaginationParsers,
+  hostReviewPaginationParsers,
+  hostTransactionPaginationParsers,
+  hostVanPaginationParsers,
+} from "~/pagination/parsers";
 
-export const loadHostSearchParams = createLoader(hostPaginationParsers);
+export const loadHostVanSearchParams = createLoader(hostVanPaginationParsers);
 
-/** Brand a pagination cursor from URL search params. */
-export function parsePaginationCursor(cursor: string): UUIDv7 | undefined {
-  return parseOptionalUuidV7(cursor);
-}
+export const loadHostRentSearchParams = createLoader(hostRentPaginationParsers);
+export const loadHostReviewSearchParams = createLoader(
+  hostReviewPaginationParsers
+);
+export const loadHostTransactionSearchParams = createLoader(
+  hostTransactionPaginationParsers
+);

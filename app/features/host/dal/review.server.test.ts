@@ -5,26 +5,32 @@ import type { AppDb } from "~/db/client.server";
 import { VanType } from "~/db/enums";
 import { user } from "~/db/schema/auth";
 import { rent, review, van } from "~/db/schema/van";
-import type { UUIDv7 } from "~/types/ids.server";
+import {
+  testRentId,
+  testReviewId,
+  testUserId,
+  testVanId,
+  testVanSlug,
+} from "~/test/branded-ids";
 import { getHostReviewsPaginated } from "./review.server";
 
-const HOST_A_ID = "01900000-0000-7000-8000-000000000001" as UUIDv7;
-const HOST_B_ID = "01900000-0000-7000-8000-000000000002" as UUIDv7;
-const REVIEWER_ALICE_ID = "01900000-0000-7000-8000-000000000003" as UUIDv7;
-const REVIEWER_BOB_ID = "01900000-0000-7000-8000-000000000004" as UUIDv7;
-const VAN_A_ID = "01900000-0000-7000-8000-000000000010" as UUIDv7;
-const VAN_B_ID = "01900000-0000-7000-8000-000000000011" as UUIDv7;
-const RENT_A_ID = "01900000-0000-7000-8000-000000000020" as UUIDv7;
-const RENT_B_ID = "01900000-0000-7000-8000-000000000021" as UUIDv7;
-const UNKNOWN_CURSOR_ID = "01900000-0000-7000-8000-000000000099" as UUIDv7;
+const HOST_A_ID = testUserId("01900000-0000-7000-8000-000000000001");
+const HOST_B_ID = testUserId("01900000-0000-7000-8000-000000000002");
+const REVIEWER_ALICE_ID = testUserId("01900000-0000-7000-8000-000000000003");
+const REVIEWER_BOB_ID = testUserId("01900000-0000-7000-8000-000000000004");
+const VAN_A_ID = testVanId("01900000-0000-7000-8000-000000000010");
+const VAN_B_ID = testVanId("01900000-0000-7000-8000-000000000011");
+const RENT_A_ID = testRentId("01900000-0000-7000-8000-000000000020");
+const RENT_B_ID = testRentId("01900000-0000-7000-8000-000000000021");
+const UNKNOWN_CURSOR_ID = testReviewId("01900000-0000-7000-8000-000000000099");
 
 const REVIEW = {
-  hostB: "01900000-0000-7000-8000-000000000090" as UUIDv7,
-  id1: "01900000-0000-7000-8000-000000000031" as UUIDv7,
-  id2: "01900000-0000-7000-8000-000000000032" as UUIDv7,
-  id3: "01900000-0000-7000-8000-000000000033" as UUIDv7,
-  id4: "01900000-0000-7000-8000-000000000034" as UUIDv7,
-  id5: "01900000-0000-7000-8000-000000000035" as UUIDv7,
+  hostB: testReviewId("01900000-0000-7000-8000-000000000090"),
+  id1: testReviewId("01900000-0000-7000-8000-000000000031"),
+  id2: testReviewId("01900000-0000-7000-8000-000000000032"),
+  id3: testReviewId("01900000-0000-7000-8000-000000000033"),
+  id4: testReviewId("01900000-0000-7000-8000-000000000034"),
+  id5: testReviewId("01900000-0000-7000-8000-000000000035"),
 } as const;
 
 function createTestDb() {
@@ -122,7 +128,7 @@ async function seedHostReviews(db: AppDb) {
       isRented: false,
       name: "Host A Van",
       price: 80,
-      slug: "host-a-van",
+      slug: testVanSlug("host-a-van"),
       type: VanType.SIMPLE,
     },
     {
@@ -133,7 +139,7 @@ async function seedHostReviews(db: AppDb) {
       isRented: false,
       name: "Host B Van",
       price: 90,
-      slug: "host-b-van",
+      slug: testVanSlug("host-b-van"),
       type: VanType.LUXURY,
     },
   ]);

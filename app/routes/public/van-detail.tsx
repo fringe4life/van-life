@@ -8,6 +8,7 @@ import {
   forwardDataHeaders,
   PUBLIC_SHORT_CACHE_HEADERS,
 } from "~/constants/cache-headers";
+import { parseVanSlug } from "~/dal/guards/van-slug";
 import VanDetail from "~/features/vans/components/van-detail";
 import { dbContext } from "~/middleware/contexts/db";
 import { buildVanUrl } from "~/pagination/utils/build-search-params";
@@ -51,7 +52,7 @@ export const loader = async ({
   const { cursor, limit, search, types, excludeInRepair, onlyOnSale } =
     loadVansSearchParams(request);
 
-  const { vanSlug } = params;
+  const vanSlug = parseVanSlug(params.vanSlug ?? "");
   if (!vanSlug) {
     notFound("Van not found");
   }

@@ -15,17 +15,17 @@ import {
 import type { BasePaginationParams, SortObject } from "~/pagination/types";
 import { toPagination } from "~/pagination/utils/to-pagination.server";
 import type { Prettify } from "~/types";
-import type { UUIDv7 } from "~/types/ids.server";
+import type { TransactionId, UserId } from "~/types/ids";
 import { tryCatch } from "~/utils/errors/try-catch.server";
 
-export type HostPaginatedPageParams = Prettify<
-  BasePaginationParams & SortObject
+export type HostPaginatedPageParams<Id extends string = string> = Prettify<
+  BasePaginationParams<Id> & SortObject
 >;
 
 export async function loadIncomePage(
   db: AppDb,
-  userId: UUIDv7,
-  { cursor, limit, direction, sort }: HostPaginatedPageParams
+  userId: UserId,
+  { cursor, limit, direction, sort }: HostPaginatedPageParams<TransactionId>
 ) {
   // Start list immediately; do not await — streamed via DeferredPaginated
   const pagePromise = getHostTransactionsPaginated(db, {

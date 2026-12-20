@@ -4,12 +4,9 @@ import { getHostVans } from "~/features/vans/dal/host-van.server";
 import { listingChromeFromRow } from "~/features/vans/dal/listing-chrome.server";
 import { createVan } from "~/features/vans/dal/van.server";
 import type { addVanSchema } from "~/features/vans/schema";
-import {
-  loadHostSearchParams,
-  parsePaginationCursor,
-} from "~/pagination/loaders.server";
+import { loadHostVanSearchParams } from "~/pagination/loaders.server";
 import { toPagination } from "~/pagination/utils/to-pagination.server";
-import type { UUIDv7 } from "~/types/ids.server";
+import type { UserId } from "~/types/ids";
 import { tryCatch } from "~/utils/errors/try-catch.server";
 import { getSlug } from "~/utils/get-slug";
 
@@ -17,11 +14,11 @@ type AddVanInput = InferOutput<typeof addVanSchema>;
 
 export async function loadHostVansPage(
   db: AppDb,
-  userId: UUIDv7,
+  userId: UserId,
   request: Request
 ) {
-  const { cursor, limit, direction } = loadHostSearchParams(request);
-  const brandedCursor = parsePaginationCursor(cursor);
+  const { cursor, limit, direction } = loadHostVanSearchParams(request);
+  const brandedCursor = cursor ?? undefined;
 
   const { data: vans } = await tryCatch(() =>
     getHostVans(db, userId, {
@@ -41,7 +38,7 @@ export async function loadHostVansPage(
 
 export function createHostVan(
   db: AppDb,
-  userId: UUIDv7,
+  userId: UserId,
   validated: AddVanInput
 ) {
   const resultWithHostId = {
