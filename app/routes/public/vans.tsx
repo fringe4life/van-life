@@ -9,7 +9,7 @@ import {
   forwardDataHeaders,
   PUBLIC_SHORT_CACHE_HEADERS,
 } from "~/constants/cache-headers";
-import { VanFilters } from "~/features/vans/components/van-filters";
+import { VanFilters } from "~/features/vans/components/van-filters/van-filters";
 import { VanHeader } from "~/features/vans/components/van-header";
 import { VansList } from "~/features/vans/components/vans-list/vans-list";
 import { dbContext } from "~/middleware/contexts/db";

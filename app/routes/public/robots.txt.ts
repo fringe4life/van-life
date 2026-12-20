@@ -16,8 +16,8 @@ export const loader = async ({ request }: Route.LoaderArgs) => {
    * @see https://github.com/remix-run/react-router/issues/14997 — open
    * @see https://github.com/fringe4life/van-life/issues/402 — tracking
    */
-  const [{ env }, { getSiteOrigin }] = await Promise.all([
-    import("~/lib/env.server"),
+  const [{ ENV: env }, { getSiteOrigin }] = await Promise.all([
+    import("varlock/env"),
     import("~/seo/get-site-origin.server"),
   ]);
 

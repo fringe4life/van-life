@@ -10,7 +10,7 @@ Bun drives install, scripts and tests. React Router framework mode + Vite; the W
 
 `bun install` runs `prepare` (Husky + `panda codegen`). If `@styled-system/*` imports fail, re-run `bunx panda codegen` ([DESIGN.md](./DESIGN.md)).
 
-Environment: [`.env.schema`](./.env.schema) declares every name. Use `.env.local` for overrides. Non-test envs may resolve secrets via Bitwarden (`.env.bitwarden`). Typed access: `app/lib/env.server.ts`. Runtime DB is the Worker D1 binding `env.DB`, not a connection string.
+Environment: [`.env.schema`](./.env.schema) declares every name. Use `.env.local` for overrides. Non-test envs may resolve secrets via Bitwarden (`.env.bitwarden`). Typed access: `ENV` from `varlock/env`. Runtime DB is the Worker D1 binding `env.DB`, not a connection string.
 
 D1: create the database, set `id` on `DB` in [`cloudflare.config.ts`](./cloudflare.config.ts), then `bun run db:generate` and `bun run db:migrate:local`. Seed after you have users: `bun run db:seed:local`.
 

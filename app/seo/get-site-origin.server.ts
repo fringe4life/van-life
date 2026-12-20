@@ -1,4 +1,4 @@
-import { env } from "~/lib/env.server";
+import { ENV as env } from "varlock/env";
 
 const LOCAL_HOSTS = new Set(["localhost", "127.0.0.1", "[::1]"]);
 
@@ -14,6 +14,7 @@ const isLocalOrigin = (origin: string): boolean => {
  * A public SITE_URL wins, so canonicals stay on the live host.
  * The schema default is localhost, which must not override a public request.
  */
+// fallow-ignore-next-line test-only-export -- pure resolver; getSiteOrigin wires env, tests cover this seam
 export const resolveSiteOrigin = (
   siteUrl: string | undefined,
   request?: Request,

@@ -7,8 +7,8 @@ import path from "node:path";
  *
  * Run after `VARLOCK_ENV=test bun run build`.
  */
-const CLIENT_ASSETS = path.resolve("build/client/assets");
-const BUILD_ROOT = path.resolve("build");
+const BUILD_ROOT = path.resolve(".cloudflare/output/v1/workers/default");
+const CLIENT_ASSETS = path.join(BUILD_ROOT, "assets/assets");
 
 const CVA_CHUNK = /^cva-.*\.js$/u;
 const JS_FILE = /\.js$/u;
