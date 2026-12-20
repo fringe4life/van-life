@@ -3,11 +3,13 @@
     "**/*",
     "**/.server/**/*",
     "**/.client/**/*",
-    ".react-router/types/**/*"
+    ".react-router/types/**/*",
+    "cloudflare.config.ts",
+    ".cloudflare/types"
   ],
   "compilerOptions": {
     "lib": ["DOM", "DOM.Iterable", "ES2023"],
-    "types": ["./worker-configuration.d.ts", "bun", "node", "vite/client"],
+    "types": ["bun", "node", "vite/client"],
     "target": "es2023",
     "module": "es2022",
     "moduleResolution": "bundler",

@@ -12,8 +12,7 @@ export type ResultFailure<E extends ResultError> = E & {
 };
 
 export type Result<T, E extends ResultError> =
-  | ResultSuccess<T>
-  | ResultFailure<E>;
+  ResultSuccess<T> | ResultFailure<E>;
 
 export function ok<T>(data: T): ResultSuccess<T> {
   return { data, ok: true };
