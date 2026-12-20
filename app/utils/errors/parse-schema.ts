@@ -11,8 +11,7 @@ interface ValidationSuccess<TSchema extends GenericSchema> {
 }
 
 type ValidationResult<TSchema extends GenericSchema> =
-  | ValidationSuccess<TSchema>
-  | ValidationFailure;
+  ValidationSuccess<TSchema> | ValidationFailure;
 
 /**
  * Validates data against a Valibot schema.

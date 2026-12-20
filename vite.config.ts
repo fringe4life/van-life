@@ -46,6 +46,22 @@ export default defineConfig({
     },
     target: "esnext",
   },
+  environments: {
+    client: {
+      build: {
+        rolldownOptions: {
+          output: {
+            // One node_modules chunk compresses better than many shared lib
+            // files. inlineChunks (Rolldown 1.5) cut requests but grew gzip.
+            // @see https://github.com/fringe4life/van-life/issues/687
+            codeSplitting: {
+              groups: [{ name: "vendor", test: /node_modules/u }],
+            },
+          },
+        },
+      },
+    },
+  },
   devtools: {
     apply: shouldAnalyze ? "all" : "serve",
     build: {
@@ -58,6 +74,20 @@ export default defineConfig({
     include: [...clientOptimizeDepsInclude],
   },
   plugins: [
+    /**
+     * Workaround: pin `@varlock/cloudflare-integration` (and `varlock`) to the
+     * pkg.pr.new build of dmno-dev/varlock#1351. Released 1.6.5 injects Wrangler
+     * `vars` / returns `undefined` from its Vite `config` hook, which
+     * `@cloudflare/vite-plugin@2` Zod-rejects (`expected object` / unrecognized
+     * `vars`). The PR detects plugin v2 and writes `worker.env` bindings instead.
+     *
+     * @remarks
+     * Still required until that PR merges and a release lands on npm. Drop the
+     * pkg.pr.new URLs and re-verify `bun run build`.
+     *
+     * @see https://github.com/dmno-dev/varlock/pull/1351 — open (fix in flight)
+     * @see https://github.com/fringe4life/van-life/issues/673 — tracking
+     */
     varlockCloudflareVitePlugin({ viteEnvironment: { name: "ssr" } }),
     pandacss({ transform: true }),
     /**

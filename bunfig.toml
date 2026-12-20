@@ -1,7 +1,13 @@
 [install]
 linker = "isolated"
 minimumReleaseAge = 259200
-minimumReleaseAgeExcludes = []
+# Vite 8.4.4 (2026-12-15) is younger than the 3-day gate; it is the first
+# Vite that depends on Rolldown ~1.5.0. Both are VoidZero packages.
+# Workaround: keep rolldown at 1.5.0 (package.json override). 1.5.1 fails
+# while bundling vite.config.ts (`sourcemapPathTransform` returned object,
+# expected string). Drop when a later 1.5.x loads this config; re-verify
+# `bun run build`. Tracker: fringe4life/van-life#688.
+minimumReleaseAgeExcludes = ["vite", "rolldown"]
 
 [test]
 # happydom first: static import of @testing-library/* before register() makes screen queries throw

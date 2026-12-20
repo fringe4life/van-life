@@ -5,7 +5,7 @@ import path from "node:path";
  * Drizzle Kit 1.0 rc emits nested folders:
  *   app/db/migrations/<timestamp>_name/migration.sql
  *   app/db/migrations/<timestamp>_name/snapshot.json
- * Wrangler D1 expects flat:
+ * `cf d1 migrations apply --dir …` expects flat `*.sql` by default:
  *   app/db/migrations/<timestamp>_name.sql
  * Snapshots stay nested so the next `drizzle-kit generate` can diff.
  */

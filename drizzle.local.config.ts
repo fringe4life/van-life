@@ -6,7 +6,9 @@ const LOCAL_D1_MISSING_ERROR =
   "No local D1 database found. Run `bun run db:migrate:local` first.";
 
 function localD1SqliteUrl() {
-  const dir = path.resolve(".wrangler/state/v3/d1/miniflare-D1DatabaseObject");
+  const dir = path.resolve(
+    ".cloudflare/state/v3/d1/miniflare-D1DatabaseObject"
+  );
   if (!existsSync(dir)) {
     throw new Error(LOCAL_D1_MISSING_ERROR);
   }

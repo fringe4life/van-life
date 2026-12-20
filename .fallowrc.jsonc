@@ -1,6 +1,11 @@
 {
   "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
-  "entry": ["panda.config.ts", "vite.config.ts", ".env.schema"],
+  "entry": [
+    "panda.config.ts",
+    "vite.config.ts",
+    "cloudflare.config.ts",
+    ".env.schema"
+  ],
   "dynamicallyLoaded": [
     "app/features/host/components/money-timeline/money-timeline.tsx",
     "app/test/happydom.ts",
