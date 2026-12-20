@@ -1,5 +1,6 @@
 import { drizzleAdapter } from "@better-auth/drizzle-adapter/relations-v2";
 import { betterAuth } from "better-auth/minimal";
+import { ENV as env } from "varlock/env";
 import {
   FIVE_MINUTES_IN_SECONDS,
   ONE_MONTH_IN_SECONDS,
@@ -7,7 +8,6 @@ import {
 } from "~/constants/time-constants";
 import { getDb } from "~/db/get-db.server";
 import { schema } from "~/db/schema";
-import { env } from "~/lib/env.server";
 import { createId } from "~/lib/id.server";
 
 const createAuth = () => {
