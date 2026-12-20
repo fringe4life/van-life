@@ -45,10 +45,7 @@ export async function rentVan(db: AppDb, vanSlug: VanSlug, renterId: UserId) {
   );
 
   if (lookupError) {
-    return caughtErrorToServiceResult(
-      lookupError,
-      "Something went wrong try again later"
-    );
+    return caughtErrorToServiceResult(lookupError);
   }
 
   if (!van) {
@@ -78,10 +75,7 @@ export async function rentVan(db: AppDb, vanSlug: VanSlug, renterId: UserId) {
   );
 
   if (error || !data) {
-    return caughtErrorToServiceResult(
-      error,
-      "Something went wrong try again later"
-    );
+    return caughtErrorToServiceResult(error);
   }
 
   return ok(data);
@@ -124,10 +118,7 @@ export async function completeReturnRental(
   );
 
   if (error || !data) {
-    return caughtErrorToServiceResult(
-      error,
-      "Something went wrong try again later"
-    );
+    return caughtErrorToServiceResult(error);
   }
 
   return ok(data);

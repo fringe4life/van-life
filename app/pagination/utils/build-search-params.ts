@@ -62,7 +62,7 @@ function joinBaseUrl(baseUrl: string, query: string): string {
 /**
  * Builds query string for van routes (no leading `?`).
  */
-export function buildVanQueryString(params: VanSearchParams): string {
+function buildVanQueryString(params: VanSearchParams): string {
   const queryString = serializeVanParams(buildVanQueryParams(params));
   return normalizeQueryString(queryString);
 }

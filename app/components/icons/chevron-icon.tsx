@@ -301,5 +301,4 @@ const ChevronIcon = ({
   );
 };
 
-export type { ChevronDirection, ChevronIconProps, ChevronMorph };
 export { BARB_LENGTH, ChevronIcon };

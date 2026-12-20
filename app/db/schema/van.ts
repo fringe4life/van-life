@@ -34,7 +34,7 @@ export const van = sqliteTable(
     hostId: uuidv7Column<UserId>("hostId")
       .notNull()
       .references(() => user.id),
-    id: uuidv7PrimaryKey("id", createVanId),
+    id: uuidv7PrimaryKey(createVanId),
     imageUrl: text("imageUrl").notNull(),
     isRented: integer("isRented", { mode: "boolean" }).default(false).notNull(),
     name: text("name").notNull().unique(),
@@ -57,7 +57,7 @@ export const rent = sqliteTable(
     hostId: uuidv7Column<UserId>("hostId")
       .notNull()
       .references(() => user.id),
-    id: uuidv7PrimaryKey("id", createRentId),
+    id: uuidv7PrimaryKey(createRentId),
     rentedAt: integer("rentedAt", { mode: "timestamp_ms" })
       .default(sql`(cast(unixepoch('subsecond') * 1000 as integer))`)
       .notNull(),
@@ -86,7 +86,7 @@ export const review = sqliteTable(
     createdAt: integer("createdAt", { mode: "timestamp_ms" })
       .default(sql`(cast(unixepoch('subsecond') * 1000 as integer))`)
       .notNull(),
-    id: uuidv7PrimaryKey("id", createReviewId),
+    id: uuidv7PrimaryKey(createReviewId),
     rating: integer("rating").notNull(),
     rentId: uuidv7Column<RentId>("rentId")
       .notNull()
@@ -114,7 +114,7 @@ export const transaction = sqliteTable(
       .default(sql`(cast(unixepoch('subsecond') * 1000 as integer))`)
       .notNull(),
     description: text("description"),
-    id: uuidv7PrimaryKey("id", createTransactionId),
+    id: uuidv7PrimaryKey(createTransactionId),
     rentId: uuidv7Column<RentId>("rentId").references(() => rent.id),
     type: text("type", {
       enum: ["DEPOSIT", "WITHDRAW", "RENTAL_PAYMENT", "RENTAL_RETURN"],

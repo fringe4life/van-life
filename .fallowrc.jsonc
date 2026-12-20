@@ -1,11 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/fallow-rs/fallow/main/schema.json",
-  "entry": [
-    "panda.config.ts",
-    "vite.config.ts",
-    "cloudflare.config.ts",
-    ".env.schema"
-  ],
+  "entry": ["panda.config.ts", "vite.config.ts", ".env.schema"],
   "dynamicallyLoaded": [
     "app/features/host/components/money-timeline/money-timeline.tsx",
     "app/test/happydom.ts",
@@ -45,7 +40,14 @@
   },
   // docs/lab holds the static type lab (#476): a hand-opened HTML file, not a
   // module in the graph and not a route.
-  "ignorePatterns": ["doctor.config.ts", "docs/lab/**", ".cursor/**"],
+  // cloudflare.config.ts is the Vite plugin v2 file (#673); it is not in this
+  // branch. Ignore it so a local copy cannot fail unlisted-dependency on `cf`.
+  "ignorePatterns": [
+    "doctor.config.ts",
+    "docs/lab/**",
+    ".cursor/**",
+    "cloudflare.config.ts"
+  ],
   // Panda outdir is gitignored codegen (`styled-system` in .gitignore).
   // Built-in pandacss plugin only keeps panda.config.ts as an entry;
   // it does not register the generated import map. Specifier globs

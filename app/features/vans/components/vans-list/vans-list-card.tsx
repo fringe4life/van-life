@@ -6,7 +6,7 @@ import type { VanCardProps, VanWithChrome } from "~/features/vans/types";
 import { buildVanUrl } from "~/pagination/utils/build-search-params";
 import type { VanId } from "~/types/ids";
 
-export interface VansListQueryState {
+interface VansListQueryState {
   cursor: VanId | null;
   excludeInRepair: boolean;
   limit: number;

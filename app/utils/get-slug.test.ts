@@ -1,5 +1,5 @@
 import { describe, expect, it } from "bun:test";
-import { VAN_SLUG_REGEX } from "~/dal/brand-schemas/van-slug";
+import { parseVanSlug } from "~/dal/guards/van-slug";
 import { getSlug } from "./get-slug";
 
 describe("getSlug", () => {
@@ -8,7 +8,7 @@ describe("getSlug", () => {
 
     for (const name of names) {
       const slug = getSlug(name);
-      expect(VAN_SLUG_REGEX.test(slug)).toBe(true);
+      expect(parseVanSlug(slug)).toBe(slug);
     }
   });
 });

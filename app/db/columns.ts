@@ -8,10 +8,7 @@ export function uuidv7Column<T extends string>(name: string) {
   return text(name, { length: UUID_V7_LENGTH }).$type<T>();
 }
 
-/** Primary key with app-side UUID v7 default from the entity mint. */
-export function uuidv7PrimaryKey<T extends string>(
-  name: string,
-  mint: () => T
-) {
-  return uuidv7Column<T>(name).primaryKey().$defaultFn(mint);
+/** Primary key `id` with app-side UUID v7 default from the entity mint. */
+export function uuidv7PrimaryKey<T extends string>(mint: () => T) {
+  return uuidv7Column<T>("id").primaryKey().$defaultFn(mint);
 }

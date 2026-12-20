@@ -10,7 +10,7 @@ import { createKeysetCursorPredicate } from "~/pagination/utils/create-keyset-cu
 import { resolveSortedCursor } from "~/pagination/utils/resolve-sorted-cursor.server";
 import type { ReviewId, UserId } from "~/types/ids";
 
-export interface HostReviewRatingCount {
+interface HostReviewRatingCount {
   count: number;
   rating: number;
 }
