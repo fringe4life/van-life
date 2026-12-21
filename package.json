@@ -110,8 +110,8 @@
   "devDependencies": {
     "@acusti/vite-plugin-react-compiler": "0.12.0",
     "@biomejs/biome": "2.6.11",
-    "@cloudflare/vite-plugin": "2.0.3",
-    "@cloudflare/workers-types": "5.20261210.1",
+    "@cloudflare/vite-plugin": "2.2.0",
+    "@cloudflare/workers-types": "5.20261216.1",
     "@happy-dom/global-registrator": "21.0.4",
     "@pandacss/dev": "2.7.0",
     "@pandacss/mcp": "2.7.0",
@@ -142,7 +142,7 @@
     "typescript": "7.1.0-dev.20261202.1",
     "ultracite": "^8.3.2",
     "vite": "8.4.4",
-    "wrangler": "4.173.1"
+    "wrangler": "4.176.0"
   },
   "engines": {
     "node": ">=22"
