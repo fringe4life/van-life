@@ -90,12 +90,12 @@
     "zod": "4.6.7"
   },
   "dependencies": {
-    "@better-auth/drizzle-adapter": "1.7.30",
+    "@better-auth/drizzle-adapter": "1.7.31",
     "@chartlite/core": "1.1.0",
     "@chartlite/react": "1.1.0",
     "@forge42/seo-tools": "1.4.5",
     "@varlock/bitwarden-plugin": "2.0.4",
-    "better-auth": "1.7.30",
+    "better-auth": "1.7.31",
     "drizzle-orm": "1.0.0-rc.6",
     "invokers-polyfill": "1.0.5",
     "isbot": "5.2.6",
