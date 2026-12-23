@@ -6,6 +6,7 @@ import { VanType } from "~/db/enums";
 import { user } from "~/db/schema/auth";
 import { rent, review, van } from "~/db/schema/van";
 import {
+  testPhotoKey,
   testRentId,
   testReviewId,
   testUserId,
@@ -51,7 +52,7 @@ function createTestDb() {
       "discount" integer DEFAULT 0,
       "hostId" text NOT NULL,
       "id" text PRIMARY KEY,
-      "imageUrl" text NOT NULL,
+      "photoKeys" text NOT NULL,
       "isRented" integer DEFAULT false NOT NULL,
       "name" text NOT NULL UNIQUE,
       "price" integer NOT NULL,
@@ -124,7 +125,9 @@ async function seedHostReviews(db: AppDb) {
       description: "Host A van",
       hostId: HOST_A_ID,
       id: VAN_A_ID,
-      imageUrl: "https://example.com/van-a.jpg",
+      photoKeys: [
+        testPhotoKey("vans/01900000-0000-7000-8000-000000000010/cover.avif"),
+      ],
       isRented: false,
       name: "Host A Van",
       price: 80,
@@ -135,7 +138,9 @@ async function seedHostReviews(db: AppDb) {
       description: "Host B van",
       hostId: HOST_B_ID,
       id: VAN_B_ID,
-      imageUrl: "https://example.com/van-b.jpg",
+      photoKeys: [
+        testPhotoKey("vans/01900000-0000-7000-8000-000000000010/cover.avif"),
+      ],
       isRented: false,
       name: "Host B Van",
       price: 90,

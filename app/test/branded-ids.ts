@@ -1,3 +1,4 @@
+import { parsePhotoKeyOrThrow } from "~/dal/guards/photo-key";
 import { parseRentIdOrThrow } from "~/dal/guards/rent-id";
 import { parseReviewIdOrThrow } from "~/dal/guards/review-id";
 import { parseTransactionIdOrThrow } from "~/dal/guards/transaction-id";
@@ -11,3 +12,4 @@ export const testRentId = parseRentIdOrThrow;
 export const testReviewId = parseReviewIdOrThrow;
 export const testTransactionId = parseTransactionIdOrThrow;
 export const testVanSlug = parseVanSlugOrThrow;
+export const testPhotoKey = parsePhotoKeyOrThrow;

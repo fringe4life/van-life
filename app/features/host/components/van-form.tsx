@@ -15,6 +15,7 @@ import { Input } from "~/components/ui/input";
 import { Textarea } from "~/components/ui/textarea";
 import { VAN_TYPE_VALUES } from "~/db/van-catalog";
 import type { VanFormFieldErrors, VanFormValues } from "~/features/vans/types";
+import { PHOTO_SLOTS } from "~/features/vans/types";
 import type { Ok, Prettify } from "~/types";
 
 type VanFormProps = Prettify<
@@ -28,6 +29,14 @@ type VanFormProps = Prettify<
       onSubmit: SubmitEventHandler<HTMLFormElement>;
     }
 >;
+
+// Panda extracts only literal css() args; a mapped `slot` emits no class.
+const SLOT_AREA = {
+  cover: css({ gridArea: "cover" }),
+  photo2: css({ gridArea: "photo2" }),
+  photo3: css({ gridArea: "photo3" }),
+  photo4: css({ gridArea: "photo4" }),
+} as const;
 
 const VanForm = ({
   onSubmit,
@@ -83,14 +92,15 @@ const VanForm = ({
               columnGap: "6",
               gridTemplateAreas: {
                 "@form/xl":
-                  '"name price" "description description" "image type" "discount discount" "error error" "submit submit"',
-                base: '"name" "price" "description" "image" "type" "discount" "error" "submit"',
+                  '"name price" "description description" "cover photo2" "photo3 photo4" "type discount" "error error" "submit submit"',
+                base: '"name" "price" "description" "cover" "photo2" "photo3" "photo4" "type" "discount" "error" "submit"',
               },
               gridTemplateColumns: { "@form/xl": "repeat(2, minmax(0, 1fr))" },
               maxInlineSize: { "@form/xl": "4xl" },
               rowGap: "4",
             })
           )}
+          encType="multipart/form-data"
           method="POST"
           onSubmit={onSubmit}
         >
@@ -138,21 +148,42 @@ const VanForm = ({
               />
             )}
           </Field>
-          <Field
-            className={css({ gridArea: "image" })}
-            error={fieldErrors?.imageUrl}
-            label="Image URL"
-          >
-            {(a11y) => (
-              <Input
-                {...a11y}
-                defaultValue={formDataDefaults?.imageUrl ?? ""}
-                name="imageUrl"
-                placeholder="https://images.unsplash.com/"
-                type="url"
-              />
-            )}
-          </Field>
+          {PHOTO_SLOTS.map((slot, index) => (
+            <Field
+              className={SLOT_AREA[slot]}
+              error={fieldErrors?.[slot]}
+              key={slot}
+              label={
+                slot === "cover" ? (
+                  <>
+                    Cover
+                    <span
+                      className={css({
+                        color: "muted.foreground",
+                        display: "block",
+                        fontSize: "sm",
+                        fontWeight: "normal",
+                      })}
+                    >
+                      Used on cards, public detail, and link previews
+                    </span>
+                  </>
+                ) : (
+                  `Photo ${index + 1}`
+                )
+              }
+            >
+              {(a11y) => (
+                <Input
+                  {...a11y}
+                  accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"
+                  name={slot}
+                  required={slot === "cover"}
+                  type="file"
+                />
+              )}
+            </Field>
+          ))}
           <Field
             className={css({ gridArea: "type" })}
             error={fieldErrors?.type}

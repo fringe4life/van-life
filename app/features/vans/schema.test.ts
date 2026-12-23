@@ -6,7 +6,6 @@ import { addVanSchema } from "./schema";
 
 const validAddVanForm = {
   description: "A rugged camper",
-  imageUrl: "https://images.unsplash.com/photo-x?w=300",
   name: "Beach Bum",
   price: "80",
   type: "SIMPLE",

@@ -4,9 +4,7 @@ import { css } from "styled-system/css/css";
 import { cx } from "styled-system/css/cx";
 import { viewTransition } from "styled-system/css/view-transition";
 import { cq, grid, hstack } from "styled-system/patterns";
-import { createWebPSrcSet } from "~/components/image/create-optimized-src-set";
 import { Image } from "~/components/image/image";
-import { HIGH_QUALITY_IMAGE_QUALITY } from "~/components/image/img-constants";
 import { CustomLink } from "~/components/links/custom-link";
 import { Badge } from "~/components/ui/badge";
 import { badgeVariants } from "~/components/ui/badge-variants";
@@ -19,6 +17,7 @@ import {
   CardTitle,
 } from "~/components/ui/card";
 import { viewTransitionShare } from "~/components/view-transition-share";
+import { photoUrl } from "~/features/vans/photo-url";
 import type { VanWithChrome } from "~/features/vans/types";
 import { isVanRentable } from "~/features/vans/utils/van-state-helpers";
 import { VanBadge } from "./van-badge";
@@ -26,7 +25,6 @@ import { vanCard } from "./van-card-recipe";
 import { VanPrice } from "./van-price";
 import { vanViewTransitionName } from "./van-view-transitions";
 
-const VAN_DETAIL_IMG_SIZES = [300, 450, 600, 750, 1000] as const;
 const fadeSlideTransition = viewTransition("fadeSlide");
 
 interface VanDetailProps {
@@ -34,7 +32,7 @@ interface VanDetailProps {
 }
 
 export default function VanDetail({
-  van: { imageUrl, description, type, name, slug: vanSlug },
+  van: { photoKeys, description, type, name, slug: vanSlug },
   van,
 }: VanDetailProps) {
   const vanIsRentable = isVanRentable(van);
@@ -44,11 +42,6 @@ export default function VanDetail({
     : href("/vans/:vanSlug", { vanSlug });
   const rentVariant = vanIsRentable ? type : "unavailable";
   const rentClassName = badgeVariants({ variant: rentVariant });
-  const srcSet = createWebPSrcSet(imageUrl, {
-    aspectRatio: "1:1",
-    quality: HIGH_QUALITY_IMAGE_QUALITY, // Higher quality for detail view
-    sizes: VAN_DETAIL_IMG_SIZES,
-  });
 
   return (
     <div className={cx(cq({ name: "card-full" }), css({ contain: "content" }))}>
@@ -91,9 +84,7 @@ export default function VanDetail({
                 fetchPriority="high"
                 height="600"
                 loading="eager"
-                sizes="(min-width: 1024px) 500px, (min-width: 768px) 400px, 300px"
-                src={imageUrl}
-                srcSet={srcSet}
+                src={photoUrl(photoKeys[0])}
                 width="600"
               />
             </ViewTransition>

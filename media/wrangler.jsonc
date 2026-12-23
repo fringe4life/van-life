@@ -1,0 +1,16 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "van-life-media",
+  "main": "./worker.ts",
+  "compatibility_date": "2026-12-22",
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true }
+  },
+  "r2_buckets": [
+    {
+      "binding": "VAN_PHOTOS",
+      "bucket_name": "van-life-photos"
+    }
+  ]
+}

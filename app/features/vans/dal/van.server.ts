@@ -116,7 +116,7 @@ export async function getVanBySlug(db: AppDb, slug: VanSlug) {
 
 export async function createVan(
   db: AppDb,
-  newVan: Prettify<Omit<VanModel, "id" | "createdAt" | "isRented">>
+  newVan: Prettify<Omit<VanModel, "createdAt" | "isRented">>
 ) {
   const [created] = await db
     .insert(van)

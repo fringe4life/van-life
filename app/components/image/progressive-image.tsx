@@ -8,8 +8,8 @@ import { Image } from "~/components/image/image";
  * Blur/pulse placeholder until `onLoad`. `loaded` is instance state, seeded
  * from `loading === "eager"` — it does **not** reset when `src` changes.
  *
- * **Contract:** remount when `src` can change. Pass `key={src}` (or
- * `key={imageUrl}`) at the call site so a new URL gets a fresh `loaded` flag
+ * **Contract:** remount when `src` can change. Pass `key={src}` at the
+ * call site so a new URL gets a fresh `loaded` flag
  * and the placeholder runs again. `VanCard` does this.
  */
 const ProgressiveImage = ({

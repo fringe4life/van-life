@@ -1,7 +1,12 @@
 import { describe, expect, it } from "bun:test";
 import { VanState, VanType } from "~/db/enums";
 import type { VanWithChrome } from "~/features/vans/types";
-import { testUserId, testVanId, testVanSlug } from "~/test/branded-ids";
+import {
+  testPhotoKey,
+  testUserId,
+  testVanId,
+  testVanSlug,
+} from "~/test/branded-ids";
 import { getHostVanDetailLoaderData } from "./host-van-detail-matches";
 
 const van = {
@@ -10,7 +15,9 @@ const van = {
   discount: 0,
   hostId: testUserId("01900000-0000-7000-8000-000000000001"),
   id: testVanId("01900000-0000-7000-8000-000000000010"),
-  imageUrl: "https://example.com/van.jpg",
+  photoKeys: [
+    testPhotoKey("vans/01900000-0000-7000-8000-000000000010/cover.avif"),
+  ],
   isRented: false,
   listingChrome: VanState.AVAILABLE,
   name: "Test Van",

@@ -32,8 +32,8 @@ export interface PendingVan {
   description: string;
   discount: number;
   id: string;
-  imageUrl: string;
   name: string;
+  photoKeys: [];
   price: number;
   slug: VanSlug;
   status: "pending";
@@ -55,23 +55,22 @@ export function isPendingVan(item: HostVanListItem): item is PendingVan {
   return "status" in item && item.status === "pending";
 }
 
-/** Van columns the add-van form actually edits (HTML string values). */
-export const VAN_FORM_FIELDS = [
+/** Only text fields may be echoed after failed submissions. */
+export const VAN_ECHO_FIELDS = [
   "name",
   "price",
   "description",
-  "imageUrl",
   "type",
   "discount",
 ] as const satisfies ReadonlyArray<keyof VanModel>;
 
+export const PHOTO_SLOTS = ["cover", "photo2", "photo3", "photo4"] as const;
+export const VAN_FORM_FIELDS = [...VAN_ECHO_FIELDS, ...PHOTO_SLOTS] as const;
+
 export type VanFormFieldKey = (typeof VAN_FORM_FIELDS)[number];
 
-/** Van form has no secrets — echo = all form fields. */
-export const VAN_ECHO_FIELDS = VAN_FORM_FIELDS;
-
 export type VanFormValues = {
-  [K in VanFormFieldKey]?: string;
+  [K in (typeof VAN_ECHO_FIELDS)[number]]?: string;
 };
 
 export type VanFormFieldErrors = {

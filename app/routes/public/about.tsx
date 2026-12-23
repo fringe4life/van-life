@@ -3,9 +3,7 @@ import { data, href } from "react-router";
 import { css } from "styled-system/css/css";
 import { cx } from "styled-system/css/cx";
 import { cq, flex, grid } from "styled-system/patterns";
-import { createWebPSrcSet } from "~/components/image/create-optimized-src-set";
 import { Image } from "~/components/image/image";
-import { HIGH_QUALITY_IMAGE_QUALITY } from "~/components/image/img-constants";
 import { CustomLink } from "~/components/links/custom-link";
 import { PendingUI } from "~/components/pending-ui";
 import { buttonVariants } from "~/components/ui/button-variants";
@@ -20,17 +18,7 @@ import { fullBleed } from "~/styles";
 
 import type { Route } from "./+types/about";
 
-const ABOUT_IMG =
-  "https://images.unsplash.com/photo-1503516353893-4bc5bd56f50d?w=1000&q=80&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTB8fGNhbXBlcnZhbnxlbnwwfDB8MHx8fDI%3D";
-
-const ABOUT_IMG_SIZES = [300, 450, 600, 750, 1000] as const;
-
-// Create optimized WebP srcSet with 16:9 aspect ratio for both mobile and desktop
-const srcSet = createWebPSrcSet(ABOUT_IMG, {
-  aspectRatio: "16:9",
-  quality: HIGH_QUALITY_IMAGE_QUALITY, // Higher quality for about page
-  sizes: ABOUT_IMG_SIZES,
-});
+const ABOUT_IMG = "/about-hero.avif";
 
 export const headers = forwardDataHeaders;
 
@@ -78,7 +66,7 @@ const About = ({ loaderData }: Route.ComponentProps) => (
         )}
       >
         <Image
-          alt="a couple enjoying their adventure"
+          alt="A camper photographing a lakeside mountain view from inside a van"
           className={css({
             aspectRatio: "video",
             maskImage: { xs: "url(/cloud-5.svg)" },
@@ -88,12 +76,13 @@ const About = ({ loaderData }: Route.ComponentProps) => (
           })}
           decoding="sync"
           fetchPriority="high"
-          height="890"
+          height={720}
           loading="eager"
           pictureClassName={fullBleed}
+          sizes="(min-width: 70rem) 70rem, 100vw"
           src={ABOUT_IMG}
-          srcSet={srcSet}
-          width="1600"
+          srcSet={`/about-hero-960.avif 960w, ${ABOUT_IMG} 1280w`}
+          width={1280}
         />
       </div>
     </ViewTransition>

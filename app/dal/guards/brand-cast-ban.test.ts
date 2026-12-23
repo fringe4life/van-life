@@ -2,7 +2,7 @@ import { describe, expect, it } from "bun:test";
 import { file, Glob } from "bun";
 
 const BRAND_CAST =
-  /\bas (?:UserId|VanId|VanSlug|RentId|ReviewId|TransactionId|UUIDv7)\b/u;
+  /\bas (?:UserId|VanId|VanSlug|RentId|ReviewId|TransactionId|UUIDv7|PhotoKey)\b/u;
 
 describe("branded ids", () => {
   it("does not use production `as Brand` casts in app/", async () => {

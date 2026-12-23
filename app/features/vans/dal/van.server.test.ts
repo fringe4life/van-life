@@ -6,7 +6,12 @@ import type { AppDb } from "~/db/client.server";
 import { VanState, VanType } from "~/db/enums";
 import { user } from "~/db/schema/auth";
 import { van } from "~/db/schema/van";
-import { testUserId, testVanId, testVanSlug } from "~/test/branded-ids";
+import {
+  testPhotoKey,
+  testUserId,
+  testVanId,
+  testVanSlug,
+} from "~/test/branded-ids";
 import { createVan, getVanBySlug, getVans } from "./van.server";
 
 const HOST_ID = testUserId("01900000-0000-7000-8000-000000000001");
@@ -36,7 +41,7 @@ function createTestDb() {
       "discount" integer DEFAULT 0,
       "hostId" text NOT NULL,
       "id" text PRIMARY KEY,
-      "imageUrl" text NOT NULL,
+      "photoKeys" text NOT NULL,
       "isRented" integer DEFAULT false NOT NULL,
       "name" text NOT NULL UNIQUE,
       "price" integer NOT NULL,
@@ -65,7 +70,9 @@ async function seedVans(db: AppDb) {
       description: "Solar panels and kitchenette for weekend escapes",
       hostId: HOST_ID,
       id: IDS.availableSimple,
-      imageUrl: "https://example.com/simple.jpg",
+      photoKeys: [
+        testPhotoKey("vans/01900000-0000-7000-8000-000000000010/cover.avif"),
+      ],
       isRented: false,
       name: "Modest Explorer",
       price: 60,
@@ -77,7 +84,9 @@ async function seedVans(db: AppDb) {
       description: "Surf-ready portable home with cool features",
       hostId: HOST_ID,
       id: IDS.onSaleRugged,
-      imageUrl: "https://example.com/rugged.jpg",
+      photoKeys: [
+        testPhotoKey("vans/01900000-0000-7000-8000-000000000010/cover.avif"),
+      ],
       isRented: false,
       name: "Beach Bum",
       price: 80,
@@ -89,7 +98,9 @@ async function seedVans(db: AppDb) {
       description: "Comfort and luxury for long trips",
       hostId: HOST_ID,
       id: IDS.availableLuxury,
-      imageUrl: "https://example.com/luxury.jpg",
+      photoKeys: [
+        testPhotoKey("vans/01900000-0000-7000-8000-000000000010/cover.avif"),
+      ],
       isRented: false,
       name: "The Cruiser",
       price: 120,
@@ -101,7 +112,9 @@ async function seedVans(db: AppDb) {
       description: "Currently in the shop for engine work",
       hostId: HOST_ID,
       id: IDS.repairSimple,
-      imageUrl: "https://example.com/repair.jpg",
+      photoKeys: [
+        testPhotoKey("vans/01900000-0000-7000-8000-000000000010/cover.avif"),
+      ],
       isRented: false,
       name: "Shop Bound",
       price: 50,
@@ -334,8 +347,11 @@ describe("createVan", () => {
       description: "Brand new listing",
       discount: 0,
       hostId: HOST_ID,
-      imageUrl: "https://example.com/new.jpg",
+      id: testVanId("01900000-0000-7000-8000-000000000099"),
       name: "Fresh Wheels",
+      photoKeys: [
+        testPhotoKey("vans/01900000-0000-7000-8000-000000000099/cover.avif"),
+      ],
       price: 90,
       slug: testVanSlug("fresh-wheels"),
       state: VanState.AVAILABLE,

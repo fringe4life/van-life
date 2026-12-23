@@ -18,7 +18,6 @@ import {
   toUpperCase,
   transform,
   trim,
-  url,
 } from "valibot";
 import { MAX_ADD } from "~/constants/constants";
 import { vanState, vanType } from "~/db/van-catalog";
@@ -44,7 +43,6 @@ export const addVanSchema = object({
     minValue(0),
     maxValue(50)
   ),
-  imageUrl: pipe(string(), url(), regex(/unsplash.*[?&]w=/u)),
   name: pipe(
     string(),
     trim(),

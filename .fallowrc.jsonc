@@ -51,7 +51,8 @@
     "doctor.config.ts",
     "docs/lab/**",
     ".cursor/**",
-    "cloudflare.config.ts"
+    "cloudflare.config.ts",
+    "media/cloudflare.config.ts"
   ],
   // Panda outdir is gitignored codegen (`styled-system` in .gitignore).
   // Built-in pandacss plugin only keeps panda.config.ts as an entry;
@@ -140,7 +141,7 @@
       },
       {
         "name": "server",
-        "patterns": ["app/db/**", "app/middleware/**", "workers/**"]
+        "patterns": ["app/db/**", "app/middleware/**", "workers/**", "media/**"]
       }
     ],
     "rules": [

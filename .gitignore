@@ -34,3 +34,7 @@ styled-system
 .dev.vars*
 !.dev.vars.example
 .cloudflare/
+
+# Seed van AVIF pixels (R2 inputs). Keys live in vans.ts; keep van-photos/README.md.
+# Public Home/About heroes in public/*-hero*.avif stay tracked.
+app/db/seed-data/van-photos/**/*.avif

@@ -2,10 +2,13 @@ import type { SQL } from "drizzle-orm";
 import { and, asc, desc, eq, gt, lt } from "drizzle-orm";
 import type { AppDb } from "~/db/client.server";
 import { van } from "~/db/schema/van";
-import { vanSelectWithChrome } from "~/features/vans/dal/listing-chrome.server";
+import {
+  listingChromeFromRow,
+  vanSelectWithChrome,
+} from "~/features/vans/dal/listing-chrome.server";
 import type { BasePaginationParams } from "~/pagination/types";
 import { getCursorMetadata } from "~/pagination/utils/get-cursor-metadata.server";
-import type { UserId, VanId, VanSlug } from "~/types/ids";
+import type { PhotoKey, UserId, VanId, VanSlug } from "~/types/ids";
 
 export async function getHostVanBySlug(
   db: AppDb,
@@ -47,4 +50,24 @@ export function getHostVans(
     .where(and(...conditions))
     .orderBy(idOrder)
     .limit(take);
+}
+
+export async function setHostVanPhotoKeys(
+  db: AppDb,
+  hostId: UserId,
+  vanId: VanId,
+  photoKeys: PhotoKey[]
+) {
+  const [result] = await db
+    .update(van)
+    .set({ photoKeys })
+    .where(and(eq(van.id, vanId), eq(van.hostId, hostId)))
+    .returning();
+  if (!result) {
+    return null;
+  }
+  return {
+    ...result,
+    listingChrome: listingChromeFromRow(result.state, result.createdAt),
+  };
 }

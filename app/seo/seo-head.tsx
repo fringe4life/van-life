@@ -2,7 +2,7 @@ import { DEFAULT_OG_IMAGE, SITE_NAME } from "./constants";
 import type { PageSeo } from "./types";
 
 export const SeoHead = ({ title, description, url, image }: PageSeo) => {
-  const ogImage = image ?? DEFAULT_OG_IMAGE;
+  const ogImage = new URL(image ?? DEFAULT_OG_IMAGE, url).href;
 
   return (
     <>

@@ -1,5 +1,6 @@
 import { sql } from "drizzle-orm";
 import {
+  check,
   index,
   integer,
   real,
@@ -14,7 +15,7 @@ import {
   createTransactionId,
   createVanId,
 } from "~/lib/id.server";
-import type { RentId, UserId, VanId, VanSlug } from "~/types/ids";
+import type { PhotoKey, RentId, UserId, VanId, VanSlug } from "~/types/ids";
 import { user } from "./auth";
 
 function sqliteTextEnum<T extends string>(
@@ -35,9 +36,11 @@ export const van = sqliteTable(
       .notNull()
       .references(() => user.id),
     id: uuidv7PrimaryKey(createVanId),
-    imageUrl: text("imageUrl").notNull(),
     isRented: integer("isRented", { mode: "boolean" }).default(false).notNull(),
     name: text("name").notNull().unique(),
+    photoKeys: text("photoKeys", { mode: "json" })
+      .$type<PhotoKey[]>()
+      .notNull(),
     price: integer("price").notNull(),
     slug: text("slug").notNull().unique().$type<VanSlug>(),
     state: text("state", {
@@ -46,6 +49,10 @@ export const van = sqliteTable(
     type: text("type", { enum: sqliteTextEnum(vanType.values) }).notNull(),
   },
   (table) => [
+    check(
+      "Van_photoKeys_count",
+      sql`json_type(${table.photoKeys}) = 'array' AND json_array_length(${table.photoKeys}) BETWEEN 1 AND 4`
+    ),
     index("Van_hostId_id_idx").on(table.hostId, table.id),
     index("Van_type_id_idx").on(table.type, table.id),
   ]
