@@ -1,0 +1,38 @@
+# `Actions lockfile`: fails a PR whose actions.lock no longer covers its workflows.
+#
+# Without this, a stale lockfile only surfaces as `startup_failure` after merge
+# (Require lockfile policy). `--verify` is the frozen check: it writes nothing.
+# Locally the offline `--verify-local` runs from lint-staged.
+#
+# Runs when workflows change, like Zizmor. The extension is pinned to a release.
+name: Actions lockfile
+
+on:
+  pull_request:
+    paths: [ ".github/workflows/**" ]
+  push:
+    branches: [ master ]
+    paths: [ ".github/workflows/**" ]
+
+permissions: {}
+
+jobs:
+  verify:
+    name: Verify actions.lock
+    runs-on: ubuntu-24.04-firewall
+    cache-mode: read
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify lockfile
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh extension install github/gh-actions-lock --pin v0.4.1
+          gh actions-lock --verify

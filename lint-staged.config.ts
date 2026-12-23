@@ -31,7 +31,7 @@ const runFallowDeadCode = (files: readonly string[]): void => {
   }
 };
 
-/** Front doors stay front doors: line caps and links (#675). */
+/** Front doors stay front doors: line caps and links (#675, #721). */
 const readmeChecks = () => ["bun scripts/docs/check-readme.mjs"];
 
 export default {
@@ -46,8 +46,11 @@ export default {
     runCommand("bun", ["run", "audit"]);
     return [];
   },
-  // One brace glob so staging both files still runs the gate once.
-  "{README.md,CONTRIBUTING.md}": readmeChecks,
+  // One brace glob so staging several front doors still runs the gate once.
+  "{README.md,CONTRIBUTING.md,.github/workflows/README.md}": readmeChecks,
+  // Offline coverage check; CI runs the full `--verify` (actions-lock.yml).
+  ".github/workflows/{*.yml,actions.lock}": () =>
+    "gh actions-lock --verify-local",
   "*.{js,jsx,ts,tsx,json,jsonc,css,scss,md,mdx}": () => "bun fix",
   "**/*.{js,jsx,ts,tsx}": () =>
     "bunx react-doctor --staged --blocking warning --no-score -y",

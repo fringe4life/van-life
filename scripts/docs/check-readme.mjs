@@ -1,58 +1,74 @@
 #!/usr/bin/env node
 /**
- * Front-door gate (#675): README.md and CONTRIBUTING.md stay front doors, not
+ * Front-door gate (#675, #721): front doors stay front doors, not
  * implementation logs.
  *
  * Asserts:
- * 1. README.md is within its line cap.
- * 2. CONTRIBUTING.md is within its line and character caps.
- * 3. Every relative link in README.md and CONTRIBUTING.md resolves.
+ * 1. Each front door is within its line (and, where set, character) cap.
+ * 2. README.md exists.
+ * 3. Every relative link in a front door resolves from that file's folder.
  */
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
-const lineCap = 150;
-const contributingCaps = { chars: 4000, lines: 60 };
-const frontDoorFiles = ["README.md", "CONTRIBUTING.md"];
 const trailingNewline = /\n$/u;
 
+const uncapped = Number.POSITIVE_INFINITY;
+
+const frontDoors = [
+  {
+    chars: uncapped,
+    file: "README.md",
+    lines: 150,
+    move: "Move the detail into docs/ or CONTRIBUTING.md instead of growing the front door.",
+    required: true,
+  },
+  {
+    chars: 4000,
+    file: "CONTRIBUTING.md",
+    lines: 60,
+    move: "Move the detail into DESIGN.md or an ADR under docs/adr/.",
+    required: false,
+  },
+  {
+    chars: uncapped,
+    file: ".github/workflows/README.md",
+    lines: 20,
+    move: "Keep only what the YAML and repo settings cannot say; open a GitHub issue for follow-ups instead of writing them into prose.",
+    required: false,
+  },
+];
+
 const failures = [];
+const summary = [];
 
-const readmeSize = sizeOf("README.md");
-const readmeLines = readmeSize?.lines ?? 0;
+for (const door of frontDoors) {
+  const size = sizeOf(door.file);
 
-if (!readmeSize) {
-  failures.push("README.md is missing.");
-} else if (readmeLines > lineCap) {
-  failures.push(
-    `README.md is ${readmeLines} lines; the cap is ${lineCap}. Move the detail into docs/ or CONTRIBUTING.md instead of growing the front door.`
-  );
-}
-
-const contributingSize = sizeOf("CONTRIBUTING.md");
-
-if (contributingSize) {
-  if (contributingSize.lines > contributingCaps.lines) {
-    failures.push(
-      `CONTRIBUTING.md is ${contributingSize.lines} lines; the cap is ${contributingCaps.lines}. Move the detail into DESIGN.md, an ADR under docs/adr/, or .github/workflows/README.md.`
-    );
-  }
-
-  if (contributingSize.chars > contributingCaps.chars) {
-    failures.push(
-      `CONTRIBUTING.md is ${contributingSize.chars} characters; the cap is ${contributingCaps.chars}. Same rule: move the detail into its owning doc.`
-    );
-  }
-}
-
-for (const file of frontDoorFiles) {
-  if (!existsSync(resolve(root, file))) {
+  if (!size) {
+    if (door.required) {
+      failures.push(`${door.file} is missing.`);
+    }
     continue;
   }
 
-  for (const match of read(file).matchAll(/\]\((?<target>[^)\s]+)\)/gu)) {
+  summary.push(`${door.file} ${size.lines}/${door.lines} lines`);
+
+  if (size.lines > door.lines) {
+    failures.push(
+      `${door.file} is ${size.lines} lines; the cap is ${door.lines}. ${door.move}`
+    );
+  }
+
+  if (size.chars > door.chars) {
+    failures.push(
+      `${door.file} is ${size.chars} characters; the cap is ${door.chars}. ${door.move}`
+    );
+  }
+
+  for (const match of read(door.file).matchAll(/\]\((?<target>[^)\s]+)\)/gu)) {
     const target = match.groups?.target ?? "";
 
     if (
@@ -65,23 +81,21 @@ for (const file of frontDoorFiles) {
 
     const path = decodeURIComponent(target.split("#")[0].split("?")[0]);
 
-    if (path && !existsSync(resolve(root, path))) {
-      failures.push(`${file} links to ${target}, which does not exist.`);
+    if (path && !existsSync(resolve(root, dirname(door.file), path))) {
+      failures.push(`${door.file} links to ${target}, which does not exist.`);
     }
   }
 }
 
-const summary = `README.md ${readmeLines}/${lineCap} lines, CONTRIBUTING.md ${contributingSize?.lines ?? 0}/${contributingCaps.lines} lines`;
-
 if (failures.length > 0) {
-  console.error(`README checks failed (${summary}):`);
+  console.error(`README checks failed (${summary.join(", ")}):`);
   for (const failure of failures) {
     console.error(`  - ${failure}`);
   }
   process.exit(1);
 }
 
-console.log(`README checks passed (${summary}).`);
+console.log(`README checks passed (${summary.join(", ")}).`);
 
 function read(file) {
   return readFileSync(resolve(root, file), "utf8");
