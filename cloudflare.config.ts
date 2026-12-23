@@ -1,7 +1,10 @@
 import { bindings, defineConfig } from "cf/config";
 
 /**
- * Worker config for `@cloudflare/vite-plugin` v2 / `cf`.
+ * Worker config for `@cloudflare/vite-plugin` v2 / `cf` / `varlock-cf deploy`.
+ *
+ * `cf workers types` infers `Env` from `worker.env` here (`VAN_PHOTOS`, `IMAGES`,
+ * `DB`). Those names do not appear as identifiers in gitignored `.cloudflare/types`.
  *
  * D1 SQL migrations live in `app/db/migrations`. Pass that path on the CLI
  * (`cf d1 migrations apply … --dir app/db/migrations`); it is not expressible
@@ -26,6 +29,8 @@ export default defineConfig({
       notFoundHandling: "single-page-application",
     },
     env: {
+      VAN_PHOTOS: bindings.r2({ name: "van-life-photos" }),
+      IMAGES: bindings.images(),
       DB: bindings.d1({
         name: "van-life",
         id: "72a2a3ad-7768-4a39-99de-ce609c8c79b8",

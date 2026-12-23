@@ -4,9 +4,7 @@ import { css } from "styled-system/css/css";
 import { cx } from "styled-system/css/cx";
 import { viewTransition } from "styled-system/css/view-transition";
 import { cq, flex, grid } from "styled-system/patterns";
-import { createWebPSrcSet } from "~/components/image/create-optimized-src-set";
 import { Image } from "~/components/image/image";
-import { HIGH_QUALITY_IMAGE_QUALITY } from "~/components/image/img-constants";
 import { ItemList } from "~/components/item-list";
 import { CustomNavLink } from "~/components/links/custom-nav-link";
 import { Badge } from "~/components/ui/badge";
@@ -18,6 +16,7 @@ import {
   CardTitle,
 } from "~/components/ui/card";
 import { viewTransitionShare } from "~/components/view-transition-share";
+import { photoUrl } from "~/features/vans/photo-url";
 import type { VanProps } from "~/features/vans/types";
 import { navLinkClassName } from "~/navigation/styles";
 import type { Prettify } from "~/types";
@@ -27,7 +26,6 @@ import { VanPrice } from "../van-price";
 import { vanViewTransitionName } from "../van-view-transitions";
 import type { HostVanDetailNavItem } from "./get-host-van-detail-nav-items";
 
-const HOST_VAN_DETAIL_IMG_SIZES = [200, 250, 300, 400] as const;
 const fadeSlideTransition = viewTransition("fadeSlide");
 
 type VanDetailCardProps = Prettify<
@@ -48,13 +46,7 @@ const VanDetailCard = ({
   className,
   navItems,
 }: VanDetailCardProps) => {
-  const { imageUrl, name, type } = van;
-
-  const srcSet = createWebPSrcSet(imageUrl, {
-    aspectRatio: "1:1",
-    quality: HIGH_QUALITY_IMAGE_QUALITY, // Higher quality for detail view
-    sizes: HOST_VAN_DETAIL_IMG_SIZES,
-  });
+  const { photoKeys, name, type } = van;
 
   return (
     <div
@@ -103,9 +95,7 @@ const VanDetailCard = ({
                   height="300"
                   loading="eager"
                   pictureClassName={css({ aspectRatio: "square" })}
-                  sizes="(min-width: 1280px) 300px, (min-width: 768px) 200px, 400px"
-                  src={imageUrl}
-                  srcSet={srcSet}
+                  src={photoUrl(photoKeys[0])}
                   width="300"
                 />
               </ViewTransition>

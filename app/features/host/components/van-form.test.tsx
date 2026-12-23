@@ -6,6 +6,8 @@ import { createMemoryRouter, RouterProvider } from "react-router";
 import { VanType } from "~/db/enums";
 import { VanForm } from "./van-form";
 
+const COVER_LABEL = /Cover/u;
+
 type VanFormProps = ComponentProps<typeof VanForm>;
 
 const noopSubmit: VanFormProps["onSubmit"] = () => undefined;
@@ -45,7 +47,13 @@ describe("VanForm", () => {
       "number"
     );
     expect(screen.getByLabelText("Description")).toHaveValue("");
-    expect(screen.getByLabelText("Image URL")).toHaveAttribute("type", "url");
+    expect(screen.getByLabelText(COVER_LABEL)).toHaveAttribute("type", "file");
+    expect(
+      screen.getByText("Used on cards, public detail, and link previews")
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText("Photo 2")).toHaveAttribute("type", "file");
+    expect(screen.getByLabelText("Photo 3")).toHaveAttribute("type", "file");
+    expect(screen.getByLabelText("Photo 4")).toHaveAttribute("type", "file");
     expect(screen.getByLabelText("Type")).toHaveDisplayValue("");
     expect(screen.getByLabelText("Discount (%)")).toHaveValue(0);
 
@@ -65,7 +73,6 @@ describe("VanForm", () => {
       formDataDefaults: {
         description: "A rugged weekender",
         discount: "10",
-        imageUrl: "https://images.unsplash.com/van.jpg",
         name: "Silver Bullet",
         price: "80",
         type: VanType.SIMPLE,
@@ -77,9 +84,7 @@ describe("VanForm", () => {
     expect(screen.getByLabelText("Description")).toHaveValue(
       "A rugged weekender"
     );
-    expect(screen.getByLabelText("Image URL")).toHaveValue(
-      "https://images.unsplash.com/van.jpg"
-    );
+    expect(screen.getByLabelText(COVER_LABEL)).toHaveAttribute("type", "file");
     expect(screen.getByLabelText("Type")).toHaveValue(VanType.SIMPLE);
     expect(screen.getByLabelText("Discount (%)")).toHaveValue(10);
   });
@@ -138,6 +143,10 @@ describe("VanForm", () => {
     });
 
     renderVanForm({ onSubmit });
+    const cover = new File([new Uint8Array([0xff, 0xd8, 0xff])], "cover.jpg", {
+      type: "image/jpeg",
+    });
+    await user.upload(screen.getByLabelText(COVER_LABEL), cover);
     await user.click(screen.getByRole("button", { name: "Add your van" }));
 
     expect(onSubmit).toHaveBeenCalledTimes(1);

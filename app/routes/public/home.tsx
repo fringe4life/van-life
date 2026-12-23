@@ -3,9 +3,7 @@ import { data, href } from "react-router";
 import { css } from "styled-system/css/css";
 import { cx } from "styled-system/css/cx";
 import { grid } from "styled-system/patterns";
-import { createWebPSrcSet } from "~/components/image/create-optimized-src-set";
 import { Image } from "~/components/image/image";
-import { HIGH_QUALITY_IMAGE_QUALITY } from "~/components/image/img-constants";
 import { CustomLink } from "~/components/links/custom-link";
 import { PendingUI } from "~/components/pending-ui";
 import { buttonVariants } from "~/components/ui/button-variants";
@@ -15,30 +13,11 @@ import {
   forwardDataHeaders,
   PUBLIC_SHORT_CACHE_HEADERS,
 } from "~/constants/cache-headers";
+import { DEFAULT_OG_IMAGE } from "~/seo/constants";
 import { SeoHead } from "~/seo/seo-head";
 import { fullLayout } from "~/styles";
 
 import type { Route } from "./+types/home";
-
-const HOME_IMG_URL =
-  "https://images.unsplash.com/photo-1671783181591-55f8e18fbb21?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OHx8Y2FtcGVydmFuJTIwc2l0ZXxlbnwwfDB8MHx8fDI%3D";
-
-const HOME_MOBILE_IMG_SIZES = [300, 450, 600, 750] as const;
-const HOME_DESKTOP_IMG_SIZES = [800, 1000, 1200, 1400] as const;
-
-// Art-direct portrait and landscape crops independently so the mask and hero
-// layout always receive the intended aspect ratio at each breakpoint.
-const mobileSrcSet = createWebPSrcSet(HOME_IMG_URL, {
-  aspectRatio: "2:3",
-  quality: HIGH_QUALITY_IMAGE_QUALITY,
-  sizes: HOME_MOBILE_IMG_SIZES,
-});
-const desktopSrcSet = createWebPSrcSet(HOME_IMG_URL, {
-  aspectRatio: "16:9",
-  quality: HIGH_QUALITY_IMAGE_QUALITY,
-  sizes: HOME_DESKTOP_IMG_SIZES,
-});
-const sizes = "100vw";
 
 export const headers = forwardDataHeaders;
 
@@ -59,7 +38,7 @@ export const loader = async ({ request }: Route.LoaderArgs) => {
   const { buildHomePageSeo } = await import("~/seo/build-page-seo.server");
 
   return data(
-    { seo: buildHomePageSeo(request, HOME_IMG_URL) },
+    { seo: buildHomePageSeo(request, DEFAULT_OG_IMAGE) },
     { headers: PUBLIC_SHORT_CACHE_HEADERS }
   );
 };
@@ -91,13 +70,13 @@ const HomeImage = () => (
       })}
     />
     <Image
-      alt="Camper van on scenic road"
+      alt="Camper van and tents beside a forest stream"
       className={css({
         inlineSize: "full",
       })}
       decoding="sync"
       fetchPriority="high"
-      height={900}
+      height={720}
       loading="eager"
       pictureClassName={css({
         blockSize: "full",
@@ -105,24 +84,15 @@ const HomeImage = () => (
         inset: 0,
         position: "absolute",
       })}
-      sizes={sizes}
       sources={[
         {
-          media: "(max-width: 767px)",
-          sizes,
-          srcSet: mobileSrcSet,
-          type: "image/webp",
-        },
-        {
-          media: "(min-width: 768px)",
-          sizes,
-          srcSet: desktopSrcSet,
-          type: "image/webp",
+          media: "(width < 768px)",
+          srcSet: "/home-hero-mobile.avif",
+          type: "image/avif",
         },
       ]}
-      src={HOME_IMG_URL}
-      srcSet={desktopSrcSet}
-      width={1600}
+      src={DEFAULT_OG_IMAGE}
+      width={1280}
     />
   </div>
 );

@@ -7,7 +7,6 @@ import { pendingVanFromFormData } from "./pending-van-from-form-data";
 
 const validAddVanForm = {
   description: "A rugged camper",
-  imageUrl: "https://images.unsplash.com/photo-x?w=300",
   name: "Beach Bum",
   price: "80",
   type: "SIMPLE",
@@ -32,7 +31,6 @@ describe("pendingVanFromFormData", () => {
         {
           description: "A rugged camper",
           discount: "10",
-          imageUrl: "https://images.unsplash.com/photo-x?w=300",
           name: "Beach Bum",
           price: "80",
           type: "rugged",
@@ -44,8 +42,8 @@ describe("pendingVanFromFormData", () => {
       description: "A rugged camper",
       discount: 10,
       id: "pending:ck-1",
-      imageUrl: "https://images.unsplash.com/photo-x?w=300",
       name: "Beach Bum",
+      photoKeys: [],
       price: 80,
       slug: testVanSlug("beach-bum"),
       status: "pending",

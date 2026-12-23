@@ -4,8 +4,10 @@ import type { VanType } from "~/db/enums";
 import { DEFAULT_OG_IMAGE, VANS_DESCRIPTION } from "~/seo/constants";
 import { getSiteOrigin } from "~/seo/get-site-origin.server";
 import type { PageSeo } from "~/seo/types";
+import type { PhotoKey } from "~/types/ids";
 import { loadVansSearchParams } from "./loaders.server";
 import { vansParsers } from "./parsers";
+import { photoUrl } from "./photo-url";
 
 const serializeCanonicalVanListParams = createSerializer(vansParsers, {
   processUrlSearchParams: (searchParams) => {
@@ -65,10 +67,15 @@ export const buildVansPageSeo = (request: Request): PageSeo => {
 
 export const buildVanDetailPageSeo = (
   request: Request,
-  van: { name: string; description: string; imageUrl: string; slug: string }
+  van: {
+    name: string;
+    description: string;
+    photoKeys: PhotoKey[];
+    slug: string;
+  }
 ): PageSeo => ({
   description: `${van.name} - ${van.description}`,
-  image: van.imageUrl,
+  image: van.photoKeys[0] ? photoUrl(van.photoKeys[0]) : DEFAULT_OG_IMAGE,
   title: `${van.name} | Van Life`,
   url: buildVanDetailCanonicalUrl(request, van.slug),
 });

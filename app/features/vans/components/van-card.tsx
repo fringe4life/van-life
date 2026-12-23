@@ -3,7 +3,6 @@ import { css } from "styled-system/css/css";
 import { cx } from "styled-system/css/cx";
 import { viewTransition } from "styled-system/css/view-transition";
 import { cq, grid } from "styled-system/patterns";
-import { createWebPSrcSet } from "~/components/image/create-optimized-src-set";
 import { listImagePriorityProps } from "~/components/image/list-image-priority-props";
 import { ProgressiveImage } from "~/components/image/progressive-image";
 import { CustomLink } from "~/components/links/custom-link";
@@ -11,14 +10,31 @@ import { scrollReveal } from "~/components/scroll-reveal-recipe";
 import { Badge } from "~/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "~/components/ui/card";
 import { viewTransitionShare } from "~/components/view-transition-share";
+import { photoUrl } from "~/features/vans/photo-url";
 import type { VanCardProps } from "~/features/vans/types";
 import { isPendingVan } from "~/features/vans/types";
 import { usePaginationSliceLock } from "~/pagination/components/pagination-page-epoch";
+import { bgSkeleton } from "~/styles";
 import { VanBadge } from "./van-badge";
 import { vanCard } from "./van-card-recipe";
 import { vanViewTransitionName } from "./van-view-transitions";
 
-const VAN_CARD_IMG_SIZES = [200, 250, 300, 350] as const;
+// gridMax fits two 300px tracks plus a 2rem gap. The 15rem filter rail
+// starts at lg; once a card reaches 26rem its image track is fixed at 200px.
+const CARD_SIZES = [
+  "(min-width: 77rem) 200px",
+  "(min-width: 64rem) calc(50vw - 15.5rem - 2px)",
+  "(min-width: 55.5rem) 200px",
+  "(min-width: calc(600px + 3.5rem)) calc(50vw - 4.75rem - 2px)",
+  "(min-width: 27.5rem) 200px",
+  "calc(100vw - 4.5rem - 2px)",
+].join(", ");
+
+const coverClass = css({
+  aspectRatio: "square",
+  borderRadius: "md",
+  inlineSize: "full",
+});
 
 const enter = viewTransition({
   new: {
@@ -42,16 +58,15 @@ const VanCard = ({
   linkCoversCard = true,
   priceTransitionName,
 }: VanCardProps) => {
-  const { type, name, imageUrl } = van;
+  const { type, name, photoKeys } = van;
   const pending = isPendingVan(van);
   const transitionId = pending ? van.clientKey : van.id;
   const listingChrome = pending ? undefined : van.listingChrome;
   const mutePagerEnterExit = usePaginationSliceLock();
 
-  const srcSet = createWebPSrcSet(imageUrl, {
-    aspectRatio: "1:1",
-    sizes: VAN_CARD_IMG_SIZES,
-  });
+  const [cover] = photoKeys;
+  const thumbnail = cover && photoUrl(cover, 400);
+  const priority = listImagePriorityProps(imageIndex);
 
   return (
     <ViewTransition
@@ -112,21 +127,28 @@ const VanCard = ({
               {...viewTransitionShare}
               name={vanViewTransitionName.image(transitionId)}
             >
-              <ProgressiveImage
-                alt={name}
-                className={css({
-                  aspectRatio: "square",
-                  borderRadius: "md",
-                  inlineSize: "full",
-                })}
-                height="200"
-                key={imageUrl} // remount ProgressiveImage when src changes
-                sizes="(max-width: 300px) 250px, (max-width: 400px) 300px, 350px"
-                src={imageUrl}
-                srcSet={srcSet}
-                width="200"
-                {...listImagePriorityProps(imageIndex)}
-              />
+              {thumbnail ? (
+                <ProgressiveImage
+                  alt={name}
+                  className={coverClass}
+                  height="400"
+                  key={thumbnail}
+                  sizes={
+                    priority.loading === "lazy"
+                      ? `auto, ${CARD_SIZES}`
+                      : CARD_SIZES
+                  }
+                  src={thumbnail}
+                  srcSet={`${thumbnail} 400w, ${photoUrl(cover)} 1000w`}
+                  width="400"
+                  {...priority}
+                />
+              ) : (
+                <div
+                  aria-hidden="true"
+                  className={cx(coverClass, bgSkeleton)}
+                />
+              )}
             </ViewTransition>
           </CardHeader>
 

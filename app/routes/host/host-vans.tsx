@@ -109,12 +109,17 @@ export const action = async ({ request, context }: Route.ActionArgs) => {
   const user = context.get(authContext);
   const db = context.get(dbContext);
 
-  const rawFormData = await request.formData();
+  const { listedPhotoFiles, PhotoError, readPhotoForm } = await import(
+    "~/features/vans/photos.server"
+  );
+
+  const rawFormData = await readPhotoForm(request);
   const clientKey = String(rawFormData.get("clientKey") ?? "");
   rawFormData.delete("clientKey");
 
   const formData = addVanFormEntries(rawFormData);
   const formValues = toVanFormValues(formData);
+  const files = listedPhotoFiles(rawFormData);
 
   const validation = validateSchema(addVanSchema, formData);
 
@@ -129,7 +134,27 @@ export const action = async ({ request, context }: Route.ActionArgs) => {
     } satisfies HostVansActionData);
   }
 
-  const result2 = await createHostVan(db, user.id, validation.data);
+  if (files.length === 0) {
+    return badRequest({
+      fieldErrors: { cover: "Cover photograph is required" },
+      formData: formValues,
+      ok: false,
+    } satisfies HostVansActionData);
+  }
+
+  let result2: Awaited<ReturnType<typeof createHostVan>>;
+  try {
+    result2 = await createHostVan(db, user.id, validation.data, files);
+  } catch (error) {
+    return badRequest({
+      formData: formValues,
+      formError:
+        error instanceof PhotoError
+          ? error.message
+          : "Something went wrong please try again later",
+      ok: false,
+    } satisfies HostVansActionData);
+  }
 
   if (result2.error || !result2.data) {
     return badRequest({
@@ -235,11 +260,16 @@ const HostVans = ({ loaderData }: Route.ComponentProps) => {
 
     const formData = addVanFormEntries(rawFormData);
     const validation = validateSchema(addVanSchema, formData);
+    const cover = rawFormData.get("cover");
+    const coverMissing = !(cover instanceof File) || cover.size === 0;
 
-    if (!validation.success) {
-      setClientFieldErrors(
-        schemaErrorsToFieldErrors(validation.errors, VAN_FORM_FIELDS)
-      );
+    if (!validation.success || coverMissing) {
+      setClientFieldErrors({
+        ...(validation.success
+          ? {}
+          : schemaErrorsToFieldErrors(validation.errors, VAN_FORM_FIELDS)),
+        ...(coverMissing ? { cover: "Cover photograph is required" } : {}),
+      });
       return;
     }
 
@@ -256,6 +286,7 @@ const HostVans = ({ loaderData }: Route.ComponentProps) => {
       addOptimisticItem(optimisticAction);
       fetcher.submit(rawFormData, {
         action: href("/host/vans"),
+        encType: "multipart/form-data",
         method: "POST",
       });
     });

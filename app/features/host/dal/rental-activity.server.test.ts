@@ -6,6 +6,7 @@ import { TransactionType, VanType } from "~/db/enums";
 import { user } from "~/db/schema/auth";
 import { rent, transaction, van } from "~/db/schema/van";
 import {
+  testPhotoKey,
   testRentId,
   testTransactionId,
   testUserId,
@@ -45,7 +46,7 @@ function createTestDb() {
       "discount" integer DEFAULT 0,
       "hostId" text NOT NULL,
       "id" text PRIMARY KEY,
-      "imageUrl" text NOT NULL,
+      "photoKeys" text NOT NULL,
       "isRented" integer DEFAULT false NOT NULL,
       "name" text NOT NULL UNIQUE,
       "price" integer NOT NULL,
@@ -101,7 +102,9 @@ async function seedRentalActivity(db: AppDb) {
     description: "Test van",
     hostId: HOST_ID,
     id: VAN_ID,
-    imageUrl: "https://example.com/van.jpg",
+    photoKeys: [
+      testPhotoKey("vans/01900000-0000-7000-8000-000000000010/cover.avif"),
+    ],
     isRented: false,
     name: "Test Van",
     price: 80,

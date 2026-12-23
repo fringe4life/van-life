@@ -60,7 +60,15 @@ function getRandomNumber(min = 3, max = 21) {
   return Math.floor(Math.random() * (max - min + 1)) + min;
 }
 
-function getCost(rentedAt: Date, rentedTo: Date, price: number) {
+function asUnixMs(value: Date | number): number {
+  return value instanceof Date ? value.getTime() : value;
+}
+
+function getCost(
+  rentedAt: Date | number,
+  rentedTo: Date | number,
+  price: number
+) {
   const MillisecondsPerSecond = 1000;
   const SecondsPerMinute = 60;
   const MinutesPerHour = 60;
@@ -69,7 +77,7 @@ function getCost(rentedAt: Date, rentedTo: Date, price: number) {
     MillisecondsPerSecond * SecondsPerMinute * MinutesPerHour * HoursPerDay;
 
   const daysDifferent = Math.ceil(
-    (rentedTo.getTime() - rentedAt.getTime()) / MillisecondsPerDay
+    (asUnixMs(rentedTo) - asUnixMs(rentedAt)) / MillisecondsPerDay
   );
   return price * daysDifferent;
 }

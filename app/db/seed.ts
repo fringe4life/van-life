@@ -1,6 +1,11 @@
+import { existsSync } from "node:fs";
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { $ } from "bun";
 import { asc, inArray } from "drizzle-orm";
 import { ENV } from "varlock/env";
 import { getPlatformProxy } from "wrangler";
+import { thumbnailKey } from "~/dal/brand-schemas/photo-key";
 import type { VanInsert } from "~/db/client.server";
 import { createDb } from "~/db/client.server";
 import { createD1HttpDb } from "~/db/d1-http.server";
@@ -12,7 +17,7 @@ import { rent, review, transaction, van } from "./schema/van";
 import { rents } from "./seed-data/rents";
 import { reviews } from "./seed-data/reviews";
 import { transactions } from "./seed-data/transactions";
-import { vans } from "./seed-data/vans";
+import { seedPhotos, vans } from "./seed-data/vans";
 import {
   chunksOf,
   clampRentalEndToNow,
@@ -33,6 +38,37 @@ const VAN_COLS = 12;
 const RENT_COLS = 6;
 const REVIEW_COLS = 7;
 const TX_COLS = 7;
+const PHOTO_DIR = "app/db/seed-data/van-photos";
+const PHOTO_HTTP = { httpMetadata: { contentType: "image/avif" } } as const;
+
+function seedPhotoFiles(): { file: string; key: string }[] {
+  return seedPhotos.flatMap(({ filename, key }) => [
+    { file: join(PHOTO_DIR, filename), key },
+    { file: join(PHOTO_DIR, "400", filename), key: thumbnailKey(key) },
+  ]);
+}
+
+function presentSeedPhotoFiles() {
+  const files = seedPhotoFiles();
+  const present = files.filter(({ file }) => existsSync(file));
+  const skipped = files.length - present.length;
+  if (skipped > 0) {
+    console.warn(
+      `Skipping ${skipped} seed AVIF(s) not on disk (gitignored). D1 keys still point at R2; re-upload from a machine that has ${PHOTO_DIR} if the bucket is empty.`
+    );
+  }
+  return present;
+}
+
+async function putSeedPhotos(
+  put: (key: string, body: Uint8Array) => Promise<unknown>
+) {
+  await Promise.all(
+    presentSeedPhotoFiles().map(async ({ file, key }) => {
+      await put(key, await readFile(file));
+    })
+  );
+}
 
 const main = async () => {
   const remote = process.argv.includes("--remote");
@@ -76,7 +112,7 @@ const main = async () => {
         discount: state === VanState.ON_SALE ? getRandomDiscount() : 0,
         hostId: hosts[index % hosts.length].id,
         isRented: false,
-        slug: getSlug(seedVan.name),
+        slug: getSlug(seedVan.name.replaceAll("'", "")),
         state,
       };
     });
@@ -86,6 +122,24 @@ const main = async () => {
         db.insert(van).values(chunk)
       )
     );
+
+    if (remote) {
+      await Promise.all(
+        presentSeedPhotoFiles().map(
+          ({ file, key }) =>
+            $`bunx cf r2 objects put ${key} --bucket-name van-life-photos --file ${file} --content-type image/avif`
+        )
+      );
+    } else {
+      if (!proxy) {
+        throw new Error("Local seed needs the VAN_PHOTOS R2 binding");
+      }
+      const bucket = (proxy.env as { VAN_PHOTOS?: R2Bucket }).VAN_PHOTOS;
+      if (!bucket) {
+        throw new Error("Local seed needs the VAN_PHOTOS R2 binding");
+      }
+      await putSeedPhotos((key, body) => bucket.put(key, body, PHOTO_HTTP));
+    }
 
     const vanRecords = await db.select().from(van);
     const vanById = new Map(vanRecords.map((v) => [v.id, v]));

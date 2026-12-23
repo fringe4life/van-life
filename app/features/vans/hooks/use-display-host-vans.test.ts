@@ -5,7 +5,12 @@ import type {
   PendingVan,
   VanWithChrome,
 } from "~/features/vans/types";
-import { testUserId, testVanId, testVanSlug } from "~/test/branded-ids";
+import {
+  testPhotoKey,
+  testUserId,
+  testVanId,
+  testVanSlug,
+} from "~/test/branded-ids";
 import { useDisplayHostVans } from "./use-display-host-vans";
 
 const HOST_ID = testUserId("01900000-0000-7000-8000-000000000001");
@@ -26,7 +31,9 @@ function makeVan(
     description: "A fine van",
     discount: 0,
     hostId: HOST_ID,
-    imageUrl: "https://example.com/van.jpg",
+    photoKeys: [
+      testPhotoKey("vans/01900000-0000-7000-8000-000000000010/cover.avif"),
+    ],
     isRented: false,
     listingChrome: VanState.AVAILABLE,
     name: "Test Van",
@@ -44,7 +51,7 @@ function makePending(
     description: "Pending van",
     discount: 0,
     id: `pending_${overrides.clientKey}`,
-    imageUrl: "",
+    photoKeys: [],
     name: "Pending",
     price: 80,
     status: "pending",

@@ -11,7 +11,12 @@ import {
   getVanForRentBySlug,
 } from "~/features/host/dal/rental.server";
 import { rentVan } from "~/features/host/services/rental.server";
-import { testUserId, testVanId, testVanSlug } from "~/test/branded-ids";
+import {
+  testPhotoKey,
+  testUserId,
+  testVanId,
+  testVanSlug,
+} from "~/test/branded-ids";
 
 const HOST_ID = testUserId("01900000-0000-7000-8000-000000000001");
 const RENTER_ID = testUserId("01900000-0000-7000-8000-000000000002");
@@ -42,7 +47,7 @@ function createTestDb() {
       "discount" integer DEFAULT 0,
       "hostId" text NOT NULL,
       "id" text PRIMARY KEY,
-      "imageUrl" text NOT NULL,
+      "photoKeys" text NOT NULL,
       "isRented" integer DEFAULT false NOT NULL,
       "name" text NOT NULL UNIQUE,
       "price" integer NOT NULL,
@@ -90,7 +95,9 @@ async function seedRentVans(db: AppDb) {
       description: "Surf-ready portable home with cool features",
       hostId: HOST_ID,
       id: IDS.beachBum,
-      imageUrl: "https://example.com/beach-bum.jpg",
+      photoKeys: [
+        testPhotoKey("vans/01900000-0000-7000-8000-000000000010/cover.avif"),
+      ],
       isRented: false,
       name: "Beach Bum",
       price: 80,
@@ -102,7 +109,9 @@ async function seedRentVans(db: AppDb) {
       description: "Owned by the renter",
       hostId: RENTER_ID,
       id: IDS.renterOwned,
-      imageUrl: "https://example.com/renter-owned.jpg",
+      photoKeys: [
+        testPhotoKey("vans/01900000-0000-7000-8000-000000000010/cover.avif"),
+      ],
       isRented: false,
       name: "Renter Wheels",
       price: 70,
@@ -114,7 +123,9 @@ async function seedRentVans(db: AppDb) {
       description: "Currently in the shop for engine work",
       hostId: HOST_ID,
       id: IDS.inRepair,
-      imageUrl: "https://example.com/repair.jpg",
+      photoKeys: [
+        testPhotoKey("vans/01900000-0000-7000-8000-000000000010/cover.avif"),
+      ],
       isRented: false,
       name: "Shop Bound",
       price: 50,
@@ -126,7 +137,9 @@ async function seedRentVans(db: AppDb) {
       description: "Already out with another renter",
       hostId: HOST_ID,
       id: IDS.alreadyRented,
-      imageUrl: "https://example.com/rented.jpg",
+      photoKeys: [
+        testPhotoKey("vans/01900000-0000-7000-8000-000000000010/cover.avif"),
+      ],
       isRented: true,
       name: "Taken Van",
       price: 90,
@@ -138,7 +151,9 @@ async function seedRentVans(db: AppDb) {
       description: "Discounted but still rentable",
       hostId: HOST_ID,
       id: IDS.onSale,
-      imageUrl: "https://example.com/sale.jpg",
+      photoKeys: [
+        testPhotoKey("vans/01900000-0000-7000-8000-000000000010/cover.avif"),
+      ],
       isRented: false,
       name: "Sale Wheels",
       price: 60,

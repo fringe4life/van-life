@@ -1,3 +1,4 @@
+export type { PhotoKey } from "~/dal/brand-schemas/photo-key";
 export type { RentId } from "~/dal/brand-schemas/rent-id";
 export type { ReviewId } from "~/dal/brand-schemas/review-id";
 export type { TransactionId } from "~/dal/brand-schemas/transaction-id";

@@ -1,5 +1,8 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
+  // Deploy and Vite/`cf` read cloudflare.config.ts. This file is Wrangler-only:
+  // getPlatformProxy local seed and `wrangler types`. Keep R2 + Images in both
+  // until local seed has a `cf` persist path (#673).
   "name": "van-life",
   "main": "./workers/app.ts",
   "compatibility_date": "2026-09-30",
@@ -14,6 +17,15 @@
     "directory": "./build/client",
     "not_found_handling": "single-page-application"
   },
+  "images": {
+    "binding": "IMAGES"
+  },
+  "r2_buckets": [
+    {
+      "binding": "VAN_PHOTOS",
+      "bucket_name": "van-life-photos"
+    }
+  ],
   "d1_databases": [
     {
       "binding": "DB",

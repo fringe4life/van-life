@@ -8,7 +8,12 @@ import {
   DEFAULT_CURSOR,
   DEFAULT_LIMIT,
 } from "~/pagination/pagination-constants";
-import { testUserId, testVanId, testVanSlug } from "~/test/branded-ids";
+import {
+  testPhotoKey,
+  testUserId,
+  testVanId,
+  testVanSlug,
+} from "~/test/branded-ids";
 
 const van = {
   createdAt: new Date("2024-01-01T00:00:00Z"),
@@ -16,7 +21,9 @@ const van = {
   discount: 0,
   hostId: testUserId("01900000-0000-7000-8000-000000000001"),
   id: testVanId("01900000-0000-7000-8000-000000000010"),
-  imageUrl: "https://example.com/van.jpg",
+  photoKeys: [
+    testPhotoKey("vans/01900000-0000-7000-8000-000000000010/cover.avif"),
+  ],
   isRented: false,
   listingChrome: VanState.AVAILABLE,
   name: "Test Van",
