@@ -1,6 +1,6 @@
 # Van Life
 
-Host-listed vans, occupancy, and how a listing is shown to renters.
+Host-listed vans, occupancy, how a listing is shown to renters, and the photographs that depict them.
 
 ## Language
 
@@ -27,3 +27,15 @@ _Avoid_: available, Available
 **Listing chrome**:
 The single card border and wash. Priority: In repair, then On sale, then Newness, then none.
 _Avoid_: stacking every fact into one badge
+
+**Hero**:
+A marketing photograph on a public marketing page, showing the mood of a van vacation.
+_Avoid_: banner, unsplash image, background
+
+**Van photo**:
+One photograph of a listed camper. A van has an ordered list of at most four. Public listing pages show only the **Cover**.
+_Avoid_: imageUrl, unsplash, hero
+
+**Cover**:
+The first **Van photo** in that list. Cards, public detail, and Open Graph use it.
+_Avoid_: thumbnail, primary image, featured image
