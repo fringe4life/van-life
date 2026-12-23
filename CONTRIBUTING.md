@@ -1,29 +1,21 @@
-# Contributing
-
-Setup, commands and gates. The [README](./README.md) is the front door; this file keeps only what a config, an ADR or a vendor doc does not say.
-
-## Runtime
-
-Bun drives install, scripts and tests. React Router framework mode + Vite; the Worker entry is [`workers/app.ts`](./workers/app.ts).
-
 ## Setup
 
-`bun install` runs `prepare` (Husky + `panda codegen`). If `@styled-system/*` imports fail, re-run `bunx panda codegen` ([DESIGN.md](./DESIGN.md)).
+Scripts live in [`package.json`](./package.json); Bun runs them. `bun install` runs `prepare` (Husky + `panda codegen`). If `@styled-system/*` imports fail, re-run `bunx panda codegen` ([DESIGN.md](./DESIGN.md)).
 
-Environment: [`.env.schema`](./.env.schema) declares every name. Use `.env.local` for overrides. Non-test envs may resolve secrets via Bitwarden (`.env.bitwarden`). Typed access: `ENV` from `varlock/env`. Runtime DB is the Worker D1 binding `env.DB`, not a connection string.
+Environment: [`.env.schema`](./.env.schema) declares every name; override in `.env.local`. Non-test envs resolve secrets through Bitwarden (`.env.bitwarden`), so `dev`, `build`, and `typecheck` need network. Offline, `bunx tsc` checks types against the last generated types. Read env through `ENV` from `varlock/env`.
 
-D1: create the database, set `id` on `DB` in [`cloudflare.config.ts`](./cloudflare.config.ts), then `bun run db:generate` and `bun run db:migrate:local`. Seed after you have users: `bun run db:seed:local`.
+## Database (D1)
 
-## Commands
+The app reads the Worker binding `env.DB`, not a connection string.
 
-Every script is in [`package.json`](./package.json). Common ones: `dev`, `build`, `preview`, `typecheck`, `test`, `check` / `fix`, `db:*`, `deploy:project` / `deploy:upload` / `deploy:versions`.
+1. Create the database. Put its id on `DB` in [`cloudflare.config.ts`](./cloudflare.config.ts) **and** in the `db:migrate:*` / `db:optimize:*` scripts, which hardcode it.
+2. `bun run db:generate`, then `bun run db:migrate:local`.
+3. Sign up at least three users in the app, then `bun run db:seed:local`. The first three become hosts; seed refuses with fewer.
 
 ## Gates
 
-Pre-commit ([`lint-staged.config.ts`](./lint-staged.config.ts)): Biome, React Doctor, typecheck, tests, fallow on staged TS; dedupe + audit when the lockfile moves; `readme:check` when README or CONTRIBUTING changes.
-
-CI: [`.github/workflows/README.md`](./.github/workflows/README.md). Deploy: `varlock-cf` (`deploy:*` scripts).
+Pre-commit runs [`lint-staged.config.ts`](./lint-staged.config.ts). CI: [`.github/workflows/README.md`](./.github/workflows/README.md). Deploy goes through `varlock-cf` (`deploy:*` scripts).
 
 ## Where the detail lives
 
-Vocabulary: [`CONTEXT.md`](./CONTEXT.md). Styling: [`DESIGN.md`](./DESIGN.md). Icons, theme, fonts, dialog hydration, invokers, branded ids: [`docs/adr/`](./docs/adr) ([ADR-0006](./docs/adr/0006-brands-enter-by-a-guard.md)).
+Vocabulary: [`GLOSSARY.md`](./GLOSSARY.md). Styling: [`DESIGN.md`](./DESIGN.md). Decisions and why: [`docs/adr/`](./docs/adr).

@@ -35,7 +35,7 @@ bun run db:migrate:local
 bun run dev
 ```
 
-Open <http://localhost:5173>. Sign up a few users, then `bun run db:seed:local` if you want demo vans. Environment, database, and deploy detail: [CONTRIBUTING.md](./CONTRIBUTING.md).
+Open <http://localhost:5173>. Sign up at least three users, then `bun run db:seed:local` if you want demo vans. Environment, database, and deploy detail: [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## Folder structure
 
@@ -57,14 +57,14 @@ bun run test         # Bun test suite
 bun run readme:check # README / CONTRIBUTING line caps and links
 ```
 
-Pre-commit hooks and CI run the same gates; [CONTRIBUTING.md](./CONTRIBUTING.md) lists them.
+Pre-commit hooks and CI run the same gates; [CONTRIBUTING.md](./CONTRIBUTING.md) links them.
 
 ## Docs
 
 | Doc                                  | Covers                                             |
 | ------------------------------------ | -------------------------------------------------- |
-| [CONTRIBUTING.md](./CONTRIBUTING.md) | local setup, commands, hooks, deploy               |
+| [CONTRIBUTING.md](./CONTRIBUTING.md) | local setup, database, hooks, deploy               |
 | [DESIGN.md](./DESIGN.md)             | styling stack, tokens, browser floor               |
-| [CONTEXT.md](./CONTEXT.md)           | domain vocabulary (VanState, occupancy, …)         |
+| [GLOSSARY.md](./GLOSSARY.md)         | domain vocabulary (VanState, occupancy, Hero, …)   |
 | [docs/adr/](./docs/adr)              | durable decisions (icons, theme, fonts, dialog, …) |
 | [docs/lab/](./docs/lab)              | static type lab (`type-lab.html`)                  |
