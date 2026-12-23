@@ -1,6 +1,6 @@
 # Van Life
 
-Host-listed vans, occupancy, and how a listing is shown to renters — React Router 8 on Cloudflare Workers + D1.
+Host-listed vans, occupancy, and how a listing is shown to renters — React Router 8 on Cloudflare Workers + D1, with van photos in R2.
 
 ## Stack
 
@@ -23,7 +23,7 @@ Host-listed vans, occupancy, and how a listing is shown to renters — React Rou
 
 ## Quickstart
 
-Requires [Bun](https://bun.sh/) and a Cloudflare D1 database (`DB` in [`cloudflare.config.ts`](./cloudflare.config.ts)).
+Requires [Bun](https://bun.sh/), a Cloudflare D1 database (`DB`), an R2 bucket (`VAN_PHOTOS`), and the Images binding (`IMAGES`), all in [`cloudflare.config.ts`](./cloudflare.config.ts).
 
 ```bash
 git clone <repository-url>
@@ -41,7 +41,8 @@ Open <http://localhost:5173>. Sign up at least three users, then `bun run db:see
 
 ```text
 app/             routes, features, components, db, theme cookie, entrypoints
-workers/         Cloudflare Worker fetch handler
+workers/         Cloudflare Worker fetch handler and van photo serving
+media/           standalone Worker that serves van photos from R2
 theme/           Panda define* blocks: tokens, conditions, keyframes
 public/          masks, favicons, static assets
 docs/            ADRs and the type lab
