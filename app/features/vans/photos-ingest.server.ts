@@ -60,8 +60,8 @@ function streamFrom(bytes: Uint8Array): ReadableStream<Uint8Array> {
 }
 
 export async function readPhotoForm(request: Request): Promise<FormData> {
-  const length = Number(request.headers.get("content-length"));
-  if (Number.isFinite(length) && length > MAX_MULTIPART_BYTES) {
+  const length = Number(request.headers.get("content-length") ?? Number.NaN);
+  if (!(length <= MAX_MULTIPART_BYTES)) {
     throw data(
       { formError: "Upload is too large", ok: false },
       { status: 413 }
@@ -117,7 +117,8 @@ export async function ingestPhoto(
       .input(streamFrom(bytes))
       .transform({ fit: "cover", height: size, width: size })
       .output({ anim: false, format: "image/avif" });
-    return result.image();
+    // R2 put rejects streams without a known length.
+    return await new Response(result.image()).arrayBuffer();
   };
 
   const canonical = await avif(1000);

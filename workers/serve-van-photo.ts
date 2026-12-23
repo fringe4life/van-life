@@ -8,6 +8,14 @@ const PHOTO_HEADERS = {
   "X-Content-Type-Options": "nosniff",
 } as const;
 
+function photoHeaders(object: R2Object): Headers {
+  const headers = new Headers(PHOTO_HEADERS);
+  if (object.httpEtag) {
+    headers.set("ETag", object.httpEtag);
+  }
+  return headers;
+}
+
 export async function serveVanPhoto(
   request: Request,
   bucket: R2Bucket
@@ -26,19 +34,15 @@ export async function serveVanPhoto(
     return new Response(null, { status: 404 });
   }
 
-  const object = await bucket.get(key);
-  if (!object) {
-    return new Response(null, { status: 404 });
-  }
-
-  const headers = new Headers(PHOTO_HEADERS);
-  if (object.httpEtag) {
-    headers.set("ETag", object.httpEtag);
-  }
-
   if (request.method === "HEAD") {
-    return new Response(null, { headers, status: 200 });
+    const meta = await bucket.head(key);
+    return meta
+      ? new Response(null, { headers: photoHeaders(meta) })
+      : new Response(null, { status: 404 });
   }
 
-  return new Response(object.body, { headers });
+  const object = await bucket.get(key);
+  return object
+    ? new Response(object.body, { headers: photoHeaders(object) })
+    : new Response(null, { status: 404 });
 }

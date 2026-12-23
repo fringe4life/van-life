@@ -30,6 +30,14 @@ type VanFormProps = Prettify<
     }
 >;
 
+// Panda extracts only literal css() args; a mapped `slot` emits no class.
+const SLOT_AREA = {
+  cover: css({ gridArea: "cover" }),
+  photo2: css({ gridArea: "photo2" }),
+  photo3: css({ gridArea: "photo3" }),
+  photo4: css({ gridArea: "photo4" }),
+} as const;
+
 const VanForm = ({
   onSubmit,
   isPending,
@@ -142,7 +150,7 @@ const VanForm = ({
           </Field>
           {PHOTO_SLOTS.map((slot, index) => (
             <Field
-              className={css({ gridArea: slot })}
+              className={SLOT_AREA[slot]}
               error={fieldErrors?.[slot]}
               key={slot}
               label={

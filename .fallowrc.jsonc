@@ -141,7 +141,7 @@
       },
       {
         "name": "server",
-        "patterns": ["app/db/**", "app/middleware/**", "workers/**"]
+        "patterns": ["app/db/**", "app/middleware/**", "workers/**", "media/**"]
       }
     ],
     "rules": [
