@@ -140,7 +140,7 @@
     "react-doctor": "0.9.23",
     "rolldown": "1.5.1",
     "typescript": "7.1.2",
-    "ultracite": "^8.4.1",
+    "ultracite": "^8.4.2",
     "vite": "8.4.5",
     "wrangler": "4.177.0"
   },
