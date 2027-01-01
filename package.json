@@ -111,7 +111,7 @@
     "@acusti/vite-plugin-react-compiler": "0.13.0",
     "@biomejs/biome": "2.6.12",
     "@cloudflare/vite-plugin": "2.2.3",
-    "@cloudflare/workers-types": "5.20261223.1",
+    "@cloudflare/workers-types": "5.20261225.1",
     "@happy-dom/global-registrator": "21.0.4",
     "@pandacss/dev": "2.8.0",
     "@pandacss/mcp": "2.8.0",
